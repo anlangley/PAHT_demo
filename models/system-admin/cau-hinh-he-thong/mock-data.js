@@ -1,0 +1,19 @@
+window.MOCK_DATA={
+  "rows": [
+    [
+      "Security",
+      "OTP_TTL_SECONDS",
+      "300"
+    ],
+    [
+      "Security",
+      "LOGIN_MAX_FAILED",
+      "5"
+    ],
+    [
+      "Workflow",
+      "DEFAULT_SLA_HOURS",
+      "24"
+    ]
+  ]
+};

@@ -1,0 +1,1 @@
+document.addEventListener('DOMContentLoaded',()=>{act.onclick=()=>TDAI.toast('Đã xuất bản workflow version mới')});

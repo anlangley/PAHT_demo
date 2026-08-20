@@ -1,0 +1,1 @@
+document.addEventListener('DOMContentLoaded',()=>{TDAI.filter('q','dataTable');act.onclick=()=>TDAI.toast('Thao tác prototype đã ghi nhận')});
