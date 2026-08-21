@@ -305,26 +305,17 @@ button, input, select, textarea { font: inherit; }
 .ac-body.ac-sidebar-compact .ac-brand,
 .ac-body.ac-sidebar-compact .ac-nav-link,
 .ac-body.ac-sidebar-compact .ac-collapse { justify-content: center; }
-.ac-dialog-open { overflow: hidden; }
-.ac-dialog-layer { position: fixed; inset: 0; z-index: 1000; display: grid; place-items: center; padding: 20px; }
-.ac-dialog-overlay { position: absolute; inset: 0; width: 100%; border: 0; background: rgba(6, 24, 48, .58); backdrop-filter: blur(2px); }
-.ac-dialog { position: relative; width: min(640px, 100%); max-height: min(760px, calc(100vh - 40px)); overflow: auto; border: 1px solid var(--ac-border); border-radius: 14px; background: #fff; box-shadow: 0 24px 70px rgba(4, 25, 52, .28); }
-.ac-dialog > header { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; padding: 20px 22px; border-bottom: 1px solid var(--ac-border); }
-.ac-dialog h2 { margin: 0; color: var(--ac-navy-900); font-size: 19px; }
-.ac-dialog p { margin: 5px 0 0; color: var(--ac-muted); font-size: 12px; }
-.ac-dialog form { padding: 20px 22px; }
+/* ac-dialog container styles removed, now handled by overlay.css */
 .ac-dialog-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
 .ac-dialog-field { display: grid; gap: 7px; color: var(--ac-navy-900); font-size: 12px; font-weight: 600; }
 .ac-dialog-wide { grid-column: 1 / -1; }
-.ac-dialog footer { display: flex; justify-content: flex-end; gap: 10px; padding-top: 20px; }
+
 @media (max-width: 600px) { .ac-dialog-grid { grid-template-columns: 1fr; } .ac-dialog-wide { grid-column: auto; } .ac-table-footer { flex-wrap: wrap; } .ac-page-size { margin-left: 0; } }
 @media (max-width: 980px) { .ac-body.ac-sidebar-compact .ac-app { grid-template-columns: 1fr; } .ac-body.ac-sidebar-compact .ac-sidebar { width: 248px; } }
 
 /* Click-result surfaces: modal, right drawer, action menu and confirm */
-.ac-surface-drawer { place-items: stretch end; padding: 0; }
-.ac-surface-drawer .ac-dialog { width: min(520px, 100%); height: 100vh; max-height: none; border-radius: 0; border-block: 0; border-right: 0; animation: ac-drawer-in .2s ease-out; }
 .ac-surface-body { display: grid; gap: 16px; }
-.ac-dialog textarea { resize: vertical; }
+
 .ac-upload { min-height: 112px; border: 1.5px dashed #b9c9df; border-radius: 10px; background: #f8fbff; display: grid; place-items: center; align-content: center; gap: 5px; color: var(--ac-blue-600); text-align: center; padding: 16px; }
 .ac-upload small { color: var(--ac-muted); }
 .ac-upload input[type="file"] { max-width: 100%; margin-top: 8px; }
@@ -343,16 +334,8 @@ button, input, select, textarea { font: inherit; }
 .ac-mini-stat { display: grid; gap: 4px; padding: 14px; border: 1px solid var(--ac-border); border-radius: 9px; }
 .ac-mini-stat b { color: var(--ac-blue-600); font-size: 20px; }
 .ac-mini-stat span { color: var(--ac-muted); font-size: 11px; }
-.ac-confirm { width: min(440px,100%); text-align: center; }
-.ac-confirm header { text-align: left; }
-.ac-confirm-icon { width: 56px; height: 56px; margin: 8px auto; border-radius: 50%; display: grid; place-items: center; background: #fff2df; color: #f28c00; border: 1px solid #ffd59a; font-size: 28px; font-weight: 800; }
-.ac-confirm-message { max-width: 330px; margin: 4px auto !important; color: var(--ac-navy-900) !important; line-height: 1.6; }
-.ac-btn-warning { border-color: #f59e0b; background: #f59e0b; color: #fff; }
-.ac-action-menu { position: fixed; z-index: 1100; width: 198px; padding: 6px; border: 1px solid var(--ac-border); border-radius: 10px; background: #fff; box-shadow: 0 14px 35px rgba(4,25,52,.18); }
-.ac-action-menu button { display: block; width: 100%; border: 0; border-radius: 7px; background: transparent; padding: 9px 10px; text-align: left; color: var(--ac-navy-900); font-size: 12px; cursor: pointer; }
-.ac-action-menu button:hover,.ac-action-menu button:focus { background: var(--ac-blue-50); outline: none; }
-.ac-action-menu button.is-danger { color: #dc2626; }
+/* Action menu and confirm removed */
 .ac-kpi[role="button"],.ac-chart[role="button"],.ac-donut[role="button"],.ac-bar-row[role="button"],.ac-cluster[role="button"],.ac-escalation-step[role="button"] { cursor: pointer; }
 .ac-kpi[role="button"]:hover { border-color: #9cbcf8; box-shadow: 0 8px 20px rgba(47,111,237,.11); transform: translateY(-1px); }
-@keyframes ac-drawer-in { from { transform: translateX(35px); opacity: .7; } to { transform: none; opacity: 1; } }
-@media (max-width:600px){.ac-check-list{grid-template-columns:1fr}.ac-builder-line,.ac-detail-grid{grid-template-columns:1fr}.ac-surface-drawer .ac-dialog{width:100%}}
+
+@media (max-width:600px){.ac-check-list{grid-template-columns:1fr}.ac-builder-line,.ac-detail-grid{grid-template-columns:1fr}}

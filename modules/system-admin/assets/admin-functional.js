@@ -65,11 +65,8 @@
   }
 
   function closeDialog() {
-    const layer = $('.ac-dialog-layer');
-    if (!layer) return;
-    layer.remove();
-    document.body.classList.remove('ac-dialog-open');
-    state.opener?.focus();
+    OverlayManager.closeAll();
+    if(state.opener) { state.opener.focus(); state.opener = null; }
   }
 
   function surfaceField(label, control, wide = false) { return `<label class="ac-dialog-field ${wide?'ac-dialog-wide':''}"><span>${label}</span>${control}</label>`; }
@@ -103,39 +100,34 @@
 
   function openSurface({title,kind=title,type='modal',context='',confirm=false,submit='Lưu'}) {
     closeDialog(); state.opener=document.activeElement;
-    const layer=document.createElement('div'); layer.className=`ac-dialog-layer ac-surface-${type}`;
-    layer.innerHTML=`<button class="ac-dialog-overlay" type="button" aria-label="Đóng"></button><section class="ac-dialog ${confirm?'ac-confirm':''}" role="dialog" aria-modal="true" aria-labelledby="acDialogTitle"><header><div><h2 id="acDialogTitle">${title}</h2><p>${confirm?'Vui lòng xác nhận trước khi tiếp tục.':'Thông tin và thao tác chi tiết'}</p></div><button class="ac-icon-btn" type="button" data-dialog-close aria-label="Đóng">×</button></header><form><div class="ac-surface-body">${confirm?`<div class="ac-confirm-icon">!</div><p class="ac-confirm-message">Bạn có chắc chắn muốn thực hiện thao tác này? Dữ liệu liên quan sẽ được giữ nguyên theo chính sách hệ thống.</p>`:surfaceBody(kind,context)}</div><footer><button class="ac-btn" type="button" data-dialog-close>Hủy</button><button class="ac-btn ${confirm?'ac-btn-warning':'ac-btn-primary'}" type="submit">${submit}</button></footer></form></section>`;
-    document.body.append(layer); document.body.classList.add('ac-dialog-open');
-    const dialog=$('.ac-dialog',layer); $('[data-dialog-close]',layer).focus();
-    layer.addEventListener('click',e=>{if(e.target.matches('[data-dialog-close],.ac-dialog-overlay'))closeDialog();if(e.target.matches('[data-add-builder]')){const line=e.target.previousElementSibling;e.target.before(line.cloneNode(true));announce('Đã thêm một dòng cấu hình');}if(e.target.matches('[data-download-template]'))download('mau-import.csv','Họ tên,Email,Số điện thoại,Đơn vị,Vai trò,Trạng thái\n');});
-    layer.addEventListener('keydown',e=>{if(e.key==='Escape')closeDialog();if(e.key==='Tab'){const f=$$('button,input,select,textarea,[href]',dialog).filter(x=>!x.disabled);if(e.shiftKey&&document.activeElement===f[0]){e.preventDefault();f.at(-1).focus();}else if(!e.shiftKey&&document.activeElement===f.at(-1)){e.preventDefault();f[0].focus();}}});
-    $('form',layer).addEventListener('submit',e=>{e.preventDefault();closeDialog();announce(`${title}: thành công`);});
+    if (confirm) {
+      OverlayManager.openConfirm({
+        title,
+        message: 'Bạn có chắc chắn muốn thực hiện thao tác này? Dữ liệu liên quan sẽ được giữ nguyên theo chính sách hệ thống.',
+        warn: true,
+        onConfirm: () => { announce(`${title}: thành công`); closeDialog(); }
+      });
+      return;
+    }
+    const bodyHTML = `<form id="acSurfaceForm"><div class="ac-surface-body">${surfaceBody(kind,context)}</div></form>`;
+    const footerHTML = `<button class="ov-btn" type="button" onclick="OverlayManager.closeAll()">Hủy</button><button class="ov-btn primary" type="submit" form="acSurfaceForm">${submit}</button>`;
+    const ov = type === 'drawer' ? OverlayManager.openDrawer({title, body: bodyHTML, footer: footerHTML, width: '480px'}) : OverlayManager.openModal({title, body: bodyHTML, footer: footerHTML, width: '560px'});
+    ov.element.querySelector('#acSurfaceForm').addEventListener('submit', (e) => { e.preventDefault(); closeDialog(); announce(`${title}: thành công`); });
+    ov.element.addEventListener('click', e => {
+      if(e.target.matches('[data-add-builder]')){const line=e.target.previousElementSibling;e.target.before(line.cloneNode(true));announce('Đã thêm một dòng cấu hình');}
+      if(e.target.matches('[data-download-template]'))download('mau-import.csv','Họ tên,Email,Số điện thoại,Đơn vị,Vai trò,Trạng thái\\n');
+    });
   }
 
   function openDialog(action, button, initial = {}) {
-    closeDialog();
-    state.opener = button || document.activeElement;
+    closeDialog(); state.opener = button || document.activeElement;
     const config = modalConfig(action);
-    const layer = document.createElement('div');
-    layer.className = 'ac-dialog-layer';
-    layer.innerHTML = `<button class="ac-dialog-overlay" type="button" aria-label="Đóng hộp thoại"></button><section class="ac-dialog" role="dialog" aria-modal="true" aria-labelledby="acDialogTitle" aria-describedby="acDialogDesc"><header><div><h2 id="acDialogTitle">${config.title}</h2><p id="acDialogDesc">Nhập đầy đủ các trường bắt buộc trước khi lưu.</p></div><button class="ac-icon-btn" type="button" data-dialog-close aria-label="Đóng">×</button></header><form><div class="ac-dialog-grid">${config.fields}</div><footer><button class="ac-btn" type="button" data-dialog-close>Hủy</button><button class="ac-btn ac-btn-primary" type="submit">Lưu thay đổi</button></footer></form></section>`;
-    document.body.append(layer);
-    document.body.classList.add('ac-dialog-open');
+    const bodyHTML = `<p id="acDialogDesc" style="margin-top:-8px;margin-bottom:16px;color:#64748b">Nhập đầy đủ các trường bắt buộc trước khi lưu.</p><form id="acDialogForm"><div class="ac-dialog-grid">${config.fields}</div></form>`;
+    const footerHTML = `<button class="ov-btn" type="button" onclick="OverlayManager.closeAll()">Hủy</button><button class="ov-btn primary" type="submit" form="acDialogForm">Lưu thay đổi</button>`;
+    const ov = OverlayManager.openModal({title: config.title, body: bodyHTML, footer: footerHTML, width: '500px'});
     state.editRow = initial.__row || null;
-    Object.entries(initial).forEach(([name, value]) => { const input = layer.querySelector(`[name="${name}"]`); if (input) input.value = value; });
-    const dialog = $('.ac-dialog', layer);
-    $('[data-dialog-close]', layer).focus();
-    layer.addEventListener('click', event => { if (event.target.matches('[data-dialog-close],.ac-dialog-overlay')) closeDialog(); });
-    layer.addEventListener('keydown', event => {
-      if (event.key === 'Escape') return closeDialog();
-      if (event.key !== 'Tab') return;
-      const focusable = $$('button,input,select,textarea,[href],[tabindex]:not([tabindex="-1"])', dialog).filter(el => !el.disabled);
-      if (!focusable.length) return;
-      const first = focusable[0], last = focusable.at(-1);
-      if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
-      if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
-    });
-    $('form', layer).addEventListener('submit', event => {
+    Object.entries(initial).forEach(([name, value]) => { const input = ov.element.querySelector(`[name="${name}"]`); if (input) input.value = value; });
+    ov.element.querySelector('#acDialogForm').addEventListener('submit', event => {
       event.preventDefault();
       const data = Object.fromEntries(new FormData(event.currentTarget));
       const audit = JSON.parse(localStorage.getItem('admin-console:audit') || '[]');
@@ -272,15 +264,13 @@
     });
   }
 
-  function closeMenu() { $('.ac-action-menu')?.remove(); }
+  function closeMenu() { OverlayManager.closeAll(); }
   function openActionMenu(button) {
     closeMenu(); const view=new URLSearchParams(location.search).get('view')||'dashboard';
     const sets={ reports:['Xem chi tiết','Chỉnh sửa','Chuyển đơn vị','Đổi trạng thái','Gán ưu tiên','Đánh dấu trùng','Xóa mềm'], categories:['Chỉnh sửa','Xóa'], organizations:['Xem chi tiết','Chỉnh sửa','Phân quyền admin đơn vị','Tạm khóa đơn vị','Xóa đơn vị'], routing:['Chỉnh sửa quy tắc','Sao chép','Tắt hoạt động','Xóa'], users:['Xem chi tiết','Reset mật khẩu','Đổi vai trò','Vô hiệu hóa','Xóa người dùng'] };
-    const menu=document.createElement('div');menu.className='ac-action-menu';menu.setAttribute('role','menu');
-    menu.innerHTML=(sets[view]||['Xem chi tiết','Chỉnh sửa','Xóa']).map((x,i)=>`<button type="button" role="menuitem" class="${/xoa|khoa|vo hieu/i.test(normalize(x))?'is-danger':''}">${x}</button>`).join('');
-    document.body.append(menu);const rect=button.getBoundingClientRect();menu.style.left=`${Math.min(rect.left,innerWidth-210)}px`;menu.style.top=`${Math.min(rect.bottom+5,innerHeight-menu.offsetHeight-12)}px`;
-    $$('button',menu).forEach(item=>item.addEventListener('click',()=>{const action=item.textContent;closeMenu();dispatchSpecific(action,button.closest('tr')?.innerText||'');}));
-    menu.querySelector('button')?.focus();menu.addEventListener('keydown',e=>{const items=$$('button',menu),i=items.indexOf(document.activeElement);if(e.key==='ArrowDown'){e.preventDefault();items[(i+1)%items.length].focus();}if(e.key==='ArrowUp'){e.preventDefault();items[(i-1+items.length)%items.length].focus();}if(e.key==='Escape'){closeMenu();button.focus();}});
+    const html = `<div class="ov-ctx-menu">` + (sets[view]||['Xem chi tiết','Chỉnh sửa','Xóa']).map((x,i)=>`<button type="button" class="ov-ctx-item ${/xoa|khoa|vo hieu/i.test(normalize(x))?'danger':''}">${x}</button>`).join('') + `</div>`;
+    const pop = OverlayManager.openPopover(button, html, {placement: 'bottom-end'});
+    pop.element.querySelectorAll('button').forEach(item=>item.addEventListener('click',()=>{const action=item.textContent;closeMenu();dispatchSpecific(action,button.closest('tr')?.innerText||'');}));
   }
 
   function dispatchSpecific(action, context='') {
