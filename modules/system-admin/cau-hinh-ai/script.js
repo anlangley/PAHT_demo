@@ -1,1 +1,3 @@
-document.addEventListener('DOMContentLoaded',()=>{test.onclick=()=>TDAI.toast('Test: INFRASTRUCTURE/POTHOLE, confidence 0.87');f.onsubmit=e=>{e.preventDefault();TDAI.toast('Đã lưu AI config version mới')}});
+document.addEventListener("DOMContentLoaded", function () {
+  window.renderE2EPage(window.PAGE_FEATURE);
+});

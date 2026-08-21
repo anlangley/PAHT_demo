@@ -3,21 +3,39 @@
 <head>
   <!--
   DECISION RECORD
-  - Source: ảnh đặc tả giao diện cán bộ do người dùng cung cấp ngày 21/08/2026.
-  - Spec owner: docs/officer-portal/chuyen-don-vi/.
-  - Layout: officer workspace dùng sidebar, topbar, KPI, bảng và detail panel.
-  - Field gaps: dữ liệu minh họa; không bổ sung trường lưu DB ngoài spec.
+  - Source registry: config/feature-registry.json
+  - Source spec: docs/officer-portal/chuyen-don-vi/ChuyenDonVi.md
+  - UI layout: officer-transfer
+  - Deprecated: no
   - External dependency: none.
   -->
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Phối hợp / Chuyển xử lý - Phản ánh hiện trường</title>
-  <link rel="stylesheet" href="../officer-workspace.css">
-  <link rel="stylesheet" href="../officer-admin-sync.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Phối hợp / Chuyển xử lý</title>
+  <link rel="stylesheet" href="../../shared/style.css">
+  <link rel="stylesheet" href="../../shared/prototype-layout.css">
 </head>
-<body data-page="chuyen-don-vi">
-  <div id="app"></div>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar"></aside>
+    <main class="content" data-feature-id="officer.transfer" data-page-layout="officer-transfer">
+      <div id="e2e-root"></div>
+    </main>
+  </div>
+  <div id="e2e-toast" class="e2e-toast" role="status" aria-live="polite"></div>
+  <div id="e2e-modal" class="e2e-modal" hidden></div>
+  <div id="e2e-drawer" class="e2e-drawer" hidden></div>
+  <script>window.ROOT_HREF='../../';window.ACTIVE_MODULE='officer-portal';window.ACTIVE_ITEM_KEY='chuyen-don-vi';</script>
+  <script src="../../shared/system-config.js"></script>
+  <script src="../../shared/feature-registry.js"></script>
   <script src="../../shared/menu-config.js"></script>
-  <script src="../officer-workspace.js"></script>
+  <script src="../../shared/menu.js"></script>
+  <script src="../../shared/report-states.js"></script>
+  <script src="../../shared/roles-permissions.js"></script>
+  <script src="../../shared/report-domain.js"></script>
+  <script src="../../shared/e2e-renderer.js"></script>
+  <script src="mock-data.js"></script>
+  <script src="script.js"></script>
+  <script>renderSidebar();</script>
 </body>
 </html>

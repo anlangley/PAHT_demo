@@ -7,7 +7,7 @@
   const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
   const appUrl = view => `index.html?view=${encodeURIComponent(view)}`;
   const currentView = new URLSearchParams(location.search).get('view') || 'dashboard';
-  const session = window.TDAIP?.session?.() || { name: 'admin', role: 'Super Admin' };
+  const session = window.civicP?.session?.() || { name: 'admin', role: 'Super Admin' };
 
   const iconPaths = {
     menu: '<path d="M4 7h16M4 12h16M4 17h16"/>',

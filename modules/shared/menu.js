@@ -138,7 +138,7 @@
       document.body.appendChild(brand);
     }
     brand.innerHTML =
-      '<img class="topbar-emblem" src="' + emblemSrc() + '" alt="Quốc huy Công an nhân dân">' +
+      '<img class="topbar-emblem" src="' + emblemSrc() + '" alt="Biểu trưng hệ thống">' +
       '<span class="topbar-title">' + (CFG.logo.systemTitle || CFG.logo.title) + "</span>";
     var bar = document.querySelector(".topbar");   /* xoá brand cũ hardcode trong .topbar */
     if (bar) bar.innerHTML = "";
@@ -226,7 +226,7 @@
   };
 
   /* ===== SIDEBAR CHROME — thu gọn + kéo chỉnh rộng (nhớ qua localStorage) ===== */
-  var SW_KEY = "bca.sidebarWidth", SC_KEY = "bca.sidebarCollapsed";
+  var SW_KEY = "report.sidebarWidth", SC_KEY = "report.sidebarCollapsed";
   function applyStored() {
     var w = parseInt(localStorage.getItem(SW_KEY), 10);
     if (w) document.documentElement.style.setProperty("--sidebar-w", w + "px");

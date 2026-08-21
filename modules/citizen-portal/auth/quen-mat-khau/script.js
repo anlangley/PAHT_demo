@@ -1,1 +1,3 @@
-document.addEventListener('DOMContentLoaded',()=>{send.onclick=()=>TDAIP.toast('OTP demo: '+MOCK_DATA.otp);f.onsubmit=e=>{e.preventDefault();if(otp.value!==MOCK_DATA.otp||pw.value!==pw2.value||pw.value.length<8)return TDAIP.toast('OTP hoặc mật khẩu chưa hợp lệ');const d=TDAIP.db(),user=d.users.find(x=>x.type==='citizen'&&x.phone===phone.value.trim());if(user)user.password=pw.value;TDAIP.save(d);TDAIP.toast('Đổi mật khẩu thành công');setTimeout(()=>location.href=TDAIP.url('citizen-portal/auth/dang-nhap/index.html'),500)}});
+document.addEventListener("DOMContentLoaded", function () {
+  window.renderE2EPage(window.PAGE_FEATURE);
+});

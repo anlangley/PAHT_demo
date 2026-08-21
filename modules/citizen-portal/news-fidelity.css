@@ -61,3 +61,381 @@ body[data-page="news"] .cp-follow p{font-size:10px;margin:2px 0 0}
 body[data-page="news"] .cp-follow .cp-btn{height:32px;font-size:11px;margin-left:40px}
 @media(max-width:1250px){body[data-page="news"] .cp-news-layout{display:grid;grid-template-columns:1fr;padding-right:0}body[data-page="news"] .cp-news-sidebar{position:static;width:auto;margin-top:0;display:grid;grid-template-columns:repeat(3,1fr)}body[data-page="news"] .cp-news-lead{grid-template-columns:minmax(0,2.2fr) minmax(260px,.85fr)}}
 @media(max-width:800px){body[data-page="news"] .cp-header-inner,body[data-page="news"] .cp-main{width:calc(100% - 24px)}body[data-page="news"] .cp-news-title{height:auto;margin-bottom:12px}body[data-page="news"] .cp-news-lead{grid-template-columns:1fr}body[data-page="news"] .cp-article-grid{grid-template-columns:repeat(2,1fr)}body[data-page="news"] .cp-news-sidebar{grid-template-columns:1fr}body[data-page="news"] .cp-government,body[data-page="news"] .cp-follow{height:auto}}
+
+/* Spacious reading pass — follows the home page's rhythm and type hierarchy. */
+body[data-page="news"] {
+  font-size: 14px;
+}
+
+body[data-page="news"] .cp-main {
+  width: min(calc(100% - 48px), 1440px);
+}
+
+body[data-page="news"] .cp-news-page {
+  padding: 24px 0 40px;
+}
+
+body[data-page="news"] .cp-news-title {
+  height: auto;
+  margin: 0 0 24px;
+}
+
+body[data-page="news"] .cp-news-title .cp-title {
+  font-size: 28px;
+  line-height: 1.2;
+  margin: 0 0 8px;
+}
+
+body[data-page="news"] .cp-news-title .cp-subtitle {
+  max-width: none;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+body[data-page="news"] .cp-news-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 360px;
+  gap: 24px;
+  padding-right: 0;
+  align-items: start;
+}
+
+body[data-page="news"] .cp-news-lead {
+  grid-template-columns: minmax(0, 2fr) minmax(280px, .8fr);
+  gap: 24px;
+}
+
+body[data-page="news"] .cp-feature-story {
+  height: 380px;
+  border-radius: 12px;
+}
+
+body[data-page="news"] .cp-feature-copy {
+  inset: auto 24px 24px;
+  max-width: 620px;
+}
+
+body[data-page="news"] .cp-feature-copy .cp-badge {
+  padding: 4px 8px;
+  font-size: 12px;
+}
+
+body[data-page="news"] .cp-feature-copy h2 {
+  margin: 8px 0;
+  font-size: 28px;
+  line-height: 1.2;
+}
+
+body[data-page="news"] .cp-feature-copy p {
+  margin: 0 0 16px;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+body[data-page="news"] .cp-feature-copy b,
+body[data-page="news"] .cp-feature-copy small {
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+body[data-page="news"] .cp-feature-list {
+  height: auto;
+  overflow: visible;
+}
+
+body[data-page="news"] .cp-feature-list .cp-section-head {
+  height: auto;
+  min-height: 40px;
+  margin: 0 0 8px;
+}
+
+body[data-page="news"] .cp-feature-list h2,
+body[data-page="news"] .cp-news-sidebar h2,
+body[data-page="news"] .cp-government h2 {
+  margin: 0;
+  font-size: 20px;
+  line-height: 1.2;
+}
+
+body[data-page="news"] .cp-feature-list .cp-section-head a,
+body[data-page="news"] .cp-news-sidebar a {
+  font-size: 13px;
+}
+
+body[data-page="news"] .cp-feature-list .cp-news-item {
+  grid-template-columns: 96px minmax(0, 1fr);
+  gap: 12px;
+  height: auto;
+  min-height: 72px;
+  padding: 8px 0;
+  overflow: visible;
+  align-items: center;
+}
+
+body[data-page="news"] .cp-feature-list .cp-news-item .cp-photo {
+  height: 72px;
+  border-radius: 8px;
+}
+
+body[data-page="news"] .cp-feature-list .cp-news-item b,
+body[data-page="news"] .cp-feature-list .cp-news-item strong {
+  display: -webkit-box;
+  overflow: hidden;
+  margin: 0 0 4px;
+  font-size: 14px;
+  line-height: 1.4;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+body[data-page="news"] .cp-feature-list .cp-news-item .cp-meta {
+  display: block;
+  font-size: 12px;
+}
+
+body[data-page="news"] .cp-chip-row {
+  min-height: 40px;
+  gap: 8px;
+  margin: 24px 0;
+}
+
+body[data-page="news"] .cp-chip-row button {
+  height: 40px;
+  padding: 0 16px;
+  font-size: 13px;
+}
+
+body[data-page="news"] .cp-article-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+body[data-page="news"] .cp-article-card {
+  min-height: 0;
+}
+
+body[data-page="news"] .cp-article-card .cp-photo {
+  height: 160px;
+}
+
+body[data-page="news"] .cp-article-card > div {
+  padding: 16px;
+}
+
+body[data-page="news"] .cp-article-card .cp-badge {
+  position: relative;
+  margin-top: -40px;
+  padding: 4px 8px;
+  font-size: 12px;
+}
+
+body[data-page="news"] .cp-article-card h3 {
+  min-height: 40px;
+  margin: 12px 0 8px;
+  font-size: 15px;
+  line-height: 1.4;
+}
+
+body[data-page="news"] .cp-article-card p {
+  min-height: 0;
+  margin: 0 0 12px;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+body[data-page="news"] .cp-article-card .cp-meta {
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+body[data-page="news"] .cp-news-sidebar {
+  position: static;
+  width: auto;
+  gap: 24px;
+  margin: 0;
+}
+
+body[data-page="news"] .cp-news-sidebar > .cp-card {
+  padding: 24px;
+  border-radius: 12px;
+}
+
+body[data-page="news"] .cp-news-sidebar .cp-section-head {
+  margin: 0 0 16px;
+}
+
+body[data-page="news"] .cp-rank-list li {
+  grid-template-columns: 28px minmax(0, 1fr) auto;
+  gap: 12px;
+  padding: 12px 0;
+}
+
+body[data-page="news"] .cp-rank-list i {
+  width: 28px;
+  height: 28px;
+  font-size: 12px;
+}
+
+body[data-page="news"] .cp-rank-list span,
+body[data-page="news"] .cp-notice-list li {
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+body[data-page="news"] .cp-rank-list small,
+body[data-page="news"] .cp-notice-list time {
+  font-size: 12px;
+}
+
+body[data-page="news"] .cp-notice-list li {
+  padding: 12px 0;
+}
+
+body[data-page="news"] .cp-promo {
+  min-height: 280px;
+  padding: 24px;
+}
+
+body[data-page="news"] .cp-promo h2 {
+  max-width: 280px;
+  margin: 0 0 12px;
+  font-size: 20px;
+  line-height: 1.3;
+}
+
+body[data-page="news"] .cp-promo p {
+  max-width: 280px;
+  margin: 0 0 16px;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+body[data-page="news"] .cp-promo .cp-btn {
+  height: 40px;
+  font-size: 13px;
+}
+
+body[data-page="news"] .cp-government {
+  height: auto;
+  min-height: 120px;
+  margin-top: 40px;
+  padding: 24px;
+}
+
+body[data-page="news"] .cp-government .cp-section-head {
+  height: auto;
+  margin: 0 0 16px;
+}
+
+body[data-page="news"] .cp-government > div:last-child {
+  gap: 24px;
+}
+
+body[data-page="news"] .cp-government article {
+  grid-template-columns: 48px minmax(0, 1fr) 24px;
+  gap: 12px;
+}
+
+body[data-page="news"] .cp-government article i {
+  width: 48px;
+  height: 48px;
+  font-size: 20px;
+}
+
+body[data-page="news"] .cp-government article b,
+body[data-page="news"] .cp-government article strong {
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+body[data-page="news"] .cp-government article span {
+  font-size: 12px;
+}
+
+body[data-page="news"] .cp-follow {
+  height: auto;
+  min-height: 72px;
+  margin-top: 24px;
+  padding: 16px 24px;
+  gap: 24px;
+}
+
+body[data-page="news"] .cp-follow b,
+body[data-page="news"] .cp-follow h2 {
+  font-size: 15px;
+  line-height: 1.4;
+}
+
+body[data-page="news"] .cp-follow p {
+  margin: 4px 0 0;
+  font-size: 13px;
+}
+
+body[data-page="news"] .cp-follow .cp-btn {
+  height: 40px;
+  margin-left: auto;
+  font-size: 13px;
+}
+
+@media (max-width: 1250px) {
+  body[data-page="news"] .cp-news-layout {
+    grid-template-columns: 1fr;
+  }
+
+  body[data-page="news"] .cp-news-sidebar {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 900px) {
+  body[data-page="news"] .cp-news-lead,
+  body[data-page="news"] .cp-news-sidebar {
+    grid-template-columns: 1fr;
+  }
+
+  body[data-page="news"] .cp-article-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  body[data-page="news"] .cp-main {
+    width: calc(100% - 24px);
+  }
+
+  body[data-page="news"] .cp-news-page {
+    padding-top: 16px;
+  }
+
+  body[data-page="news"] .cp-news-title,
+  body[data-page="news"] .cp-chip-row {
+    margin-bottom: 16px;
+  }
+
+  body[data-page="news"] .cp-feature-story {
+    height: auto;
+    min-height: 380px;
+  }
+
+  body[data-page="news"] .cp-feature-copy h2 {
+    font-size: 20px;
+  }
+
+  body[data-page="news"] .cp-article-grid {
+    grid-template-columns: 1fr;
+  }
+
+  body[data-page="news"] .cp-government > div:last-child {
+    grid-template-columns: 1fr;
+  }
+
+  body[data-page="news"] .cp-follow {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  body[data-page="news"] .cp-follow .cp-btn {
+    margin-left: 0;
+  }
+}

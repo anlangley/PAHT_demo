@@ -1,22 +1,13 @@
-window.MOCK_DATA={
-  "reports": [
-    [
-      "PA-2026-00125",
-      "Ổ gà tại Nguyễn Trãi",
-      "Hạ tầng giao thông",
-      "Đang xử lý"
-    ],
-    [
-      "PA-2026-00119",
-      "Rác thải tồn đọng",
-      "Môi trường",
-      "Đã xử lý"
-    ],
-    [
-      "PA-2026-00087",
-      "Tiếng ồn sau 23h",
-      "An ninh trật tự",
-      "Đã tiếp nhận"
-    ]
-  ]
+window.PAGE_FEATURE={
+  "id": "citizen.myReports",
+  "portal": "citizen",
+  "module": "citizen-portal",
+  "feature": "phan-anh-cua-toi",
+  "title": "Phản ánh của tôi",
+  "route": "/citizen/my-reports",
+  "spec": "docs/citizen-portal/phan-anh-cua-toi/PhanAnhCuaToi.md",
+  "prototype": "modules/citizen-portal/phan-anh-cua-toi",
+  "menu": false,
+  "menuGroup": "ACCOUNT",
+  "layout": "citizen-my-reports"
 };

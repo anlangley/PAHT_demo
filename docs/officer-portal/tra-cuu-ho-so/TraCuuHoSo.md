@@ -1,76 +1,62 @@
-# 1. Thông tin chung
+# Tra cứu hồ sơ
 
-| Tiêu đề | Nội dung |
-|---|---|
-| Module | Cổng cán bộ (`officer-portal`) |
-| Chức năng | Tra cứu hồ sơ |
-| Đường dẫn prototype | `modules/officer-portal/tra-cuu-ho-so/index.html` |
-| Actor chính | Cán bộ xử lý |
-| Mục tiêu | Tra cứu nội bộ nâng cao kèm timeline và audit read-only. |
-| Phạm vi | officer-search; dữ liệu hiển thị và thao tác phải giới hạn theo vai trò, đơn vị và quyền dữ liệu. |
-| Ngoài phạm vi | Không mô tả API, hạ tầng triển khai hoặc thuật toán AI chi tiết. |
+## 1. Mục tiêu
 
-# 2. Usecase
+Feature này là compatibility layer. Nghiệp vụ chính đã chuyển sang `officer.unitReports`; không xuất hiện trong menu chính.
 
-## 2.1. Danh sách usecase
+## 2. Actor & Permission
 
-| TT | Tên usecase | Actor | Tiền điều kiện | Kết quả |
+- Actor: OFFICER, AGENCY_MANAGER hoặc SUPERVISOR theo permission
+- Permission: Permission dựa trên Role + Organization + Data scope + Report state; cán bộ thường chỉ thao tác hồ sơ được giao.
+- Route registry: `/officer/search`
+- Prototype: `modules/officer-portal/tra-cuu-ho-so/index.html`
+
+## 3. Preconditions
+
+- Feature tồn tại trong `config/feature-registry.json`.
+- Menu chỉ hiển thị khi `menu = true` và feature không deprecated.
+- State phản ánh chỉ dùng từ `modules/shared/report-states.js`.
+- Dữ liệu mock đọc từ `modules/shared/report-domain.js`.
+
+## 4. Data displayed / captured
+
+| Tên | Loại dữ liệu | Bắt buộc | Mô tả | Mô tả Database | Độ dài |
+|---|---|---|---|---|---|
+| Report code | Text |  | Mã hồ sơ thống nhất | [Projection: REPORT.CODE] | 30 |
+| Internal state | Select | x | State nội bộ dùng từ report-states.js | REPORT.STATE | 30 |
+| AI inference | Text |  | Gợi ý AI nội bộ nếu được cấp quyền | [Projection: AI_INFERENCE.FUSION_PREDICTION] | 100 |
+| Assignment | Select |  | Cán bộ/đơn vị xử lý theo scope | ASSIGNMENT.OFFICER_ID | 50 |
+
+## 5. User actions
+
+- Người dùng mở chức năng từ menu hoặc route registry.
+- Hệ thống kiểm tra quyền theo role, organization, data scope và state nếu có.
+- Hệ thống hiển thị dữ liệu đúng phạm vi và trạng thái rỗng/loading.
+- Người dùng thao tác qua modal, drawer, full page hoặc confirm dialog theo interaction standard.
+
+## 6. State transition
+
+| From | Action | To | Actor | Điều kiện |
 |---|---|---|---|---|
-| 1 | Truy cập Tra cứu hồ sơ | Cán bộ xử lý | Có phiên hợp lệ và quyền xem | Hiển thị dữ liệu trong phạm vi quyền |
-| 2 | Tìm kiếm, lọc, sắp xếp và phân trang | Cán bộ xử lý | Đã mở chức năng | Danh sách phản ánh đúng điều kiện |
-| 5 | Xem chi tiết phản ánh | Cán bộ xử lý | Có quyền xem bản ghi | Chi tiết được hiển thị chỉ đọc |
+| SUBMITTED | Tiếp nhận | RECEIVED | OFFICER | Hồ sơ đủ thông tin tối thiểu |
+| RECEIVED | AI phân tích nội bộ | AI_ANALYZED | System | Có text/image/fusion prediction |
+| AI_ANALYZED | Chuyển xác nhận | PENDING_VERIFICATION | System | AI output sẵn sàng |
+| PENDING_VERIFICATION | Xác nhận phân loại | VERIFIED | OFFICER | Có nhãn cuối cùng và lý do override nếu có |
+| VERIFIED | Định tuyến | ROUTED | AGENCY_MANAGER/System | Rule hợp lệ hoặc manual routing |
+| ROUTED | Phân công | ASSIGNED | AGENCY_MANAGER | Có officer và SLA hợp lệ |
+| ASSIGNED | Nhận xử lý | IN_PROGRESS | OFFICER | Cán bộ trong phạm vi được giao |
+| IN_PROGRESS | Hoàn thành | RESOLVED | OFFICER | Có kết quả xử lý công khai |
 
-## 2.2. Transaction
+## 7. Validation / error cases
 
-| TT | Mô tả | Map |
-|---|---|---|
-| 1 | Cán bộ xử lý mở chức năng; Hệ thống kiểm tra phiên đăng nhập, quyền truy cập và hiển thị màn hình mặc định. | [[Màn hình chính]] |
-| 2 | Cán bộ xử lý nhập điều kiện tìm kiếm/lọc; Hệ thống validate, áp dụng đồng thời các điều kiện và trả danh sách từ trang đầu. | [[Màn hình chính#2. Thông tin tìm kiếm]] |
-| 3 | Cán bộ xử lý đổi sắp xếp hoặc phân trang; Hệ thống giữ nguyên bộ lọc và tải đúng trang dữ liệu. | [[Màn hình chính#5. Phân trang và sắp xếp]] |
-| 6 | Cán bộ xử lý chọn mã/dòng dữ liệu; Hệ thống mở chi tiết chỉ đọc đúng phạm vi quyền. | [[Xem chi tiết phản ánh]] |
+- Không được tạo state đồng nghĩa ngoài: DRAFT, SUBMITTED, RECEIVED, AI_ANALYZED, PENDING_VERIFICATION, VERIFIED, ROUTED, ASSIGNED, IN_PROGRESS, WAITING_FOR_CITIZEN, TRANSFER_PENDING, RESOLVED, CLOSED, REJECTED, CANCELLED.
+- Citizen không được thấy AI confidence, routing rule, SLA nội bộ, department scoring hoặc audit log.
+- Officer/Admin table phải có search, filter, sort, pagination, column visibility, row selection, bulk action, empty/loading state.
+- Thao tác đổi trạng thái, phân công, chuyển đơn vị, yêu cầu bổ sung, export hoặc khóa phải dùng modal/drawer/confirm/toast; không dùng browser alert API.
 
-# 3. Màn hình chính
+## 8. Acceptance criteria
 
-Thông tin do [[Màn hình chính]] quản lý.
-
-# 4. Thêm mới
-
-Không áp dụng: chức năng không phát sinh một đối tượng mới độc lập.
-
-# 5. Cập nhật
-
-Không áp dụng: chức năng chỉ đọc/điều hướng hoặc cập nhật được thực hiện tại nghiệp vụ sở hữu dữ liệu.
-
-# 6. Xem chi tiết
-
-Thông tin do [[Xem chi tiết phản ánh]] quản lý.
-
-# 7. Luồng trạng thái
-
-| Trạng thái nguồn | Hành động | Trạng thái đích | Actor | Điều kiện |
-|---|---|---|---|---|
-| Mới gửi | Tiếp nhận hợp lệ | Đã tiếp nhận | Cán bộ tiếp nhận | Hồ sơ đủ thông tin tối thiểu |
-| Đã tiếp nhận | Xác nhận phân loại | Đã xác minh | Cán bộ xử lý | Có nhãn cuối cùng và lý do override nếu thay AI |
-| Đã xác minh | Định tuyến/phân công | Đang xử lý | Cán bộ/Quản trị viên | Có đơn vị, cán bộ và SLA hợp lệ |
-| Đang xử lý | Yêu cầu bổ sung | Chờ bổ sung | Cán bộ xử lý | Nêu rõ nội dung và hạn phản hồi |
-| Chờ bổ sung | Nhận đủ thông tin | Đang xử lý | Cán bộ xử lý | Dữ liệu bổ sung hợp lệ |
-| Đang xử lý | Hoàn tất | Đã hoàn thành | Cán bộ xử lý | Có kết quả và bằng chứng xử lý |
-| Đã hoàn thành | Đóng hồ sơ | Đã đóng | Hệ thống/Người có quyền | Hết thời gian phản hồi hoặc đã xác nhận |
-
-# 8. Phân quyền và audit
-
-- Quyền xem, tạo, sửa, xuất dữ liệu và thao tác trạng thái phải tách riêng; tên mã quyền chưa được cung cấp trong repo.
-- Mọi thao tác thay đổi dữ liệu phải lưu actor, thời gian, giá trị trước/sau, lý do (nếu có), IP/request-id khi backend hỗ trợ.
-- Không cho phép thao tác ngoài phạm vi đơn vị/dữ liệu; hệ thống trả thông báo không đủ quyền và không tiết lộ dữ liệu.
-
-# 9. Câu hỏi mở / gap
-
-- [ ] Chưa có DDL/use-case nguồn để xác nhận bảng, cột, độ dài, unique và quan hệ dữ liệu.
-- [ ] Chưa có danh mục mã quyền chính thức cho chức năng.
-- [ ] Cần BA xác nhận SLA, trạng thái kết thúc và chính sách lưu trữ/audit.
-- [ ] Cần xác nhận API, quy tắc đồng thời và thông báo lỗi chuẩn.
-
-# 10. Mục lục màn hình
-
-- [[Màn hình chính]]
-- [[Xem chi tiết phản ánh]]
+- Spec, route, prototype và menu đồng bộ với feature registry.
+- UI dùng shared branding, state, role/permission và domain store.
+- Timeline nghiệp vụ tách khỏi audit security/compliance.
+- Feature deprecated không xuất hiện trong menu và có replacement rõ ràng.

@@ -1,7 +1,7 @@
 # Kiến trúc tổng thể
 
 ```text
-TRỐNG ĐỒNG AI PLATFORM
+PHẢN ÁNH HIỆN TRƯỜNG PLATFORM
 ├── Citizen Portal
 ├── Officer Portal
 ├── System Administration

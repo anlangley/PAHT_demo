@@ -1,1 +1,3 @@
-document.addEventListener('DOMContentLoaded',()=>{const tb=document.querySelector('tbody');if(tb)tb.innerHTML=TDAIP.db().audit.map(x=>`<tr><td>${x.time}</td><td>${x.actor}</td><td>${x.action}</td><td>${x.object}</td><td>${x.detail||'-'}</td></tr>`).join('')});
+document.addEventListener("DOMContentLoaded", function () {
+  window.renderE2EPage(window.PAGE_FEATURE);
+});

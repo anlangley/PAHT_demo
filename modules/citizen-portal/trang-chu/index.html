@@ -1,2 +1,41 @@
-<!-- DECISION RECORD: Giao diện trang chủ cổng người dân theo bộ ảnh UX 21/08/2026; dùng dữ liệu minh họa, không bổ sung trường nghiệp vụ. -->
-<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Trang chủ - Phản ánh hiện trường</title><link rel="stylesheet" href="../citizen.css"></head><body data-page="home"><div id="app"></div><script src="../citizen.js"></script></body></html>
+<!doctype html>
+<html lang="vi">
+<head>
+  <!--
+  DECISION RECORD
+  - Source registry: config/feature-registry.json
+  - Source spec: docs/citizen-portal/trang-chu/TrangChu.md
+  - UI layout: citizen-home
+  - Deprecated: no
+  - External dependency: none.
+  -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Trang chủ</title>
+  <link rel="stylesheet" href="../../shared/style.css">
+  <link rel="stylesheet" href="../../shared/prototype-layout.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar"></aside>
+    <main class="content" data-feature-id="citizen.home" data-page-layout="citizen-home">
+      <div id="e2e-root"></div>
+    </main>
+  </div>
+  <div id="e2e-toast" class="e2e-toast" role="status" aria-live="polite"></div>
+  <div id="e2e-modal" class="e2e-modal" hidden></div>
+  <div id="e2e-drawer" class="e2e-drawer" hidden></div>
+  <script>window.ROOT_HREF='../../';window.ACTIVE_MODULE='citizen-portal';window.ACTIVE_ITEM_KEY='trang-chu';</script>
+  <script src="../../shared/system-config.js"></script>
+  <script src="../../shared/feature-registry.js"></script>
+  <script src="../../shared/menu-config.js"></script>
+  <script src="../../shared/menu.js"></script>
+  <script src="../../shared/report-states.js"></script>
+  <script src="../../shared/roles-permissions.js"></script>
+  <script src="../../shared/report-domain.js"></script>
+  <script src="../../shared/e2e-renderer.js"></script>
+  <script src="mock-data.js"></script>
+  <script src="script.js"></script>
+  <script>renderSidebar();</script>
+</body>
+</html>

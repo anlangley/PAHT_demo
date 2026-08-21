@@ -1,1 +1,3 @@
-document.addEventListener('DOMContentLoaded',()=>{const form=document.getElementById('f');const note=document.createElement('div');note.className='td-demo-note';note.innerHTML='<b>Demo:</b> 0987654321 / Abc@12345';form.appendChild(note);form.onsubmit=e=>{e.preventDefault();const d=TDAIP.db(),user=d.users.find(x=>x.type==='citizen'&&x.phone===u.value.trim());if(!user||user.password!==p.value)return TDAIP.toast('Thông tin đăng nhập không chính xác');if(user.status!=='ACTIVE')return TDAIP.toast('Tài khoản hiện không thể đăng nhập');TDAIP.setSession({id:user.id,type:'citizen',name:user.name});TDAIP.toast('Đăng nhập thành công');setTimeout(()=>location.href=TDAIP.url('citizen-portal/trang-chu/index.html'),400)}});
+document.addEventListener("DOMContentLoaded", function () {
+  window.renderE2EPage(window.PAGE_FEATURE);
+});

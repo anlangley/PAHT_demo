@@ -1,1 +1,3 @@
-document.addEventListener('DOMContentLoaded',()=>{const note=document.createElement('div');note.className='td-demo-note';note.innerHTML='<b>Cán bộ:</b> cb.tiepnhan01 / Officer@123<br><b>Quản trị:</b> sysadmin / Admin@12345';f.appendChild(note);f.onsubmit=e=>{e.preventDefault();const d=TDAIP.db(),user=d.users.find(x=>x.type==='officer'&&x.username===u.value.trim());if(!user||user.password!==p.value)return TDAIP.toast('Thông tin đăng nhập không chính xác');TDAIP.setSession({id:user.id,type:'officer',name:user.name,role:user.role,org:user.org,username:user.username});const target=(TDAIP.q('target')==='admin'||user.role==='SYSTEM_ADMIN')?'system-admin/index.html':'officer-portal/dashboard/index.html';TDAIP.toast('Đăng nhập thành công; đã tải Role/Permission');setTimeout(()=>location.href=TDAIP.url(target),400)}});
+document.addEventListener("DOMContentLoaded", function () {
+  window.renderE2EPage(window.PAGE_FEATURE);
+});

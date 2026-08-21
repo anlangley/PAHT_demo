@@ -1,4 +1,4 @@
-# UI/UX Guideline — Trống Đồng AI
+# UI/UX Guideline — Phản ánh hiện trường
 
 ## Định hướng
 
@@ -38,4 +38,4 @@ Giao diện lấy **pattern** từ các cổng dịch vụ công Việt Nam: hea
 
 ## Dữ liệu demo
 
-Các trang dùng chung `localStorage` namespace `tdai_v4_`, giúp demo xuyên portal như backend giả lập.
+Các trang dùng chung `localStorage` namespace `civic_v4_`, giúp demo xuyên portal như backend giả lập.

@@ -1,78 +1,55 @@
-# 1. Thông tin chung
+# Quản lý vai trò
 
-| Tiêu đề | Nội dung |
-|---|---|
-| Module | Quản trị hệ thống (`system-admin`) |
-| Chức năng | Quản lý vai trò |
-| Đường dẫn prototype | `modules/system-admin/quan-ly-vai-tro/index.html` |
-| Actor chính | Quản trị viên |
-| Mục tiêu | Thiết lập vai trò và nhóm quyền tương ứng. |
-| Phạm vi | admin-roles; dữ liệu hiển thị và thao tác phải giới hạn theo vai trò, đơn vị và quyền dữ liệu. |
-| Ngoài phạm vi | Không mô tả API, hạ tầng triển khai hoặc thuật toán AI chi tiết. |
+## 1. Mục tiêu
 
-# 2. Usecase
+Feature này là compatibility layer. Nghiệp vụ chính đã chuyển sang `admin.identityAccess`; không xuất hiện trong menu chính.
 
-## 2.1. Danh sách usecase
+## 2. Actor & Permission
 
-| TT | Tên usecase | Actor | Tiền điều kiện | Kết quả |
+- Actor: SYSTEM_ADMIN hoặc vai trò được cấp quyền quản trị tương ứng
+- Permission: SYSTEM_ADMIN hoặc quyền quản trị được ủy quyền theo module.
+- Route registry: `/admin/roles`
+- Prototype: `modules/system-admin/quan-ly-vai-tro/index.html`
+
+## 3. Preconditions
+
+- Feature tồn tại trong `config/feature-registry.json`.
+- Menu chỉ hiển thị khi `menu = true` và feature không deprecated.
+- State phản ánh chỉ dùng từ `modules/shared/report-states.js`.
+- Dữ liệu mock đọc từ `modules/shared/report-domain.js`.
+
+## 4. Data displayed / captured
+
+| Tên | Loại dữ liệu | Bắt buộc | Mô tả | Mô tả Database | Độ dài |
+|---|---|---|---|---|---|
+| Code | TextInput | x | Mã cấu hình hoặc mã bản ghi | [CẦN BỔ SUNG DB: bảng cấu hình theo module] | 50 |
+| Name | TextInput | x | Tên hiển thị nghiệp vụ | [CẦN BỔ SUNG DB: bảng cấu hình theo module] | 200 |
+| Status | Select | x | Trạng thái cấu hình, không phải report state nếu là master data | [CẦN BỔ SUNG DB: bảng cấu hình theo module] | 30 |
+| Audit summary | Text |  | Thông tin audit read-only | [Projection: AUDIT_EVENT] | — |
+
+## 5. User actions
+
+- Người dùng mở chức năng từ menu hoặc route registry.
+- Hệ thống kiểm tra quyền theo role, organization, data scope và state nếu có.
+- Hệ thống hiển thị dữ liệu đúng phạm vi và trạng thái rỗng/loading.
+- Người dùng thao tác qua modal, drawer, full page hoặc confirm dialog theo interaction standard.
+
+## 6. State transition
+
+| From | Action | To | Actor | Điều kiện |
 |---|---|---|---|---|
-| 1 | Truy cập Quản lý vai trò | Quản trị viên | Có phiên hợp lệ và quyền xem | Hiển thị dữ liệu trong phạm vi quyền |
-| 2 | Tìm kiếm, lọc, sắp xếp và phân trang | Quản trị viên | Đã mở chức năng | Danh sách phản ánh đúng điều kiện |
-| 3 | Thêm mới vai trò | Quản trị viên | Có quyền tạo | Bản ghi được tạo và ghi audit |
-| 4 | Cập nhật vai trò | Quản trị viên | Có quyền sửa và bản ghi hợp lệ | Thay đổi được lưu và ghi audit |
-| 5 | Xem chi tiết vai trò | Quản trị viên | Có quyền xem bản ghi | Chi tiết được hiển thị chỉ đọc |
+| Any | Cấu hình nghiệp vụ | Any | SYSTEM_ADMIN | Thay đổi cấu hình phải ghi audit và không tự ý sửa nội dung phản ánh |
 
-## 2.2. Transaction
+## 7. Validation / error cases
 
-| TT | Mô tả | Map |
-|---|---|---|
-| 1 | Quản trị viên mở chức năng; Hệ thống kiểm tra phiên đăng nhập, quyền truy cập và hiển thị màn hình mặc định. | [[Màn hình chính]] |
-| 2 | Quản trị viên nhập điều kiện tìm kiếm/lọc; Hệ thống validate, áp dụng đồng thời các điều kiện và trả danh sách từ trang đầu. | [[Màn hình chính#2. Thông tin tìm kiếm]] |
-| 3 | Quản trị viên đổi sắp xếp hoặc phân trang; Hệ thống giữ nguyên bộ lọc và tải đúng trang dữ liệu. | [[Màn hình chính#5. Phân trang và sắp xếp]] |
-| 4 | Quản trị viên chọn thêm mới, nhập dữ liệu và lưu; Hệ thống validate, ghi nhận audit và trả kết quả. | [[Thêm mới vai trò]] |
-| 5 | Quản trị viên chọn cập nhật; Hệ thống nạp dữ liệu hiện tại, kiểm tra xung đột và lưu thay đổi có audit. | [[Cập nhật vai trò]] |
-| 6 | Quản trị viên chọn mã/dòng dữ liệu; Hệ thống mở chi tiết chỉ đọc đúng phạm vi quyền. | [[Xem chi tiết vai trò]] |
+- Không được tạo state đồng nghĩa ngoài: DRAFT, SUBMITTED, RECEIVED, AI_ANALYZED, PENDING_VERIFICATION, VERIFIED, ROUTED, ASSIGNED, IN_PROGRESS, WAITING_FOR_CITIZEN, TRANSFER_PENDING, RESOLVED, CLOSED, REJECTED, CANCELLED.
+- Citizen không được thấy AI confidence, routing rule, SLA nội bộ, department scoring hoặc audit log.
+- Officer/Admin table phải có search, filter, sort, pagination, column visibility, row selection, bulk action, empty/loading state.
+- Thao tác đổi trạng thái, phân công, chuyển đơn vị, yêu cầu bổ sung, export hoặc khóa phải dùng modal/drawer/confirm/toast; không dùng browser alert API.
 
-# 3. Màn hình chính
+## 8. Acceptance criteria
 
-Thông tin do [[Màn hình chính]] quản lý.
-
-# 4. Thêm mới
-
-Thông tin do [[Thêm mới vai trò]] quản lý.
-
-# 5. Cập nhật
-
-Thông tin do [[Cập nhật vai trò]] quản lý.
-
-# 6. Xem chi tiết
-
-Thông tin do [[Xem chi tiết vai trò]] quản lý.
-
-# 7. Luồng trạng thái
-
-| Trạng thái nguồn | Hành động | Trạng thái đích | Actor | Điều kiện |
-|---|---|---|---|---|
-| Nháp | Lưu và kích hoạt | Hoạt động | Người có quyền cập nhật | Dữ liệu hợp lệ |
-| Hoạt động | Tạm ngưng | Tạm ngưng | Người có quyền cập nhật | Xác nhận ảnh hưởng |
-| Tạm ngưng | Kích hoạt lại | Hoạt động | Người có quyền cập nhật | Không xung đột cấu hình |
-
-# 8. Phân quyền và audit
-
-- Quyền xem, tạo, sửa, xuất dữ liệu và thao tác trạng thái phải tách riêng; tên mã quyền chưa được cung cấp trong repo.
-- Mọi thao tác thay đổi dữ liệu phải lưu actor, thời gian, giá trị trước/sau, lý do (nếu có), IP/request-id khi backend hỗ trợ.
-- Không cho phép thao tác ngoài phạm vi đơn vị/dữ liệu; hệ thống trả thông báo không đủ quyền và không tiết lộ dữ liệu.
-
-# 9. Câu hỏi mở / gap
-
-- [ ] Chưa có DDL/use-case nguồn để xác nhận bảng, cột, độ dài, unique và quan hệ dữ liệu.
-- [ ] Chưa có danh mục mã quyền chính thức cho chức năng.
-- [ ] Cần BA xác nhận SLA, trạng thái kết thúc và chính sách lưu trữ/audit.
-- [ ] Cần xác nhận API, quy tắc đồng thời và thông báo lỗi chuẩn.
-
-# 10. Mục lục màn hình
-
-- [[Màn hình chính]]
-- [[Thêm mới vai trò]]
-- [[Cập nhật vai trò]]
-- [[Xem chi tiết vai trò]]
+- Spec, route, prototype và menu đồng bộ với feature registry.
+- UI dùng shared branding, state, role/permission và domain store.
+- Timeline nghiệp vụ tách khỏi audit security/compliance.
+- Feature deprecated không xuất hiện trong menu và có replacement rõ ràng.

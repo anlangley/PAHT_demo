@@ -1,8 +1,8 @@
-# Design System V2 — Trống Đồng AI
+# Design System V2 — Phản ánh hiện trường
 
 ## Định hướng
 
-Giao diện sử dụng ngôn ngữ thị giác của cổng dịch vụ công hiện đại: trang trọng, tin cậy, mật độ thông tin hợp lý và ưu tiên hoàn thành tác vụ. Nhận diện riêng của Trống Đồng AI dùng đỏ đô, vàng đồng và nền trung tính; không sử dụng biểu trưng chính thức của cơ quan nhà nước.
+Giao diện sử dụng ngôn ngữ thị giác của cổng dịch vụ công hiện đại: trang trọng, tin cậy, mật độ thông tin hợp lý và ưu tiên hoàn thành tác vụ. Nhận diện riêng của Phản ánh hiện trường dùng đỏ đô, vàng đồng và nền trung tính; không sử dụng biểu trưng chính thức của cơ quan nhà nước.
 
 ## Kiến trúc token
 

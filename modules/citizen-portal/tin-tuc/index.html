@@ -1,2 +1,41 @@
-<!-- Decision record: Màn hình Tin tức đô thị dựng theo ảnh tham chiếu; dùng dữ liệu minh họa và asset nội bộ, không gọi CDN. -->
-<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tin tức đô thị</title><link rel="stylesheet" href="../citizen.css"><link rel="stylesheet" href="../news-guide.css"></head><body data-page="news"><div id="app"></div><script src="../citizen.js"></script></body></html>
+<!doctype html>
+<html lang="vi">
+<head>
+  <!--
+  DECISION RECORD
+  - Source registry: config/feature-registry.json
+  - Source spec: docs/citizen-portal/tin-tuc/TinTuc.md
+  - UI layout: citizen-news
+  - Deprecated: no
+  - External dependency: none.
+  -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tin tức</title>
+  <link rel="stylesheet" href="../../shared/style.css">
+  <link rel="stylesheet" href="../../shared/prototype-layout.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar"></aside>
+    <main class="content" data-feature-id="citizen.news" data-page-layout="citizen-news">
+      <div id="e2e-root"></div>
+    </main>
+  </div>
+  <div id="e2e-toast" class="e2e-toast" role="status" aria-live="polite"></div>
+  <div id="e2e-modal" class="e2e-modal" hidden></div>
+  <div id="e2e-drawer" class="e2e-drawer" hidden></div>
+  <script>window.ROOT_HREF='../../';window.ACTIVE_MODULE='citizen-portal';window.ACTIVE_ITEM_KEY='tin-tuc';</script>
+  <script src="../../shared/system-config.js"></script>
+  <script src="../../shared/feature-registry.js"></script>
+  <script src="../../shared/menu-config.js"></script>
+  <script src="../../shared/menu.js"></script>
+  <script src="../../shared/report-states.js"></script>
+  <script src="../../shared/roles-permissions.js"></script>
+  <script src="../../shared/report-domain.js"></script>
+  <script src="../../shared/e2e-renderer.js"></script>
+  <script src="mock-data.js"></script>
+  <script src="script.js"></script>
+  <script>renderSidebar();</script>
+</body>
+</html>

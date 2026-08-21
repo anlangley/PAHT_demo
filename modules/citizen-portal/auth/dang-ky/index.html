@@ -1,1 +1,41 @@
-<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Đăng ký tài khoản người dân - Trống Đồng AI</title><link rel="stylesheet" href="../../../assets/styles.css"><link rel="stylesheet" href="../../../assets/ui-enhance.css"></head><body><div class="top">TRỐNG ĐỒNG AI • CITIZEN PORTAL • PROTOTYPE</div><div class="head"><div><div class="brand">TRỐNG ĐỒNG AI</div><div class="sub">Cổng tiếp nhận phản ánh thông minh</div></div><div>👤 Người dân</div></div><div class="nav"><a href="../../trang-chu/index.html">Trang chủ</a><a href="../../gui-phan-anh/index.html">Gửi phản ánh</a><a href="../../phan-anh-cua-toi/index.html">Phản ánh của tôi</a><a href="../../tra-cuu-phan-anh/index.html">Tra cứu</a></div><main class="wrap"><h1 class="title">Đăng ký tài khoản người dân</h1><p class="muted">Tự đăng ký bằng số điện thoại và xác thực OTP; MVP chưa yêu cầu CCCD/eKYC.</p><form id="f" class="card"><div class="grid g2"><div><label>Họ và tên *</label><input id="name"></div><div><label>Số điện thoại *</label><input id="phone"></div><div><label>Email</label><input type="email"></div><div><label>Mật khẩu *</label><input id="pw" type="password"></div><div><label>Nhập lại mật khẩu *</label><input id="pw2" type="password"></div><div><label>OTP *</label><div style="display:flex;gap:8px"><input id="otp"><button id="send" type="button" class="btn">Gửi OTP</button></div></div></div><p><label style="font-weight:400"><input id="terms" type="checkbox" style="width:auto"> Tôi đồng ý điều khoản sử dụng</label></p><div class="actions"><button class="btn primary">Đăng ký</button></div></form></main><div id="toast" class="toast"></div><script src="../../../assets/common.js"></script><script src="../../../assets/platform.js"></script><script src="mock-data.js"></script><script src="script.js"></script></body></html>
+<!doctype html>
+<html lang="vi">
+<head>
+  <!--
+  DECISION RECORD
+  - Source registry: config/feature-registry.json
+  - Source spec: docs/citizen-portal/auth/dang-ky/DangKy.md
+  - UI layout: auth-register
+  - Deprecated: no
+  - External dependency: none.
+  -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Đăng ký</title>
+  <link rel="stylesheet" href="../../../shared/style.css">
+  <link rel="stylesheet" href="../../../shared/prototype-layout.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar"></aside>
+    <main class="content" data-feature-id="citizen.register" data-page-layout="auth-register">
+      <div id="e2e-root"></div>
+    </main>
+  </div>
+  <div id="e2e-toast" class="e2e-toast" role="status" aria-live="polite"></div>
+  <div id="e2e-modal" class="e2e-modal" hidden></div>
+  <div id="e2e-drawer" class="e2e-drawer" hidden></div>
+  <script>window.ROOT_HREF='../../../';window.ACTIVE_MODULE='citizen-portal';window.ACTIVE_ITEM_KEY='auth/dang-ky';</script>
+  <script src="../../../shared/system-config.js"></script>
+  <script src="../../../shared/feature-registry.js"></script>
+  <script src="../../../shared/menu-config.js"></script>
+  <script src="../../../shared/menu.js"></script>
+  <script src="../../../shared/report-states.js"></script>
+  <script src="../../../shared/roles-permissions.js"></script>
+  <script src="../../../shared/report-domain.js"></script>
+  <script src="../../../shared/e2e-renderer.js"></script>
+  <script src="mock-data.js"></script>
+  <script src="script.js"></script>
+  <script>renderSidebar();</script>
+</body>
+</html>

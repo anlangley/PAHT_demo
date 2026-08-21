@@ -1,1 +1,3 @@
-document.addEventListener('DOMContentLoaded',()=>{const tbody=document.querySelector('#dataTable tbody'),session=TDAIP.session()||{id:'CIT001'};function render(){const kw=q.value.toLowerCase();const a=TDAIP.db().reports.filter(r=>r.citizenId===session.id&&(!kw||(r.code+' '+r.title+' '+r.category).toLowerCase().includes(kw)));tbody.innerHTML=a.map(r=>`<tr><td><a class="link" href="${TDAIP.url('citizen-portal/chi-tiet-phan-anh/index.html')}?code=${r.code}">${r.code}</a></td><td><b>${r.title}</b><div class="help">${r.address||''}</div></td><td>${r.category||'Đang xác định'}</td><td><span class="badge ${TDAIP.statusClass(r.status)}">${TDAIP.statusLabel(r.status)}</span></td></tr>`).join('')||'<tr><td colspan="4" class="empty">Không có dữ liệu.</td></tr>'}q.oninput=render;render()});
+document.addEventListener("DOMContentLoaded", function () {
+  window.renderE2EPage(window.PAGE_FEATURE);
+});

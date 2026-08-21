@@ -3,10 +3,10 @@
 <head>
   <!--
   DECISION RECORD
-  - Source spec: docs/system-admin/SystemAdminConsole.md
-  - Prototype source: modules/system-admin
-  - UI layout: admin-console
-  - Field gaps: không bịa field thiếu; các field mock lấy từ PAGE_DESIGN.
+  - Source registry: config/feature-registry.json
+  - Source spec: docs/system-admin/console/SystemAdminConsole.md
+  - UI layout: deprecated-admin
+  - Deprecated: yes, replacement admin.dashboard
   - External dependency: none.
   -->
   <meta charset="utf-8">
@@ -18,22 +18,22 @@
 <body>
   <div class="app-shell">
     <aside class="sidebar" id="sidebar"></aside>
-    <main class="content" data-page-layout="admin-console">
-      <div id="modernHero"></div>
-      
-      <section class="modern-command"><h3>Command center</h3><div id="featureCards" class="modern-card-grid"></div><div id="actionBar" class="modern-action-row"></div></section>
-      <section class="ops-grid">
-        <div class="cluster-card"><h3>KPI vận hành</h3><div id="kpiHost"></div></div>
-        <div class="cluster-card"><h3>Audit gần đây</h3><div id="timelineHost"></div></div>
-      </section>
-      <div id="emptyState" class="modern-empty"></div>
+    <main class="content" data-feature-id="admin.legacyConsole" data-page-layout="deprecated-admin">
+      <div id="e2e-root"></div>
     </main>
   </div>
-  <script>window.ACTIVE_MODULE='system-admin';window.ACTIVE_ITEM_KEY='console';</script>
+  <div id="e2e-toast" class="e2e-toast" role="status" aria-live="polite"></div>
+  <div id="e2e-modal" class="e2e-modal" hidden></div>
+  <div id="e2e-drawer" class="e2e-drawer" hidden></div>
+  <script>window.ROOT_HREF='../../';window.ACTIVE_MODULE='system-admin';window.ACTIVE_ITEM_KEY='console';</script>
+  <script src="../../shared/system-config.js"></script>
+  <script src="../../shared/feature-registry.js"></script>
   <script src="../../shared/menu-config.js"></script>
   <script src="../../shared/menu.js"></script>
+  <script src="../../shared/report-states.js"></script>
+  <script src="../../shared/roles-permissions.js"></script>
   <script src="../../shared/report-domain.js"></script>
-  <script src="../../shared/prototype-widgets.js"></script>
+  <script src="../../shared/e2e-renderer.js"></script>
   <script src="mock-data.js"></script>
   <script src="script.js"></script>
   <script>renderSidebar();</script>

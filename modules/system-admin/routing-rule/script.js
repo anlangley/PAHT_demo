@@ -1,1 +1,3 @@
-document.addEventListener('DOMContentLoaded',()=>{const tb=document.querySelector('tbody');if(tb){const d=TDAIP.db();tb.innerHTML=d.routing.map(x=>{const u=d.units.find(y=>y.id===x.orgId);return `<tr><td>${x.code}</td><td>${x.categoryCode}</td><td>${x.issueCode}</td><td>*</td><td>${u?.name||'-'}</td><td>${x.priority}</td><td><span class="badge green">ACTIVE</span></td></tr>`}).join('')}});
+document.addEventListener("DOMContentLoaded", function () {
+  window.renderE2EPage(window.PAGE_FEATURE);
+});

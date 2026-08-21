@@ -1,1 +1,3 @@
-document.addEventListener('DOMContentLoaded',()=>{act.onclick=()=>TDAI.toast('Đã xuất bản workflow version mới')});
+document.addEventListener("DOMContentLoaded", function () {
+  window.renderE2EPage(window.PAGE_FEATURE);
+});

@@ -1,1 +1,3 @@
-document.addEventListener('DOMContentLoaded',()=>{f.onsubmit=e=>{e.preventDefault();TDAI.toast('Đã lưu đơn vị và Audit Log')}});
+document.addEventListener("DOMContentLoaded", function () {
+  window.renderE2EPage(window.PAGE_FEATURE);
+});

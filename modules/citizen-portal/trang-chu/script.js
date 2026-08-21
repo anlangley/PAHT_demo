@@ -1,1 +1,3 @@
-document.addEventListener('DOMContentLoaded',()=>{const grid=document.getElementById('categoryGrid');HOME_CATEGORIES.forEach(([icon,t,d])=>{const e=document.createElement('div');e.className='card feature';e.innerHTML=`<div class="icon">${icon}</div><h3>${t}</h3><p>${d}</p>`;grid.appendChild(e)});const session=TDAIP.session()||{id:'CIT001'},reports=TDAIP.db().reports.filter(r=>r.citizenId===session.id);stats.innerHTML=`<div class="stat"><div class="value">${reports.length}</div><div class="name">Phản ánh của tôi</div></div><div class="stat"><div class="value">${reports.filter(r=>!['COMPLETED','CLOSED'].includes(r.status)).length}</div><div class="name">Đang tiếp nhận / xử lý</div></div><div class="stat"><div class="value">${reports.filter(r=>r.status==='COMPLETED').length}</div><div class="name">Đã hoàn tất</div></div>`});
+document.addEventListener("DOMContentLoaded", function () {
+  window.renderE2EPage(window.PAGE_FEATURE);
+});
