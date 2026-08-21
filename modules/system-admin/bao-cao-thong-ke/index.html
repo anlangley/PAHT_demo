@@ -3,37 +3,37 @@
 <head>
   <!--
   DECISION RECORD
-  - Source registry: config/feature-registry.json
   - Source spec: docs/system-admin/bao-cao-thong-ke/BaoCaoThongKe.md
-  - UI layout: admin-analytics
-  - Deprecated: no
+  - Model source: Không có model cũ; dùng nghiệp vụ module mới
+  - UI layout: admin-report
+  - Field gaps: không bịa field thiếu; các field mock lấy từ PAGE_DESIGN.
   - External dependency: none.
   -->
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Báo cáo & Thống kê</title>
+  <title>Báo cáo & thống kê</title>
   <link rel="stylesheet" href="../../shared/style.css">
   <link rel="stylesheet" href="../../shared/prototype-layout.css">
 </head>
 <body>
   <div class="app-shell">
     <aside class="sidebar" id="sidebar"></aside>
-    <main class="content" data-feature-id="admin.analytics" data-page-layout="admin-analytics">
-      <div id="e2e-root"></div>
+    <main class="content" data-page-layout="admin-report">
+      <div id="modernHero"></div>
+      
+      <section class="modern-command"><h3>Không gian quản trị</h3><div id="filterHost" class="modern-form-grid"></div><div id="formHost" class="modern-form-grid"></div><div id="actionBar" class="modern-action-row"></div></section>
+      <section class="ops-grid">
+        <div class="cluster-card"><h3>Dữ liệu nghiệp vụ</h3><div id="tableHost"></div></div>
+        <div class="cluster-card"><h3>Giám sát / preview</h3><div id="metricBars"></div><div id="featureCards" class="modern-list"></div><div id="detailGrid"></div></div>
+      </section>
+      <div id="emptyState" class="modern-empty"></div>
     </main>
   </div>
-  <div id="e2e-toast" class="e2e-toast" role="status" aria-live="polite"></div>
-  <div id="e2e-modal" class="e2e-modal" hidden></div>
-  <div id="e2e-drawer" class="e2e-drawer" hidden></div>
-  <script>window.ROOT_HREF='../../';window.ACTIVE_MODULE='system-admin';window.ACTIVE_ITEM_KEY='bao-cao-thong-ke';</script>
-  <script src="../../shared/system-config.js"></script>
-  <script src="../../shared/feature-registry.js"></script>
+  <script>window.ACTIVE_MODULE='system-admin';window.ACTIVE_ITEM_KEY='bao-cao-thong-ke';</script>
   <script src="../../shared/menu-config.js"></script>
   <script src="../../shared/menu.js"></script>
-  <script src="../../shared/report-states.js"></script>
-  <script src="../../shared/roles-permissions.js"></script>
   <script src="../../shared/report-domain.js"></script>
-  <script src="../../shared/e2e-renderer.js"></script>
+  <script src="../../shared/prototype-widgets.js"></script>
   <script src="mock-data.js"></script>
   <script src="script.js"></script>
   <script>renderSidebar();</script>

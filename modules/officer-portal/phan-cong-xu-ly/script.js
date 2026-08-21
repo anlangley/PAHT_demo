@@ -1,3 +1,1 @@
-document.addEventListener("DOMContentLoaded", function () {
-  window.renderE2EPage(window.PAGE_FEATURE);
-});
+document.addEventListener('DOMContentLoaded',()=>{const code=TDAIP.q('code')||TDAIP.db().reports.find(r=>r.status==='ROUTED')?.code||TDAIP.db().reports[0].code,r=TDAIP.report(code),d=TDAIP.db(),select=f.querySelector('select'),date=f.querySelector('input[type=date]');select.innerHTML=d.users.filter(x=>x.type==='officer'&&x.role!=='SYSTEM_ADMIN').map(x=>`<option value="${x.id}">${x.name} • ${x.role}</option>`).join('');f.onsubmit=e=>{e.preventDefault();const o=d.users.find(x=>x.id===select.value);TDAIP.update(r.code,{status:'ASSIGNED',assignedTo:o.id,assignedName:o.name,dueAt:date.value.split('-').reverse().join('/')},'REPORT_ASSIGNED','TO='+o.id);TDAIP.toast('Đã phân công và tạo thông báo');setTimeout(()=>location.href=TDAIP.url('officer-portal/xu-ly-phan-anh/index.html')+'?code='+r.code,450)}});

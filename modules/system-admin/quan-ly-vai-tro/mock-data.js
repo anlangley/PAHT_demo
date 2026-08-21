@@ -1,14 +1,19 @@
-window.PAGE_FEATURE={
-  "id": "admin.legacyRoles",
-  "portal": "admin",
-  "module": "system-admin",
-  "feature": "quan-ly-vai-tro",
-  "title": "Quản lý vai trò",
-  "route": "/admin/roles",
-  "spec": "docs/system-admin/quan-ly-vai-tro/QuanLyVaiTro.md",
-  "prototype": "modules/system-admin/quan-ly-vai-tro",
-  "menu": false,
-  "deprecated": true,
-  "replacement": "admin.identityAccess",
-  "layout": "deprecated-admin"
+window.MOCK_DATA={
+  "rows": [
+    [
+      "RECEPTION_OFFICER",
+      "Cán bộ tiếp nhận",
+      "3 quyền"
+    ],
+    [
+      "PROCESSING_OFFICER",
+      "Cán bộ xử lý",
+      "2 quyền"
+    ],
+    [
+      "SYSTEM_ADMIN",
+      "Quản trị hệ thống",
+      "14 quyền"
+    ]
+  ]
 };

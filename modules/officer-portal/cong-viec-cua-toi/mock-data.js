@@ -1,13 +1,16 @@
-window.PAGE_FEATURE={
-  "id": "officer.myWork",
-  "portal": "officer",
-  "module": "officer-portal",
-  "feature": "cong-viec-cua-toi",
-  "title": "Công việc của tôi",
-  "route": "/officer/my-work",
-  "spec": "docs/officer-portal/cong-viec-cua-toi/CongViecCuaToi.md",
-  "prototype": "modules/officer-portal/cong-viec-cua-toi",
-  "menu": true,
-  "menuGroup": "CÔNG VIỆC",
-  "layout": "officer-queue"
+window.MOCK_DATA={
+  "rows": [
+    [
+      "PA-2026-00125",
+      "Ổ gà Nguyễn Trãi",
+      "21/08/2026",
+      "IN_PROGRESS"
+    ],
+    [
+      "PA-2026-00108",
+      "Rác thải khu dân cư",
+      "20/08/2026",
+      "ASSIGNED"
+    ]
+  ]
 };

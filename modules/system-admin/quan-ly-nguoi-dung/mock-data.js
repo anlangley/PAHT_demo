@@ -1,14 +1,14 @@
-window.PAGE_FEATURE={
-  "id": "admin.legacyUsers",
-  "portal": "admin",
-  "module": "system-admin",
-  "feature": "quan-ly-nguoi-dung",
-  "title": "Quản lý người dùng",
-  "route": "/admin/users",
-  "spec": "docs/system-admin/quan-ly-nguoi-dung/QuanLyNguoiDung.md",
-  "prototype": "modules/system-admin/quan-ly-nguoi-dung",
-  "menu": false,
-  "deprecated": true,
-  "replacement": "admin.identityAccess",
-  "layout": "deprecated-admin"
+window.MOCK_DATA={
+  "rows": [
+    [
+      "0987654321",
+      "Nguyễn Văn Minh",
+      "ACTIVE"
+    ],
+    [
+      "0912345678",
+      "Trần Thu Lan",
+      "LOCKED"
+    ]
+  ]
 };

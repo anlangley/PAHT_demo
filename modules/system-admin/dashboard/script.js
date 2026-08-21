@@ -1,3 +1,1 @@
-document.addEventListener("DOMContentLoaded", function () {
-  window.renderE2EPage(window.PAGE_FEATURE);
-});
+document.addEventListener('DOMContentLoaded',()=>{const d=TDAIP.db(),cards=document.querySelectorAll('.stats');if(cards.length>=4){cards[0].textContent=d.users.filter(x=>x.type==='citizen').length;cards[1].textContent=d.users.filter(x=>x.type==='officer').length;cards[2].textContent=d.units.length;cards[3].textContent=4}});

@@ -30,4 +30,4 @@ Pattern sử dụng:
 - Màu đỏ/đỏ đậm làm điểm nhận diện, vùng nội dung nền sáng.
 - Footer thông tin chủ quản/hỗ trợ tách biệt.
 
-Phản ánh hiện trường dùng biểu tượng trống đồng cách điệu và ghi rõ **BẢN DEMO**, không dùng logo/biểu tượng chính thức.
+Trống Đồng AI dùng biểu tượng trống đồng cách điệu và ghi rõ **BẢN DEMO**, không dùng logo/biểu tượng chính thức.

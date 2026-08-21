@@ -308,7 +308,7 @@ function script() {
   }
   $('#searchButton').addEventListener('click', filter);
   $('#resetFilter').addEventListener('click', function () { $('#keyword').value = ''; render(rows); });
-  $('#openCreate').addEventListener('click', function () { showToast('Prototype: mở form thêm mới theo spec.'); });
+  $('#openCreate').addEventListener('click', function () { alert('Prototype: mở form thêm mới theo spec.'); });
   render(rows);
 })();
 `;

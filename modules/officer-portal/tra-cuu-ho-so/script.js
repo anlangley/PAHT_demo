@@ -1,3 +1,1 @@
-document.addEventListener("DOMContentLoaded", function () {
-  window.renderE2EPage(window.PAGE_FEATURE);
-});
+document.addEventListener('DOMContentLoaded',()=>{const tbody=document.querySelector('#dataTable tbody');function render(){const kw=q.value.toLowerCase(),a=TDAIP.db().reports.filter(r=>(r.code+' '+r.title+' '+r.category+' '+(r.department||'')).toLowerCase().includes(kw));tbody.innerHTML=a.map(r=>`<tr><td><a class="link" href="${TDAIP.url('officer-portal/xu-ly-phan-anh/index.html')}?code=${r.code}">${r.code}</a></td><td>${r.category}</td><td>${r.department||'Đang tiếp nhận'}</td><td><span class="badge ${TDAIP.statusClass(r.status)}">${TDAIP.statusLabel(r.status)}</span></td></tr>`).join('')}q.oninput=render;render()});

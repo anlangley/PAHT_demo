@@ -19,7 +19,7 @@ Các mục dưới đây cố ý chưa được chốt trong spec/prototype. Ng�
 | DEC-013 | Có cần ký số kết quả, đóng dấu điện tử hoặc phát hành văn bản? | Tích hợp và giá trị pháp lý | Không / theo loại hồ sơ / tất cả kết quả | Chưa chốt |  |
 | DEC-014 | Chuẩn bản đồ, geocoding và mức chính xác vị trí được lưu? | Riêng tư và routing địa bàn | Tọa độ chính xác / làm mờ / chỉ địa chỉ hành chính | Chưa chốt |  |
 | DEC-015 | Chuẩn accessibility và nhóm người dùng đặc thù cần hỗ trợ? | UI, kiểm thử, ngân sách | WCAG 2.1 AA / tiêu chuẩn nội bộ khác | Chưa chốt |  |
-| DEC-016 | Tên sản phẩm, cơ quan chủ quản và bộ nhận diện chính thức? | Header/footer, pháp lý thương hiệu | Giữ “Phản ánh hiện trường” / đổi theo phê duyệt | Chưa chốt |  |
+| DEC-016 | Tên sản phẩm, cơ quan chủ quản và bộ nhận diện chính thức? | Header/footer, pháp lý thương hiệu | Giữ “Trống Đồng AI” / đổi theo phê duyệt | Chưa chốt |  |
 
 ## Cách đóng một quyết định
 
@@ -49,4 +49,4 @@ Các phương án dưới đây chỉ dùng để viết spec/prototype nhất q
 | DEC-013 | Không yêu cầu ký số mọi kết quả trong MVP; hỗ trợ cấu hình theo loại hồ sơ. | Tránh phụ thuộc tích hợp ký số khi chưa chốt giá trị pháp lý. |
 | DEC-014 | Lưu tọa độ chính xác để routing, nhưng chỉ hiển thị công khai mức địa chỉ phù hợp. | Cân bằng routing và riêng tư. |
 | DEC-015 | Mục tiêu WCAG 2.1 AA cho prototype/spec. | Đã dùng trong tiêu chí nghiệm thu chung. |
-| DEC-016 | Tạm giữ “Phản ánh hiện trường” trong prototype; tên chính thức là cấu hình branding. | Tránh hard-code thương hiệu chưa phê duyệt. |
+| DEC-016 | Tạm giữ “Trống Đồng AI” trong prototype; tên chính thức là cấu hình branding. | Tránh hard-code thương hiệu chưa phê duyệt. |

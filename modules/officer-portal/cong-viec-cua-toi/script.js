@@ -1,3 +1,1 @@
-document.addEventListener("DOMContentLoaded", function () {
-  window.renderE2EPage(window.PAGE_FEATURE);
-});
+document.addEventListener('DOMContentLoaded',()=>{const tbody=document.querySelector('#dataTable tbody'),s=TDAIP.session()||{id:'OFF001'};function render(){const kw=q.value.toLowerCase(),a=TDAIP.db().reports.filter(r=>r.assignedTo===s.id&&(!kw||(r.code+' '+r.title).toLowerCase().includes(kw)));tbody.innerHTML=a.map(r=>`<tr><td><a class="link" href="${TDAIP.url('officer-portal/xu-ly-phan-anh/index.html')}?code=${r.code}">${r.code}</a></td><td>${r.title}</td><td>${r.dueAt||'—'}</td><td><span class="badge ${TDAIP.statusClass(r.status)}">${TDAIP.statusLabel(r.status)}</span></td></tr>`).join('')||'<tr><td colspan="4" class="empty">Chưa có công việc.</td></tr>'}q.oninput=render;render()});
