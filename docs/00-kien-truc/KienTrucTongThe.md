@@ -15,7 +15,7 @@ TRỐNG ĐỒNG AI PLATFORM
 
 ## Workflow phản ánh
 
-`Người dân → AI Classification → Cán bộ xác nhận → Routing Engine → Đơn vị → Phân công → Xử lý → Theo dõi`
+`Người dân gửi phản ánh → Cán bộ tiếp nhận → AI Classification nội bộ → Cán bộ xác nhận → Routing Engine → Đơn vị → Phân công → Xử lý → Người dân theo dõi`
 
 ## Status nội bộ
 

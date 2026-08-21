@@ -1,41 +1,78 @@
-| Thuộc tính | Nội dung |
+# 1. Thông tin chung
+
+| Tiêu đề | Nội dung |
 |---|---|
-| Module | `business-document/models/system-admin/routing-rule` |
-| Menu | System Administration / Routing Rule |
-| Mô tả | Cấu hình Category + Issue Type + Location → Organization Unit. |
-| Quyền | `ROUTING_VIEW`, `ROUTING_MANAGE` |
+| Module | Quản trị hệ thống (`system-admin`) |
+| Chức năng | Quy tắc định tuyến |
+| Đường dẫn prototype | `modules/system-admin/routing-rule/index.html` |
+| Actor chính | Quản trị viên |
+| Mục tiêu | Rule builder điều kiện phản ánh, đơn vị xử lý và SLA áp dụng. |
+| Phạm vi | admin-routing; dữ liệu hiển thị và thao tác phải giới hạn theo vai trò, đơn vị và quyền dữ liệu. |
+| Ngoài phạm vi | Không mô tả API, hạ tầng triển khai hoặc thuật toán AI chi tiết. |
 
-# Tổng quan màn Routing Rule
+# 2. Usecase
 
-A. Thành phần dữ liệu/UI  
-B. Button và validation  
-C. Quy tắc nghiệp vụ  
-D. Phân quyền / audit  
+## 2.1. Danh sách usecase
 
-# A. Thành phần dữ liệu/UI
+| TT | Tên usecase | Actor | Tiền điều kiện | Kết quả |
+|---|---|---|---|---|
+| 1 | Truy cập Quy tắc định tuyến | Quản trị viên | Có phiên hợp lệ và quyền xem | Hiển thị dữ liệu trong phạm vi quyền |
+| 2 | Tìm kiếm, lọc, sắp xếp và phân trang | Quản trị viên | Đã mở chức năng | Danh sách phản ánh đúng điều kiện |
+| 3 | Thêm mới quy tắc định tuyến | Quản trị viên | Có quyền tạo | Bản ghi được tạo và ghi audit |
+| 4 | Cập nhật quy tắc định tuyến | Quản trị viên | Có quyền sửa và bản ghi hợp lệ | Thay đổi được lưu và ghi audit |
+| 5 | Xem chi tiết quy tắc định tuyến | Quản trị viên | Có quyền xem bản ghi | Chi tiết được hiển thị chỉ đọc |
 
-| Tên | Loại dữ liệu | Bắt buộc | Mô tả | Mô tả Database | Độ dài |
-|---|---|---|---|---|---|
-| Dữ liệu danh sách | DataTable |  | Theo phạm vi chức năng | MASTER/CONFIG |  |
-| Tìm kiếm | TextInput |  | Lọc dữ liệu |  |  |
+## 2.2. Transaction
 
-# B. Button và validation
+| TT | Mô tả | Map |
+|---|---|---|
+| 1 | Quản trị viên mở chức năng; Hệ thống kiểm tra phiên đăng nhập, quyền truy cập và hiển thị màn hình mặc định. | [[Màn hình chính]] |
+| 2 | Quản trị viên nhập điều kiện tìm kiếm/lọc; Hệ thống validate, áp dụng đồng thời các điều kiện và trả danh sách từ trang đầu. | [[Màn hình chính#2. Thông tin tìm kiếm]] |
+| 3 | Quản trị viên đổi sắp xếp hoặc phân trang; Hệ thống giữ nguyên bộ lọc và tải đúng trang dữ liệu. | [[Màn hình chính#5. Phân trang và sắp xếp]] |
+| 4 | Quản trị viên chọn thêm mới, nhập dữ liệu và lưu; Hệ thống validate, ghi nhận audit và trả kết quả. | [[Thêm mới quy tắc định tuyến]] |
+| 5 | Quản trị viên chọn cập nhật; Hệ thống nạp dữ liệu hiện tại, kiểm tra xung đột và lưu thay đổi có audit. | [[Cập nhật quy tắc định tuyến]] |
+| 6 | Quản trị viên chọn mã/dòng dữ liệu; Hệ thống mở chi tiết chỉ đọc đúng phạm vi quyền. | [[Xem chi tiết quy tắc định tuyến]] |
 
-- Button chính phải kiểm tra dữ liệu bắt buộc trước khi thực hiện.
-- Thông báo lỗi hiển thị rõ tại trường hoặc toast; không làm mất dữ liệu đã nhập.
-- Backend phải kiểm tra lại validation và permission.
+# 3. Màn hình chính
 
-# C. Quy tắc nghiệp vụ
+Thông tin do [[Màn hình chính]] quản lý.
 
-| Mã | Quy tắc |
-|---|---|
-| ROUTING-ADM-BR-01 | Routing chạy từ cấu hình, không hard-code. |
-| ROUTING-ADM-BR-02 | Nhiều rule match: ưu tiên Priority rồi độ cụ thể. |
-| ROUTING-ADM-BR-03 | Target unit phải ACTIVE. |
-| ROUTING-ADM-BR-04 | Thay đổi rule ghi Audit Log. |
+# 4. Thêm mới
 
-# D. Phân quyền / audit
+Thông tin do [[Thêm mới quy tắc định tuyến]] quản lý.
 
-- Frontend chỉ ẩn/hiện thao tác theo quyền; backend là nơi quyết định truy cập cuối cùng.
-- Thao tác bảo mật, cấu hình, override hoặc chuyển trạng thái quan trọng phải ghi Audit Log.
-- Không ghi password, OTP, token, API key hoặc secret dạng rõ vào log.
+# 5. Cập nhật
+
+Thông tin do [[Cập nhật quy tắc định tuyến]] quản lý.
+
+# 6. Xem chi tiết
+
+Thông tin do [[Xem chi tiết quy tắc định tuyến]] quản lý.
+
+# 7. Luồng trạng thái
+
+| Trạng thái nguồn | Hành động | Trạng thái đích | Actor | Điều kiện |
+|---|---|---|---|---|
+| Nháp | Lưu và kích hoạt | Hoạt động | Người có quyền cập nhật | Dữ liệu hợp lệ |
+| Hoạt động | Tạm ngưng | Tạm ngưng | Người có quyền cập nhật | Xác nhận ảnh hưởng |
+| Tạm ngưng | Kích hoạt lại | Hoạt động | Người có quyền cập nhật | Không xung đột cấu hình |
+
+# 8. Phân quyền và audit
+
+- Quyền xem, tạo, sửa, xuất dữ liệu và thao tác trạng thái phải tách riêng; tên mã quyền chưa được cung cấp trong repo.
+- Mọi thao tác thay đổi dữ liệu phải lưu actor, thời gian, giá trị trước/sau, lý do (nếu có), IP/request-id khi backend hỗ trợ.
+- Không cho phép thao tác ngoài phạm vi đơn vị/dữ liệu; hệ thống trả thông báo không đủ quyền và không tiết lộ dữ liệu.
+
+# 9. Câu hỏi mở / gap
+
+- [ ] Chưa có DDL/use-case nguồn để xác nhận bảng, cột, độ dài, unique và quan hệ dữ liệu.
+- [ ] Chưa có danh mục mã quyền chính thức cho chức năng.
+- [ ] Cần BA xác nhận SLA, trạng thái kết thúc và chính sách lưu trữ/audit.
+- [ ] Cần xác nhận API, quy tắc đồng thời và thông báo lỗi chuẩn.
+
+# 10. Mục lục màn hình
+
+- [[Màn hình chính]]
+- [[Thêm mới quy tắc định tuyến]]
+- [[Cập nhật quy tắc định tuyến]]
+- [[Xem chi tiết quy tắc định tuyến]]

@@ -1,74 +1,76 @@
-| Thuộc tính | Nội dung |
-| --- | --- |
-| Module | `business-document/models/officer-portal/dashboard` |
-| Menu | Trống đồng AI / Cán bộ / Dashboard |
-| Mô tả | Màn hình nội bộ cho cán bộ tiếp nhận theo dõi phản ánh mới, xem thống kê, lọc danh sách và mở phản ánh để xác nhận kết quả phân loại AI. |
+# 1. Thông tin chung
 
+| Tiêu đề | Nội dung |
+|---|---|
+| Module | Cổng cán bộ (`officer-portal`) |
+| Chức năng | Dashboard cán bộ xử lý |
+| Đường dẫn prototype | `modules/officer-portal/dashboard/index.html` |
+| Actor chính | Cán bộ xử lý |
+| Mục tiêu | Workbench tổng quan queue, SLA và hồ sơ cần xử lý. |
+| Phạm vi | officer-dashboard; dữ liệu hiển thị và thao tác phải giới hạn theo vai trò, đơn vị và quyền dữ liệu. |
+| Ngoài phạm vi | Không mô tả API, hạ tầng triển khai hoặc thuật toán AI chi tiết. |
 
-# Tổng quan màn Dashboard cán bộ
+# 2. Usecase
 
-A. Thẻ thống kê  
-B. Bộ lọc tìm kiếm  
-C. Danh sách phản ánh  
-D. Phân trang  
-E. Quy tắc nghiệp vụ  
-F. Validation metric
+## 2.1. Danh sách usecase
 
-# A. Thẻ thống kê
+| TT | Tên usecase | Actor | Tiền điều kiện | Kết quả |
+|---|---|---|---|---|
+| 1 | Truy cập Dashboard cán bộ xử lý | Cán bộ xử lý | Có phiên hợp lệ và quyền xem | Hiển thị dữ liệu trong phạm vi quyền |
+| 2 | Tìm kiếm, lọc, sắp xếp và phân trang | Cán bộ xử lý | Đã mở chức năng | Danh sách phản ánh đúng điều kiện |
+| 5 | Xem chi tiết phản ánh | Cán bộ xử lý | Có quyền xem bản ghi | Chi tiết được hiển thị chỉ đọc |
 
-| Tên | Loại dữ liệu | Mô tả |
-| --- | --- | --- |
-| Phản ánh hôm nay | StatisticCard | Tổng số phản ánh được tiếp nhận trong ngày. |
-| Chờ xác nhận AI | StatisticCard | Số phản ánh cần cán bộ kiểm tra/xác nhận phân loại. |
-| Đang xử lý | StatisticCard | Số phản ánh trạng thái `PROCESSING`. |
-| AI phân loại đúng | StatisticCard | Tỷ lệ `AI_CORRECT=1` trên các phản ánh đã được cán bộ xác nhận. |
+## 2.2. Transaction
 
-# B. Bộ lọc tìm kiếm
+| TT | Mô tả | Map |
+|---|---|---|
+| 1 | Cán bộ xử lý mở chức năng; Hệ thống kiểm tra phiên đăng nhập, quyền truy cập và hiển thị màn hình mặc định. | [[Màn hình chính]] |
+| 2 | Cán bộ xử lý nhập điều kiện tìm kiếm/lọc; Hệ thống validate, áp dụng đồng thời các điều kiện và trả danh sách từ trang đầu. | [[Màn hình chính#2. Thông tin tìm kiếm]] |
+| 3 | Cán bộ xử lý đổi sắp xếp hoặc phân trang; Hệ thống giữ nguyên bộ lọc và tải đúng trang dữ liệu. | [[Màn hình chính#5. Phân trang và sắp xếp]] |
+| 6 | Cán bộ xử lý chọn mã/dòng dữ liệu; Hệ thống mở chi tiết chỉ đọc đúng phạm vi quyền. | [[Xem chi tiết phản ánh]] |
 
-| Tên | Loại dữ liệu | Bắt buộc | Mô tả | Mô tả Database | Độ dài |
-| --- | --- | --- | --- | --- | --- |
-| Tìm kiếm | TextInput |  | Tìm theo mã phản ánh, nội dung hoặc địa chỉ; kiểu chứa, không phân biệt hoa thường. | REPORT_CODE / DESCRIPTION / ADDRESS | 500 |
-| Lĩnh vực | Select |  | Lọc theo lĩnh vực AI hoặc lĩnh vực đã xác nhận. | CATEGORY | 100 |
-| Trạng thái | Select |  | Tất cả, Đã tiếp nhận, Chờ kiểm tra, Đã chuyển, Đang xử lý, Đã xử lý. | STATUS | 30 |
-| Từ ngày | DatePicker |  | Lọc từ ngày tạo. | CREATED_AT (>=) | DATE |
-| Đến ngày | DatePicker |  | Lọc đến ngày tạo. Từ ngày không lớn hơn Đến ngày. | CREATED_AT (<=) | DATE |
-| Làm mới | Button |  | Xóa điều kiện lọc và tải lại danh sách mặc định. |  |  |
-| Tìm kiếm | Button |  | Áp dụng đồng thời các điều kiện theo logic AND. |  |  |
+# 3. Màn hình chính
 
-# C. Danh sách phản ánh
+Thông tin do [[Màn hình chính]] quản lý.
 
-| Cột | Loại dữ liệu | Mô tả | Mô tả Database |
-| --- | --- | --- | --- |
-| STT | Number | Tự động đánh số. | ID |
-| Mã phản ánh | Link | Click mở màn Xác nhận phân loại. | REPORT_CODE |
-| Nội dung | FormedText | Nội dung rút gọn. | DESCRIPTION |
-| AI phân loại | FormedText | Category do AI dự đoán. | AI_CLASSIFICATION.CATEGORY |
-| Tin cậy | Progress/Badge | Confidence AI; dưới 70% hiển thị cảnh báo. | AI_CLASSIFICATION.CONFIDENCE |
-| Trạng thái | Badge | Trạng thái xử lý hiện tại. | STATUS |
-| Ngày tạo | DateTime | Thời gian tiếp nhận. | CREATED_AT |
-| Thao tác | Menu | Xem/Xác nhận phân loại. |  |
+# 4. Thêm mới
 
-# D. Phân trang
+Không áp dụng: chức năng không phát sinh một đối tượng mới độc lập.
 
-| Tiêu đề | Mô tả |
-| --- | --- |
-| Hiển thị thông tin | `Hiển thị X–Y / Z bản ghi`. |
-| Số bản ghi/trang | 5, 10, 20, 50; mặc định 10. |
-| Điều hướng | Trang đầu, Previous, số trang, Next; có `…` nếu nhiều trang. |
+# 5. Cập nhật
 
-# E. Quy tắc nghiệp vụ
+Không áp dụng: chức năng chỉ đọc/điều hướng hoặc cập nhật được thực hiện tại nghiệp vụ sở hữu dữ liệu.
 
-| Mã | Quy tắc |
-| --- | --- |
-| BR-01 | Confidence dưới 70% phải được đánh dấu để cán bộ chú ý kiểm tra. |
-| BR-02 | `CITIZEN_FLAG=1` phải hiển thị trạng thái/cảnh báo `Cần kiểm tra`. |
-| BR-03 | Mã phản ánh phải mở được màn Xác nhận / chỉnh phân loại AI. |
-| BR-04 | Bộ lọc kết hợp theo logic AND. |
-| BR-05 | Không có kết quả hiển thị `Không có dữ liệu.` |
+# 6. Xem chi tiết
 
-# F. Validation metric
+Thông tin do [[Xem chi tiết phản ánh]] quản lý.
 
-| Mã | Chỉ số | Cách tính / mục tiêu |
-| --- | --- | --- |
-| VM-01 | AI classification accuracy | `AI_CORRECT=1 / Tổng phản ánh đã xác nhận`; mục tiêu 70–80% trở lên trong 4 tuần đầu. |
-| VM-02 | Thời gian đến đơn vị tiếp nhận | `ROUTED_AT - CREATED_AT`; mục tiêu trung bình < 24 giờ. |
+# 7. Luồng trạng thái
+
+| Trạng thái nguồn | Hành động | Trạng thái đích | Actor | Điều kiện |
+|---|---|---|---|---|
+| Mới gửi | Tiếp nhận hợp lệ | Đã tiếp nhận | Cán bộ tiếp nhận | Hồ sơ đủ thông tin tối thiểu |
+| Đã tiếp nhận | Xác nhận phân loại | Đã xác minh | Cán bộ xử lý | Có nhãn cuối cùng và lý do override nếu thay AI |
+| Đã xác minh | Định tuyến/phân công | Đang xử lý | Cán bộ/Quản trị viên | Có đơn vị, cán bộ và SLA hợp lệ |
+| Đang xử lý | Yêu cầu bổ sung | Chờ bổ sung | Cán bộ xử lý | Nêu rõ nội dung và hạn phản hồi |
+| Chờ bổ sung | Nhận đủ thông tin | Đang xử lý | Cán bộ xử lý | Dữ liệu bổ sung hợp lệ |
+| Đang xử lý | Hoàn tất | Đã hoàn thành | Cán bộ xử lý | Có kết quả và bằng chứng xử lý |
+| Đã hoàn thành | Đóng hồ sơ | Đã đóng | Hệ thống/Người có quyền | Hết thời gian phản hồi hoặc đã xác nhận |
+
+# 8. Phân quyền và audit
+
+- Quyền xem, tạo, sửa, xuất dữ liệu và thao tác trạng thái phải tách riêng; tên mã quyền chưa được cung cấp trong repo.
+- Mọi thao tác thay đổi dữ liệu phải lưu actor, thời gian, giá trị trước/sau, lý do (nếu có), IP/request-id khi backend hỗ trợ.
+- Không cho phép thao tác ngoài phạm vi đơn vị/dữ liệu; hệ thống trả thông báo không đủ quyền và không tiết lộ dữ liệu.
+
+# 9. Câu hỏi mở / gap
+
+- [ ] Chưa có DDL/use-case nguồn để xác nhận bảng, cột, độ dài, unique và quan hệ dữ liệu.
+- [ ] Chưa có danh mục mã quyền chính thức cho chức năng.
+- [ ] Cần BA xác nhận SLA, trạng thái kết thúc và chính sách lưu trữ/audit.
+- [ ] Cần xác nhận API, quy tắc đồng thời và thông báo lỗi chuẩn.
+
+# 10. Mục lục màn hình
+
+- [[Màn hình chính]]
+- [[Xem chi tiết phản ánh]]

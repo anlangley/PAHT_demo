@@ -1,58 +1,73 @@
-| Thuộc tính | Nội dung |
-| --- | --- |
-| Module | `business-document/models/citizen-portal/chon-vi-tri` |
-| Menu | Trống đồng AI / Gửi phản ánh / Vị trí |
-| Mô tả | Dùng để ghi nhận vị trí xảy ra sự việc bằng GPS/bản đồ hoặc địa chỉ nhập thủ công, phục vụ AI và cán bộ xác định đơn vị có thẩm quyền. |
+# 1. Thông tin chung
 
+| Tiêu đề | Nội dung |
+|---|---|
+| Module | Cổng người dân (`citizen-portal`) |
+| Chức năng | Chọn vị trí phản ánh |
+| Đường dẫn prototype | `modules/citizen-portal/chon-vi-tri/index.html` |
+| Actor chính | Người dân |
+| Mục tiêu | Chọn địa chỉ và tọa độ trên bản đồ mock. |
+| Phạm vi | citizen-location; dữ liệu hiển thị và thao tác phải giới hạn theo vai trò, đơn vị và quyền dữ liệu. |
+| Ngoài phạm vi | Không mô tả API, hạ tầng triển khai hoặc thuật toán AI chi tiết. |
 
-# Tổng quan màn Chọn vị trí
+# 2. Usecase
 
-A. Stepper  
-B. Bản đồ và GPS  
-C. Thông tin địa chỉ  
-D. Button  
-E. Validation  
-F. Quy tắc nghiệp vụ
+## 2.1. Danh sách usecase
 
-# A. Stepper
+| TT | Tên usecase | Actor | Tiền điều kiện | Kết quả |
+|---|---|---|---|---|
+| 1 | Truy cập Chọn vị trí phản ánh | Người dân | Có phiên hợp lệ và quyền xem | Hiển thị dữ liệu trong phạm vi quyền |
+| 2 | Tìm kiếm, lọc, sắp xếp và phân trang | Người dân | Đã mở chức năng | Danh sách phản ánh đúng điều kiện |
 
-Hiển thị: **1. Nội dung → 2. Vị trí → 3. AI xác nhận**. Bước **Vị trí** ở trạng thái active.
+## 2.2. Transaction
 
-# B. Bản đồ và GPS
+| TT | Mô tả | Map |
+|---|---|---|
+| 1 | Người dân mở chức năng; Hệ thống kiểm tra phiên đăng nhập, quyền truy cập và hiển thị màn hình mặc định. | [[Màn hình chính]] |
+| 2 | Người dân nhập điều kiện tìm kiếm/lọc; Hệ thống validate, áp dụng đồng thời các điều kiện và trả danh sách từ trang đầu. | [[Màn hình chính#2. Thông tin tìm kiếm]] |
+| 3 | Người dân đổi sắp xếp hoặc phân trang; Hệ thống giữ nguyên bộ lọc và tải đúng trang dữ liệu. | [[Màn hình chính#5. Phân trang và sắp xếp]] |
 
-| Tên | Loại dữ liệu | Bắt buộc | Mô tả | Mô tả Database | Độ dài |
-| --- | --- | --- | --- | --- | --- |
-| Bản đồ | Map | x | Hiển thị vị trí phản ánh. Prototype có thể dùng bản đồ mô phỏng; khi tích hợp thật có thể gắn nhà cung cấp bản đồ phù hợp. | CITIZEN_REPORT.LATITUDE / LONGITUDE | DECIMAL |
-| Dùng vị trí hiện tại | Button |  | Xin quyền geolocation của trình duyệt. Thành công: cập nhật vĩ độ, kinh độ và vị trí pin. Thất bại: cho phép nhập địa chỉ thủ công. |  |  |
-| Vĩ độ | TextInput |  | Readonly nếu lấy từ GPS. | CITIZEN_REPORT.LATITUDE | 20 |
-| Kinh độ | TextInput |  | Readonly nếu lấy từ GPS. | CITIZEN_REPORT.LONGITUDE | 20 |
+# 3. Màn hình chính
 
-# C. Thông tin địa chỉ
+Thông tin do [[Màn hình chính]] quản lý.
 
-| Tên | Loại dữ liệu | Bắt buộc | Mô tả | Mô tả Database | Độ dài |
-| --- | --- | --- | --- | --- | --- |
-| Địa chỉ | TextInput | x | Địa chỉ xảy ra sự việc. Cho phép người dùng chỉnh sửa để mô tả rõ hơn địa điểm. | CITIZEN_REPORT.ADDRESS | 500 |
-| Xác nhận vị trí | Checkbox | x | Người dùng xác nhận vị trí đang hiển thị đúng với nơi xảy ra sự việc. |  |  |
+# 4. Thêm mới
 
-# D. Button
+Không áp dụng: chức năng không phát sinh một đối tượng mới độc lập.
 
-| Tên | Loại dữ liệu | Mô tả |
-| --- | --- | --- |
-| Quay lại | Button | Trở về màn Nội dung và giữ draft. |
-| Tiếp tục | Button | Kiểm tra vị trí hợp lệ rồi sang màn AI phân tích. |
+# 5. Cập nhật
 
-# E. Validation
+Không áp dụng: chức năng chỉ đọc/điều hướng hoặc cập nhật được thực hiện tại nghiệp vụ sở hữu dữ liệu.
 
-| Trường hợp | Thông báo |
-| --- | --- |
-| Không có GPS và địa chỉ trống | `Vui lòng cung cấp vị trí xảy ra sự việc.` |
-| Chưa xác nhận vị trí | `Vui lòng xác nhận đây là vị trí xảy ra sự việc.` |
-| Trình duyệt từ chối GPS | `Không thể lấy vị trí hiện tại. Bạn có thể nhập địa chỉ thủ công.` |
+# 6. Xem chi tiết
 
-# F. Quy tắc nghiệp vụ
+Không có màn hình chi tiết độc lập; dữ liệu được hiển thị trực tiếp tại màn hình chính.
 
-| Mã | Quy tắc |
-| --- | --- |
-| BR-01 | Phản ánh phải có địa chỉ hoặc tọa độ hợp lệ trước khi gửi. |
-| BR-02 | GPS là tiện ích hỗ trợ, không được chặn người dùng nếu họ nhập được địa chỉ thủ công. |
-| BR-03 | Khi quay lại bước Nội dung, dữ liệu vị trí đã nhập phải được giữ trong draft. |
+# 7. Luồng trạng thái
+
+| Trạng thái nguồn | Hành động | Trạng thái đích | Actor | Điều kiện |
+|---|---|---|---|---|
+| Mới gửi | Tiếp nhận hợp lệ | Đã tiếp nhận | Cán bộ tiếp nhận | Hồ sơ đủ thông tin tối thiểu |
+| Đã tiếp nhận | Xác nhận phân loại | Đã xác minh | Cán bộ xử lý | Có nhãn cuối cùng và lý do override nếu thay AI |
+| Đã xác minh | Định tuyến/phân công | Đang xử lý | Cán bộ/Quản trị viên | Có đơn vị, cán bộ và SLA hợp lệ |
+| Đang xử lý | Yêu cầu bổ sung | Chờ bổ sung | Cán bộ xử lý | Nêu rõ nội dung và hạn phản hồi |
+| Chờ bổ sung | Nhận đủ thông tin | Đang xử lý | Cán bộ xử lý | Dữ liệu bổ sung hợp lệ |
+| Đang xử lý | Hoàn tất | Đã hoàn thành | Cán bộ xử lý | Có kết quả và bằng chứng xử lý |
+| Đã hoàn thành | Đóng hồ sơ | Đã đóng | Hệ thống/Người có quyền | Hết thời gian phản hồi hoặc đã xác nhận |
+
+# 8. Phân quyền và audit
+
+- Quyền xem, tạo, sửa, xuất dữ liệu và thao tác trạng thái phải tách riêng; tên mã quyền chưa được cung cấp trong repo.
+- Mọi thao tác thay đổi dữ liệu phải lưu actor, thời gian, giá trị trước/sau, lý do (nếu có), IP/request-id khi backend hỗ trợ.
+- Không cho phép thao tác ngoài phạm vi đơn vị/dữ liệu; hệ thống trả thông báo không đủ quyền và không tiết lộ dữ liệu.
+
+# 9. Câu hỏi mở / gap
+
+- [ ] Chưa có DDL/use-case nguồn để xác nhận bảng, cột, độ dài, unique và quan hệ dữ liệu.
+- [ ] Chưa có danh mục mã quyền chính thức cho chức năng.
+- [ ] Cần BA xác nhận SLA, trạng thái kết thúc và chính sách lưu trữ/audit.
+- [ ] Cần xác nhận API, quy tắc đồng thời và thông báo lỗi chuẩn.
+
+# 10. Mục lục màn hình
+
+- [[Màn hình chính]]

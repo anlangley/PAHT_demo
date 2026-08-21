@@ -1,0 +1,70 @@
+/* Shared visual contract for Citizen, Officer and System Administration portals. */
+:root{
+  --platform-primary:#9f0712;
+  --platform-primary-hover:#72040b;
+  --platform-primary-soft:#fff1f1;
+  --platform-heading:#182238;
+  --platform-text:#27344a;
+  --platform-muted:#617087;
+  --platform-border:#e4ded8;
+  --platform-surface:#fff;
+  --platform-page:#fffaf5;
+  --platform-success:#168a50;
+  --platform-warning:#d88400;
+  --platform-danger:#c62828;
+  --platform-radius:12px;
+  --platform-control-height:40px;
+  --platform-shadow:0 4px 16px rgba(48,24,24,.08);
+  --platform-font:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
+}
+html{font-family:var(--platform-font);color:var(--platform-text);background:var(--platform-page)}
+body,button,input,select,textarea{font-family:var(--platform-font)}
+body{color:var(--platform-text);font-size:14px;line-height:1.5;text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4,h5,h6{color:var(--platform-heading);font-weight:700;line-height:1.25;letter-spacing:-.01em}
+h1{font-size:28px}h2{font-size:20px}h3{font-size:16px}h4{font-size:14px}
+p,li,td,th,label,input,select,textarea,button,a{line-height:1.5}
+small,.cp-meta,.ow-meta,.ac-page-desc{color:var(--platform-muted);font-size:12px;line-height:1.45}
+
+/* Shared semantic aliases. */
+body{
+  --cp-primary:var(--platform-primary);--cp-primary-dark:var(--platform-primary-hover);--cp-text:var(--platform-text);--cp-muted:var(--platform-muted);--cp-border:var(--platform-border);--cp-page:var(--platform-page);--cp-soft:var(--platform-primary-soft);
+  --primary:var(--platform-primary);--primary-light:#b70815;--heading:var(--platform-heading);--text:var(--platform-text);--secondary:var(--platform-muted);--muted:var(--platform-muted);--border:var(--platform-border);--surface:var(--platform-surface);--content:var(--platform-page);--selected:var(--platform-primary-soft);
+  --ac-blue-50:var(--platform-primary-soft);--ac-blue-500:#b70815;--ac-blue-600:var(--platform-primary);--ac-blue-700:var(--platform-primary-hover);--ac-text:var(--platform-text);--ac-heading:var(--platform-heading);--ac-muted:var(--platform-muted);--ac-border:var(--platform-border);--ac-surface:var(--platform-surface);--ac-bg:var(--platform-page);
+}
+
+/* Controls and actions share one rhythm. */
+.cp-btn,.ow-btn,.ac-btn,.btn,
+.cp-control,.cp-input,.ow-field input,.ow-field select,.ac-control,input:not([type="checkbox"]):not([type="radio"]),select{
+  min-height:var(--platform-control-height);border-radius:8px;font-size:14px;line-height:1.25
+}
+.cp-btn,.ow-btn,.ac-btn,.btn{font-weight:600;padding-inline:16px}
+.cp-btn-primary,.ow-btn.primary,.ac-btn-primary,.btn.primary{background:var(--platform-primary);border-color:var(--platform-primary);color:#fff}
+.cp-btn-primary:hover,.ow-btn.primary:hover,.ac-btn-primary:hover,.btn.primary:hover{background:var(--platform-primary-hover);border-color:var(--platform-primary-hover)}
+.cp-control,.cp-input,.cp-textarea,.ow-field input,.ow-field select,.ow-field textarea,.ac-control,input,select,textarea{color:var(--platform-text);border-color:var(--platform-border);background:var(--platform-surface)}
+textarea,.cp-textarea,.ow-field textarea{font-size:14px;line-height:1.5}
+label,.cp-field label,.ow-field label,.ac-field label{color:var(--platform-heading);font-size:13px;font-weight:600}
+
+/* Surfaces. */
+.cp-card,.ow-card,.ow-kpi,.ac-card,.ac-kpi,.modern-card,.card{border-color:var(--platform-border);border-radius:var(--platform-radius);background-color:var(--platform-surface);box-shadow:var(--platform-shadow)}
+.cp-title,.ow-topbar h1,.ac-page-title,.title{font-size:28px;line-height:1.25;color:var(--platform-heading);font-weight:700}
+.cp-section-head h2,.ow-card-head h2,.ow-card-head h3,.ac-card-title{font-size:16px;line-height:1.35;color:var(--platform-heading);font-weight:700}
+.cp-hero h1,.cp-feature-copy h2{color:#fff}
+
+/* Tables use the same density and hierarchy. */
+.ow-table,.ac-table,table{color:var(--platform-text);font-size:13px}
+.ow-table th,.ac-table th,table th{color:var(--platform-muted);font-size:12px;font-weight:700;line-height:1.35;background:#faf8f6}
+.ow-table td,.ac-table td{font-size:13px;line-height:1.45}
+.ow-table th,.ow-table td,.ac-table th,.ac-table td{padding-block:12px;border-color:var(--platform-border)}
+
+/* Status components. */
+.cp-badge,.ow-tag,.ac-badge,.modern-badge{font-size:12px;line-height:1.2;font-weight:600;border-radius:999px}
+.ow-tag.green,.ac-badge-green{color:var(--platform-success)}
+.ow-tag.orange,.ac-badge-amber{color:var(--platform-warning)}
+.ow-tag.red,.ac-badge-red{color:var(--platform-danger)}
+
+/* Navigation typography. */
+.cp-brand,.ow-brand strong,.ac-brand strong{font-weight:700;line-height:1.2}
+.cp-nav a,.ow-nav a,.ac-nav a{font-size:14px;font-weight:600;line-height:1.35}
+.ow-topbar,.ac-topbar,.cp-header{background:var(--platform-surface);border-color:var(--platform-border)}
+
+@media(max-width:900px){h1,.cp-title,.ow-topbar h1,.ac-page-title,.title{font-size:24px}h2{font-size:18px}.cp-nav a,.ow-nav a,.ac-nav a{font-size:13px}}

@@ -1,41 +1,72 @@
-| Thuộc tính | Nội dung |
+# 1. Thông tin chung
+
+| Tiêu đề | Nội dung |
 |---|---|
-| Module | `business-document/models/citizen-portal/ho-so-ca-nhan` |
-| Menu | Citizen Portal / Tài khoản / Hồ sơ cá nhân |
-| Mô tả | Xem và cập nhật hồ sơ cá nhân. |
-| Quyền | `CITIZEN` |
+| Module | Cổng người dân (`citizen-portal`) |
+| Chức năng | Hồ sơ cá nhân |
+| Đường dẫn prototype | `modules/citizen-portal/ho-so-ca-nhan/index.html` |
+| Actor chính | Người dân |
+| Mục tiêu | Quản lý thông tin cá nhân, kênh thông báo và consent. |
+| Phạm vi | profile-form; dữ liệu hiển thị và thao tác phải giới hạn theo vai trò, đơn vị và quyền dữ liệu. |
+| Ngoài phạm vi | Không mô tả API, hạ tầng triển khai hoặc thuật toán AI chi tiết. |
 
-# Tổng quan màn Hồ sơ cá nhân
+# 2. Usecase
 
-A. Thành phần dữ liệu/UI  
-B. Button và validation  
-C. Quy tắc nghiệp vụ  
-D. Phân quyền / audit  
+## 2.1. Danh sách usecase
 
-# A. Thành phần dữ liệu/UI
+| TT | Tên usecase | Actor | Tiền điều kiện | Kết quả |
+|---|---|---|---|---|
+| 1 | Truy cập Hồ sơ cá nhân | Người dân | Có phiên hợp lệ và quyền xem | Hiển thị dữ liệu trong phạm vi quyền |
+| 2 | Tìm kiếm, lọc, sắp xếp và phân trang | Người dân | Đã mở chức năng | Danh sách phản ánh đúng điều kiện |
+| 4 | Cập nhật hồ sơ cá nhân | Người dân | Có quyền sửa và bản ghi hợp lệ | Thay đổi được lưu và ghi audit |
 
-| Tên | Loại dữ liệu | Bắt buộc | Mô tả | Mô tả Database | Độ dài |
-|---|---|---|---|---|---|
-| Họ và tên | TextInput | x | Cho phép cập nhật | CITIZEN_PROFILE.FULL_NAME | 200 |
-| Số điện thoại | TextInput | x | Đổi số cần OTP | USER_ACCOUNT.PHONE | 15 |
-| Email | EmailInput |  | Email liên hệ | USER_ACCOUNT.EMAIL | 200 |
+## 2.2. Transaction
 
-# B. Button và validation
+| TT | Mô tả | Map |
+|---|---|---|
+| 1 | Người dân mở chức năng; Hệ thống kiểm tra phiên đăng nhập, quyền truy cập và hiển thị màn hình mặc định. | [[Màn hình chính]] |
+| 2 | Người dân nhập điều kiện tìm kiếm/lọc; Hệ thống validate, áp dụng đồng thời các điều kiện và trả danh sách từ trang đầu. | [[Màn hình chính#2. Thông tin tìm kiếm]] |
+| 3 | Người dân đổi sắp xếp hoặc phân trang; Hệ thống giữ nguyên bộ lọc và tải đúng trang dữ liệu. | [[Màn hình chính#5. Phân trang và sắp xếp]] |
+| 5 | Người dân chọn cập nhật; Hệ thống nạp dữ liệu hiện tại, kiểm tra xung đột và lưu thay đổi có audit. | [[Cập nhật hồ sơ cá nhân]] |
 
-- Button chính phải kiểm tra dữ liệu bắt buộc trước khi thực hiện.
-- Thông báo lỗi hiển thị rõ tại trường hoặc toast; không làm mất dữ liệu đã nhập.
-- Backend phải kiểm tra lại validation và permission.
+# 3. Màn hình chính
 
-# C. Quy tắc nghiệp vụ
+Thông tin do [[Màn hình chính]] quản lý.
 
-| Mã | Quy tắc |
-|---|---|
-| PROFILE-BR-01 | Đổi số điện thoại phải xác thực OTP. |
-| PROFILE-BR-02 | Ghi MODIFIED_AT/MODIFIED_BY. |
-| PROFILE-BR-03 | Không cho chỉnh ACCOUNT_STATUS. |
+# 4. Thêm mới
 
-# D. Phân quyền / audit
+Không áp dụng: chức năng không phát sinh một đối tượng mới độc lập.
 
-- Frontend chỉ ẩn/hiện thao tác theo quyền; backend là nơi quyết định truy cập cuối cùng.
-- Thao tác bảo mật, cấu hình, override hoặc chuyển trạng thái quan trọng phải ghi Audit Log.
-- Không ghi password, OTP, token, API key hoặc secret dạng rõ vào log.
+# 5. Cập nhật
+
+Thông tin do [[Cập nhật hồ sơ cá nhân]] quản lý.
+
+# 6. Xem chi tiết
+
+Không có màn hình chi tiết độc lập; dữ liệu được hiển thị trực tiếp tại màn hình chính.
+
+# 7. Luồng trạng thái
+
+| Trạng thái nguồn | Hành động | Trạng thái đích | Actor | Điều kiện |
+|---|---|---|---|---|
+| Nháp | Lưu và kích hoạt | Hoạt động | Người có quyền cập nhật | Dữ liệu hợp lệ |
+| Hoạt động | Tạm ngưng | Tạm ngưng | Người có quyền cập nhật | Xác nhận ảnh hưởng |
+| Tạm ngưng | Kích hoạt lại | Hoạt động | Người có quyền cập nhật | Không xung đột cấu hình |
+
+# 8. Phân quyền và audit
+
+- Quyền xem, tạo, sửa, xuất dữ liệu và thao tác trạng thái phải tách riêng; tên mã quyền chưa được cung cấp trong repo.
+- Mọi thao tác thay đổi dữ liệu phải lưu actor, thời gian, giá trị trước/sau, lý do (nếu có), IP/request-id khi backend hỗ trợ.
+- Không cho phép thao tác ngoài phạm vi đơn vị/dữ liệu; hệ thống trả thông báo không đủ quyền và không tiết lộ dữ liệu.
+
+# 9. Câu hỏi mở / gap
+
+- [ ] Chưa có DDL/use-case nguồn để xác nhận bảng, cột, độ dài, unique và quan hệ dữ liệu.
+- [ ] Chưa có danh mục mã quyền chính thức cho chức năng.
+- [ ] Cần BA xác nhận SLA, trạng thái kết thúc và chính sách lưu trữ/audit.
+- [ ] Cần xác nhận API, quy tắc đồng thời và thông báo lỗi chuẩn.
+
+# 10. Mục lục màn hình
+
+- [[Màn hình chính]]
+- [[Cập nhật hồ sơ cá nhân]]

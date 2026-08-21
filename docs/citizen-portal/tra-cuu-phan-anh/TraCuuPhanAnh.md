@@ -1,54 +1,76 @@
-| Thuộc tính | Nội dung |
-| --- | --- |
-| Module | `business-document/models/citizen-portal/tra-cuu-phan-anh` |
-| Menu | Trống đồng AI / Tra cứu phản ánh |
-| Mô tả | Cho phép người dân tra cứu phản ánh đã gửi bằng mã phản ánh và mở chi tiết tiến độ xử lý. |
+# 1. Thông tin chung
 
+| Tiêu đề | Nội dung |
+|---|---|
+| Module | Cổng người dân (`citizen-portal`) |
+| Chức năng | Tra cứu phản ánh |
+| Đường dẫn prototype | `modules/citizen-portal/tra-cuu-phan-anh/index.html` |
+| Actor chính | Người dân |
+| Mục tiêu | Tra cứu trạng thái công khai bằng mã phản ánh. |
+| Phạm vi | citizen-lookup; dữ liệu hiển thị và thao tác phải giới hạn theo vai trò, đơn vị và quyền dữ liệu. |
+| Ngoài phạm vi | Không mô tả API, hạ tầng triển khai hoặc thuật toán AI chi tiết. |
 
-# Tổng quan màn Tra cứu phản ánh
+# 2. Usecase
 
-A. Bộ lọc tra cứu  
-B. Kết quả tra cứu  
-C. Button  
-D. Validation  
-E. Quy tắc nghiệp vụ
+## 2.1. Danh sách usecase
 
-# A. Bộ lọc tra cứu
+| TT | Tên usecase | Actor | Tiền điều kiện | Kết quả |
+|---|---|---|---|---|
+| 1 | Truy cập Tra cứu phản ánh | Người dân | Có phiên hợp lệ và quyền xem | Hiển thị dữ liệu trong phạm vi quyền |
+| 2 | Tìm kiếm, lọc, sắp xếp và phân trang | Người dân | Đã mở chức năng | Danh sách phản ánh đúng điều kiện |
+| 5 | Xem chi tiết phản ánh | Người dân | Có quyền xem bản ghi | Chi tiết được hiển thị chỉ đọc |
 
-| Tên | Loại dữ liệu | Bắt buộc | Mô tả | Mô tả Database | Độ dài |
-| --- | --- | --- | --- | --- | --- |
-| Mã phản ánh | TextInput | x | Nhập mã phản ánh. Placeholder: `PA-2026-00125`. Cho phép nhấn Enter để tra cứu. | CITIZEN_REPORT.REPORT_CODE | 50 |
-| Tra cứu | Button |  | Tìm phản ánh theo mã. |  |  |
+## 2.2. Transaction
 
-# B. Kết quả tra cứu
+| TT | Mô tả | Map |
+|---|---|---|
+| 1 | Người dân mở chức năng; Hệ thống kiểm tra phiên đăng nhập, quyền truy cập và hiển thị màn hình mặc định. | [[Màn hình chính]] |
+| 2 | Người dân nhập điều kiện tìm kiếm/lọc; Hệ thống validate, áp dụng đồng thời các điều kiện và trả danh sách từ trang đầu. | [[Màn hình chính#2. Thông tin tìm kiếm]] |
+| 3 | Người dân đổi sắp xếp hoặc phân trang; Hệ thống giữ nguyên bộ lọc và tải đúng trang dữ liệu. | [[Màn hình chính#5. Phân trang và sắp xếp]] |
+| 6 | Người dân chọn mã/dòng dữ liệu; Hệ thống mở chi tiết chỉ đọc đúng phạm vi quyền. | [[Xem chi tiết phản ánh]] |
 
-| Tên | Loại dữ liệu | Mô tả | Mô tả Database |
-| --- | --- | --- | --- |
-| Mã phản ánh | FormedText | Hiển thị mã tìm thấy. | CITIZEN_REPORT.REPORT_CODE |
-| Nội dung rút gọn | FormedText | Hiển thị mô tả tối đa số dòng phù hợp UI. | CITIZEN_REPORT.DESCRIPTION |
-| Địa chỉ | FormedText | Vị trí xảy ra sự việc. | CITIZEN_REPORT.ADDRESS |
-| Trạng thái | Badge | Hiển thị trạng thái hiện tại. | CITIZEN_REPORT.STATUS |
-| Cập nhật gần nhất | DateTime | Thời gian status log mới nhất. | CITIZEN_REPORT_STATUS_LOG.CREATED_AT |
-| Xem tiến độ | Button | Mở màn Chi tiết phản ánh. |  |
+# 3. Màn hình chính
 
-# C. Button
+Thông tin do [[Màn hình chính]] quản lý.
 
-| Tên | Loại dữ liệu | Mô tả |
-| --- | --- | --- |
-| Tra cứu | Button | Validate mã, tìm dữ liệu và hiển thị kết quả. |
-| Xem tiến độ | Button | Điều hướng sang `chi-tiet-phan-anh` với mã phản ánh hiện tại. |
+# 4. Thêm mới
 
-# D. Validation
+Không áp dụng: chức năng không phát sinh một đối tượng mới độc lập.
 
-| Trường hợp | Thông báo |
-| --- | --- |
-| Mã trống | `Vui lòng nhập mã phản ánh.` |
-| Không tìm thấy | `Không tìm thấy phản ánh tương ứng.` |
+# 5. Cập nhật
 
-# E. Quy tắc nghiệp vụ
+Không áp dụng: chức năng chỉ đọc/điều hướng hoặc cập nhật được thực hiện tại nghiệp vụ sở hữu dữ liệu.
 
-| Mã | Quy tắc |
-| --- | --- |
-| BR-01 | Tra cứu MVP sử dụng mã phản ánh. |
-| BR-02 | Không hiển thị AI confidence, ghi chú nội bộ hoặc dữ liệu quản trị cho người dân. |
-| BR-03 | Mã hợp lệ phải mở được màn chi tiết tiến độ tương ứng. |
+# 6. Xem chi tiết
+
+Thông tin do [[Xem chi tiết phản ánh]] quản lý.
+
+# 7. Luồng trạng thái
+
+| Trạng thái nguồn | Hành động | Trạng thái đích | Actor | Điều kiện |
+|---|---|---|---|---|
+| Mới gửi | Tiếp nhận hợp lệ | Đã tiếp nhận | Cán bộ tiếp nhận | Hồ sơ đủ thông tin tối thiểu |
+| Đã tiếp nhận | Xác nhận phân loại | Đã xác minh | Cán bộ xử lý | Có nhãn cuối cùng và lý do override nếu thay AI |
+| Đã xác minh | Định tuyến/phân công | Đang xử lý | Cán bộ/Quản trị viên | Có đơn vị, cán bộ và SLA hợp lệ |
+| Đang xử lý | Yêu cầu bổ sung | Chờ bổ sung | Cán bộ xử lý | Nêu rõ nội dung và hạn phản hồi |
+| Chờ bổ sung | Nhận đủ thông tin | Đang xử lý | Cán bộ xử lý | Dữ liệu bổ sung hợp lệ |
+| Đang xử lý | Hoàn tất | Đã hoàn thành | Cán bộ xử lý | Có kết quả và bằng chứng xử lý |
+| Đã hoàn thành | Đóng hồ sơ | Đã đóng | Hệ thống/Người có quyền | Hết thời gian phản hồi hoặc đã xác nhận |
+
+# 8. Phân quyền và audit
+
+- Quyền xem, tạo, sửa, xuất dữ liệu và thao tác trạng thái phải tách riêng; tên mã quyền chưa được cung cấp trong repo.
+- Mọi thao tác thay đổi dữ liệu phải lưu actor, thời gian, giá trị trước/sau, lý do (nếu có), IP/request-id khi backend hỗ trợ.
+- Không cho phép thao tác ngoài phạm vi đơn vị/dữ liệu; hệ thống trả thông báo không đủ quyền và không tiết lộ dữ liệu.
+
+# 9. Câu hỏi mở / gap
+
+- [ ] Chưa có DDL/use-case nguồn để xác nhận bảng, cột, độ dài, unique và quan hệ dữ liệu.
+- [ ] Chưa có danh mục mã quyền chính thức cho chức năng.
+- [ ] Cần BA xác nhận SLA, trạng thái kết thúc và chính sách lưu trữ/audit.
+- [ ] Cần xác nhận API, quy tắc đồng thời và thông báo lỗi chuẩn.
+
+# 10. Mục lục màn hình
+
+- [[Màn hình chính]]
+- [[Xem chi tiết phản ánh]]

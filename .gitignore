@@ -5,7 +5,6 @@ Desktop.ini
 
 # Editor settings
 .idea/
-.vscode/
 *.swp
 *.swo
 
@@ -13,14 +12,21 @@ Desktop.ini
 *.log
 tmp/
 temp/
+.edge-render-*/
+*-v2.png
 
 # JavaScript dependencies and build output
 node_modules/
 dist/
 build/
 coverage/
+docs/.obsidian/
+artifacts/**/state.json
+**pycache**/
+.superpowers/
 
 # Local environment files
 .env
 .env.*
+.env.json
 !.env.example

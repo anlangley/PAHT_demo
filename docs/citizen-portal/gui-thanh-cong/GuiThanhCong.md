@@ -1,45 +1,73 @@
-| Thuộc tính | Nội dung |
-| --- | --- |
-| Module | `business-document/models/citizen-portal/gui-thanh-cong` |
-| Menu | Trống đồng AI / Gửi phản ánh / Thành công |
-| Mô tả | Xác nhận phản ánh đã được hệ thống tiếp nhận, hiển thị mã phản ánh và cung cấp hành động theo dõi tiến độ. |
+# 1. Thông tin chung
 
+| Tiêu đề | Nội dung |
+|---|---|
+| Module | Cổng người dân (`citizen-portal`) |
+| Chức năng | Gửi phản ánh thành công |
+| Đường dẫn prototype | `modules/citizen-portal/gui-thanh-cong/index.html` |
+| Actor chính | Người dân |
+| Mục tiêu | Biên nhận mã phản ánh và hướng dẫn theo dõi. |
+| Phạm vi | citizen-receipt; dữ liệu hiển thị và thao tác phải giới hạn theo vai trò, đơn vị và quyền dữ liệu. |
+| Ngoài phạm vi | Không mô tả API, hạ tầng triển khai hoặc thuật toán AI chi tiết. |
 
-# Tổng quan màn Gửi thành công
+# 2. Usecase
 
-A. Thông báo kết quả  
-B. Mã phản ánh  
-C. Hành động tiếp theo  
-D. Quy tắc nghiệp vụ
+## 2.1. Danh sách usecase
 
-# A. Thông báo kết quả
+| TT | Tên usecase | Actor | Tiền điều kiện | Kết quả |
+|---|---|---|---|---|
+| 1 | Truy cập Gửi phản ánh thành công | Người dân | Có phiên hợp lệ và quyền xem | Hiển thị dữ liệu trong phạm vi quyền |
+| 2 | Tìm kiếm, lọc, sắp xếp và phân trang | Người dân | Đã mở chức năng | Danh sách phản ánh đúng điều kiện |
 
-| Tên | Loại dữ liệu | Mô tả |
-| --- | --- | --- |
-| Trạng thái gửi | SuccessState | Hiển thị biểu tượng thành công và nội dung `Gửi phản ánh thành công`. |
-| Hướng dẫn | FormedText | Nhắc người dân lưu mã phản ánh để tra cứu tiến độ. |
+## 2.2. Transaction
 
-# B. Mã phản ánh
+| TT | Mô tả | Map |
+|---|---|---|
+| 1 | Người dân mở chức năng; Hệ thống kiểm tra phiên đăng nhập, quyền truy cập và hiển thị màn hình mặc định. | [[Màn hình chính]] |
+| 2 | Người dân nhập điều kiện tìm kiếm/lọc; Hệ thống validate, áp dụng đồng thời các điều kiện và trả danh sách từ trang đầu. | [[Màn hình chính#2. Thông tin tìm kiếm]] |
+| 3 | Người dân đổi sắp xếp hoặc phân trang; Hệ thống giữ nguyên bộ lọc và tải đúng trang dữ liệu. | [[Màn hình chính#5. Phân trang và sắp xếp]] |
 
-| Tên | Loại dữ liệu | Mô tả | Mô tả Database | Độ dài |
-| --- | --- | --- | --- | --- |
-| Mã phản ánh | FormedText | Mã hệ thống tự sinh, duy nhất. Format MVP: `PA-YYYY-xxxxx`. | CITIZEN_REPORT.REPORT_CODE | 50 |
-| Trạng thái | Badge | Mặc định sau khi gửi: `Đã tiếp nhận`. | CITIZEN_REPORT.STATUS | 30 |
-| Sao chép mã | Button | Copy mã vào clipboard. |  |  |
+# 3. Màn hình chính
 
-# C. Hành động tiếp theo
+Thông tin do [[Màn hình chính]] quản lý.
 
-| Tên | Loại dữ liệu | Mô tả |
-| --- | --- | --- |
-| Theo dõi phản ánh | Button | Mở màn Chi tiết phản ánh của mã vừa tạo. |
-| Gửi phản ánh khác | Button | Xóa draft hiện tại và mở lại quy trình gửi phản ánh mới. |
-| Về trang chủ | Link/Button | Quay về Trang chủ. |
+# 4. Thêm mới
 
-# D. Quy tắc nghiệp vụ
+Không áp dụng: chức năng không phát sinh một đối tượng mới độc lập.
 
-| Mã | Quy tắc |
-| --- | --- |
-| BR-01 | Mã phản ánh phải được sinh tự động và duy nhất. |
-| BR-02 | Sau khi gửi, trạng thái ban đầu là `RECEIVED` / `Đã tiếp nhận`. |
-| BR-03 | Mã phản ánh phải được hiển thị nổi bật và có chức năng sao chép. |
-| BR-04 | Gửi phản ánh khác phải khởi tạo draft mới, không tái sử dụng dữ liệu phản ánh trước. |
+# 5. Cập nhật
+
+Không áp dụng: chức năng chỉ đọc/điều hướng hoặc cập nhật được thực hiện tại nghiệp vụ sở hữu dữ liệu.
+
+# 6. Xem chi tiết
+
+Không có màn hình chi tiết độc lập; dữ liệu được hiển thị trực tiếp tại màn hình chính.
+
+# 7. Luồng trạng thái
+
+| Trạng thái nguồn | Hành động | Trạng thái đích | Actor | Điều kiện |
+|---|---|---|---|---|
+| Mới gửi | Tiếp nhận hợp lệ | Đã tiếp nhận | Cán bộ tiếp nhận | Hồ sơ đủ thông tin tối thiểu |
+| Đã tiếp nhận | Xác nhận phân loại | Đã xác minh | Cán bộ xử lý | Có nhãn cuối cùng và lý do override nếu thay AI |
+| Đã xác minh | Định tuyến/phân công | Đang xử lý | Cán bộ/Quản trị viên | Có đơn vị, cán bộ và SLA hợp lệ |
+| Đang xử lý | Yêu cầu bổ sung | Chờ bổ sung | Cán bộ xử lý | Nêu rõ nội dung và hạn phản hồi |
+| Chờ bổ sung | Nhận đủ thông tin | Đang xử lý | Cán bộ xử lý | Dữ liệu bổ sung hợp lệ |
+| Đang xử lý | Hoàn tất | Đã hoàn thành | Cán bộ xử lý | Có kết quả và bằng chứng xử lý |
+| Đã hoàn thành | Đóng hồ sơ | Đã đóng | Hệ thống/Người có quyền | Hết thời gian phản hồi hoặc đã xác nhận |
+
+# 8. Phân quyền và audit
+
+- Quyền xem, tạo, sửa, xuất dữ liệu và thao tác trạng thái phải tách riêng; tên mã quyền chưa được cung cấp trong repo.
+- Mọi thao tác thay đổi dữ liệu phải lưu actor, thời gian, giá trị trước/sau, lý do (nếu có), IP/request-id khi backend hỗ trợ.
+- Không cho phép thao tác ngoài phạm vi đơn vị/dữ liệu; hệ thống trả thông báo không đủ quyền và không tiết lộ dữ liệu.
+
+# 9. Câu hỏi mở / gap
+
+- [ ] Chưa có DDL/use-case nguồn để xác nhận bảng, cột, độ dài, unique và quan hệ dữ liệu.
+- [ ] Chưa có danh mục mã quyền chính thức cho chức năng.
+- [ ] Cần BA xác nhận SLA, trạng thái kết thúc và chính sách lưu trữ/audit.
+- [ ] Cần xác nhận API, quy tắc đồng thời và thông báo lỗi chuẩn.
+
+# 10. Mục lục màn hình
+
+- [[Màn hình chính]]

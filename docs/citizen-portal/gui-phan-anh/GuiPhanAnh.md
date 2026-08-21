@@ -1,54 +1,73 @@
-| Thuộc tính | Nội dung |
-| --- | --- |
-| Module | `business-document/models/citizen-portal/gui-phan-anh` |
-| Menu | Trống đồng AI / Gửi phản ánh / Nội dung |
-| Mô tả | Dùng để người dân cung cấp nội dung phản ánh ban đầu gồm hình ảnh hiện trường và mô tả bằng văn bản hoặc giọng nói. Người dân không phải tự chọn lĩnh vực hay phòng ban xử lý. |
+# 1. Thông tin chung
 
+| Tiêu đề | Nội dung |
+|---|---|
+| Module | Cổng người dân (`citizen-portal`) |
+| Chức năng | Gửi phản ánh hiện trường |
+| Đường dẫn prototype | `modules/citizen-portal/gui-phan-anh/index.html` |
+| Actor chính | Người dân |
+| Mục tiêu | Wizard tạo phản ánh với nội dung, ảnh, vị trí và xác nhận. |
+| Phạm vi | citizen-wizard; dữ liệu hiển thị và thao tác phải giới hạn theo vai trò, đơn vị và quyền dữ liệu. |
+| Ngoài phạm vi | Không mô tả API, hạ tầng triển khai hoặc thuật toán AI chi tiết. |
 
-# Tổng quan màn Gửi phản ánh - Nội dung
+# 2. Usecase
 
-A. Stepper  
-B. Form nội dung phản ánh  
-C. Button  
-D. Validation  
-E. Quy tắc nghiệp vụ
+## 2.1. Danh sách usecase
 
-# A. Stepper
+| TT | Tên usecase | Actor | Tiền điều kiện | Kết quả |
+|---|---|---|---|---|
+| 1 | Truy cập Gửi phản ánh hiện trường | Người dân | Có phiên hợp lệ và quyền xem | Hiển thị dữ liệu trong phạm vi quyền |
+| 2 | Tìm kiếm, lọc, sắp xếp và phân trang | Người dân | Đã mở chức năng | Danh sách phản ánh đúng điều kiện |
 
-Hiển thị: **1. Nội dung → 2. Vị trí → 3. AI xác nhận**. Bước **Nội dung** ở trạng thái active.
+## 2.2. Transaction
 
-# B. Form nội dung phản ánh
+| TT | Mô tả | Map |
+|---|---|---|
+| 1 | Người dân mở chức năng; Hệ thống kiểm tra phiên đăng nhập, quyền truy cập và hiển thị màn hình mặc định. | [[Màn hình chính]] |
+| 2 | Người dân nhập điều kiện tìm kiếm/lọc; Hệ thống validate, áp dụng đồng thời các điều kiện và trả danh sách từ trang đầu. | [[Màn hình chính#2. Thông tin tìm kiếm]] |
+| 3 | Người dân đổi sắp xếp hoặc phân trang; Hệ thống giữ nguyên bộ lọc và tải đúng trang dữ liệu. | [[Màn hình chính#5. Phân trang và sắp xếp]] |
 
-| Tên | Loại dữ liệu | Bắt buộc | Mô tả | Mô tả Database | Độ dài |
-| --- | --- | --- | --- | --- | --- |
-| Hình ảnh hiện trường | FileUpload | x | Cho phép chụp/tải ảnh `.jpg`, `.jpeg`, `.png`. MVP yêu cầu tối thiểu 01 ảnh. Tối đa 10 MB/tệp. Hiển thị preview và cho phép xóa ảnh trước khi tiếp tục. | CITIZEN_REPORT_ATTACHMENT.FILE_URL; TYPE='IMAGE' | 10 MB/tệp |
-| Mô tả vấn đề | Textarea | x | Người dân mô tả tự do sự việc. Không yêu cầu thuật ngữ hành chính. Placeholder ví dụ: `Có một ổ gà lớn trước số nhà 125...`. | CITIZEN_REPORT.DESCRIPTION | 1000 |
-| Mô tả bằng giọng nói | Button |  | Kích hoạt Speech-to-Text. Prototype hiện dùng mock data để điền nội dung vào trường Mô tả vấn đề. | CITIZEN_REPORT.VOICE_TEXT | 1000 |
-| Bộ đếm ký tự | FormedText |  | Hiển thị số ký tự đã nhập / 1000. |  |  |
+# 3. Màn hình chính
 
-# C. Button
+Thông tin do [[Màn hình chính]] quản lý.
 
-| Tên | Loại dữ liệu | Bắt buộc | Mô tả | Mô tả Database | Độ dài |
-| --- | --- | --- | --- | --- | --- |
-| Hủy | Button |  | Quay về Trang chủ, không tạo phản ánh. |  |  |
-| Tiếp tục | Button |  | Kiểm tra dữ liệu bắt buộc, lưu draft và điều hướng sang màn Chọn vị trí. |  |  |
+# 4. Thêm mới
 
-# D. Validation
+Không áp dụng: chức năng không phát sinh một đối tượng mới độc lập.
 
-| Trường hợp | Thông báo |
-| --- | --- |
-| Chưa có ảnh | `Vui lòng thêm ít nhất 01 ảnh hiện trường.` |
-| Chưa nhập mô tả | `Vui lòng nhập mô tả vấn đề.` |
-| Mô tả vượt 1000 ký tự | `Mô tả không được vượt quá 1000 ký tự.` |
-| File sai định dạng | `Chỉ cho phép ảnh JPG, JPEG hoặc PNG.` |
-| File vượt dung lượng | `Kích thước ảnh tối đa 10 MB.` |
+# 5. Cập nhật
 
-# E. Quy tắc nghiệp vụ
+Không áp dụng: chức năng chỉ đọc/điều hướng hoặc cập nhật được thực hiện tại nghiệp vụ sở hữu dữ liệu.
 
-| Mã | Quy tắc |
-| --- | --- |
-| BR-01 | Bắt buộc có mô tả phản ánh. |
-| BR-02 | MVP yêu cầu tối thiểu 01 ảnh hiện trường. |
-| BR-03 | Ảnh chỉ nhận JPG/JPEG/PNG, tối đa 10 MB/tệp. |
-| BR-04 | Không hiển thị trường Lĩnh vực/Phòng ban cho người dân. |
-| BR-05 | Khi nhấn Tiếp tục, dữ liệu được lưu draft để giữ lại khi người dùng quay lại bước trước. |
+# 6. Xem chi tiết
+
+Không có màn hình chi tiết độc lập; dữ liệu được hiển thị trực tiếp tại màn hình chính.
+
+# 7. Luồng trạng thái
+
+| Trạng thái nguồn | Hành động | Trạng thái đích | Actor | Điều kiện |
+|---|---|---|---|---|
+| Mới gửi | Tiếp nhận hợp lệ | Đã tiếp nhận | Cán bộ tiếp nhận | Hồ sơ đủ thông tin tối thiểu |
+| Đã tiếp nhận | Xác nhận phân loại | Đã xác minh | Cán bộ xử lý | Có nhãn cuối cùng và lý do override nếu thay AI |
+| Đã xác minh | Định tuyến/phân công | Đang xử lý | Cán bộ/Quản trị viên | Có đơn vị, cán bộ và SLA hợp lệ |
+| Đang xử lý | Yêu cầu bổ sung | Chờ bổ sung | Cán bộ xử lý | Nêu rõ nội dung và hạn phản hồi |
+| Chờ bổ sung | Nhận đủ thông tin | Đang xử lý | Cán bộ xử lý | Dữ liệu bổ sung hợp lệ |
+| Đang xử lý | Hoàn tất | Đã hoàn thành | Cán bộ xử lý | Có kết quả và bằng chứng xử lý |
+| Đã hoàn thành | Đóng hồ sơ | Đã đóng | Hệ thống/Người có quyền | Hết thời gian phản hồi hoặc đã xác nhận |
+
+# 8. Phân quyền và audit
+
+- Quyền xem, tạo, sửa, xuất dữ liệu và thao tác trạng thái phải tách riêng; tên mã quyền chưa được cung cấp trong repo.
+- Mọi thao tác thay đổi dữ liệu phải lưu actor, thời gian, giá trị trước/sau, lý do (nếu có), IP/request-id khi backend hỗ trợ.
+- Không cho phép thao tác ngoài phạm vi đơn vị/dữ liệu; hệ thống trả thông báo không đủ quyền và không tiết lộ dữ liệu.
+
+# 9. Câu hỏi mở / gap
+
+- [ ] Chưa có DDL/use-case nguồn để xác nhận bảng, cột, độ dài, unique và quan hệ dữ liệu.
+- [ ] Chưa có danh mục mã quyền chính thức cho chức năng.
+- [ ] Cần BA xác nhận SLA, trạng thái kết thúc và chính sách lưu trữ/audit.
+- [ ] Cần xác nhận API, quy tắc đồng thời và thông báo lỗi chuẩn.
+
+# 10. Mục lục màn hình
+
+- [[Màn hình chính]]

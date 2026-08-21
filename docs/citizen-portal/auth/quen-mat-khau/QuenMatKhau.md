@@ -1,41 +1,69 @@
-| Thuộc tính | Nội dung |
+# 1. Thông tin chung
+
+| Tiêu đề | Nội dung |
 |---|---|
-| Module | `business-document/models/citizen-portal/auth/quen-mat-khau` |
-| Menu | Citizen Portal / Tài khoản / Quên mật khẩu |
-| Mô tả | Khôi phục mật khẩu bằng OTP. |
-| Quyền | `PUBLIC` |
+| Module | Cổng người dân (`citizen-portal`) |
+| Chức năng | Quên mật khẩu |
+| Đường dẫn prototype | `modules/citizen-portal/auth/quen-mat-khau/index.html` |
+| Actor chính | Người dân |
+| Mục tiêu | Khôi phục mật khẩu theo flow contact, OTP và mật khẩu mới. |
+| Phạm vi | auth-recovery; dữ liệu hiển thị và thao tác phải giới hạn theo vai trò, đơn vị và quyền dữ liệu. |
+| Ngoài phạm vi | Không mô tả API, hạ tầng triển khai hoặc thuật toán AI chi tiết. |
 
-# Tổng quan màn Quên mật khẩu
+# 2. Usecase
 
-A. Thành phần dữ liệu/UI  
-B. Button và validation  
-C. Quy tắc nghiệp vụ  
-D. Phân quyền / audit  
+## 2.1. Danh sách usecase
 
-# A. Thành phần dữ liệu/UI
+| TT | Tên usecase | Actor | Tiền điều kiện | Kết quả |
+|---|---|---|---|---|
+| 1 | Truy cập Quên mật khẩu | Người dân | Có phiên hợp lệ và quyền xem | Hiển thị dữ liệu trong phạm vi quyền |
+| 2 | Tìm kiếm, lọc, sắp xếp và phân trang | Người dân | Đã mở chức năng | Danh sách phản ánh đúng điều kiện |
 
-| Tên | Loại dữ liệu | Bắt buộc | Mô tả | Mô tả Database | Độ dài |
-|---|---|---|---|---|---|
-| Mật khẩu | PasswordInput | x | Theo password policy | USER_ACCOUNT.PASSWORD_HASH |  |
-| OTP | TextInput | x | Mã xác thực một lần | OTP_TRANSACTION.CODE | 6 |
+## 2.2. Transaction
 
-# B. Button và validation
+| TT | Mô tả | Map |
+|---|---|---|
+| 1 | Người dân mở chức năng; Hệ thống kiểm tra phiên đăng nhập, quyền truy cập và hiển thị màn hình mặc định. | [[Màn hình chính]] |
+| 2 | Người dân nhập điều kiện tìm kiếm/lọc; Hệ thống validate, áp dụng đồng thời các điều kiện và trả danh sách từ trang đầu. | [[Màn hình chính#2. Thông tin tìm kiếm]] |
+| 3 | Người dân đổi sắp xếp hoặc phân trang; Hệ thống giữ nguyên bộ lọc và tải đúng trang dữ liệu. | [[Màn hình chính#5. Phân trang và sắp xếp]] |
 
-- Button chính phải kiểm tra dữ liệu bắt buộc trước khi thực hiện.
-- Thông báo lỗi hiển thị rõ tại trường hoặc toast; không làm mất dữ liệu đã nhập.
-- Backend phải kiểm tra lại validation và permission.
+# 3. Màn hình chính
 
-# C. Quy tắc nghiệp vụ
+Thông tin do [[Màn hình chính]] quản lý.
 
-| Mã | Quy tắc |
-|---|---|
-| AUTH-RESET-BR-01 | Không tiết lộ số điện thoại có tồn tại hay không. |
-| AUTH-RESET-BR-02 | OTP chỉ dùng một lần và có thời hạn. |
-| AUTH-RESET-BR-03 | Đổi mật khẩu thành công vô hiệu các phiên cũ. |
-| AUTH-RESET-BR-04 | Ghi Security Audit Log. |
+# 4. Thêm mới
 
-# D. Phân quyền / audit
+Không áp dụng: chức năng không phát sinh một đối tượng mới độc lập.
 
-- Frontend chỉ ẩn/hiện thao tác theo quyền; backend là nơi quyết định truy cập cuối cùng.
-- Thao tác bảo mật, cấu hình, override hoặc chuyển trạng thái quan trọng phải ghi Audit Log.
-- Không ghi password, OTP, token, API key hoặc secret dạng rõ vào log.
+# 5. Cập nhật
+
+Không áp dụng: chức năng chỉ đọc/điều hướng hoặc cập nhật được thực hiện tại nghiệp vụ sở hữu dữ liệu.
+
+# 6. Xem chi tiết
+
+Không có màn hình chi tiết độc lập; dữ liệu được hiển thị trực tiếp tại màn hình chính.
+
+# 7. Luồng trạng thái
+
+| Trạng thái nguồn | Hành động | Trạng thái đích | Actor | Điều kiện |
+|---|---|---|---|---|
+| Nháp | Lưu và kích hoạt | Hoạt động | Người có quyền cập nhật | Dữ liệu hợp lệ |
+| Hoạt động | Tạm ngưng | Tạm ngưng | Người có quyền cập nhật | Xác nhận ảnh hưởng |
+| Tạm ngưng | Kích hoạt lại | Hoạt động | Người có quyền cập nhật | Không xung đột cấu hình |
+
+# 8. Phân quyền và audit
+
+- Quyền xem, tạo, sửa, xuất dữ liệu và thao tác trạng thái phải tách riêng; tên mã quyền chưa được cung cấp trong repo.
+- Mọi thao tác thay đổi dữ liệu phải lưu actor, thời gian, giá trị trước/sau, lý do (nếu có), IP/request-id khi backend hỗ trợ.
+- Không cho phép thao tác ngoài phạm vi đơn vị/dữ liệu; hệ thống trả thông báo không đủ quyền và không tiết lộ dữ liệu.
+
+# 9. Câu hỏi mở / gap
+
+- [ ] Chưa có DDL/use-case nguồn để xác nhận bảng, cột, độ dài, unique và quan hệ dữ liệu.
+- [ ] Chưa có danh mục mã quyền chính thức cho chức năng.
+- [ ] Cần BA xác nhận SLA, trạng thái kết thúc và chính sách lưu trữ/audit.
+- [ ] Cần xác nhận API, quy tắc đồng thời và thông báo lỗi chuẩn.
+
+# 10. Mục lục màn hình
+
+- [[Màn hình chính]]

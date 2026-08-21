@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Quản trị hệ thống — Phản ánh hiện trường</title>
+  <link rel="stylesheet" href="../assets/styles.css">
+  <link rel="stylesheet" href="../assets/ui-enhance.css">
+  <link rel="stylesheet" href="assets/admin-console.css">
+</head>
+<body class="ac-body">
+  <a class="ac-skip" href="#admin-content">Bỏ qua điều hướng</a>
+  <div id="adminApp" class="ac-app">
+    <aside id="adminSidebar" class="ac-sidebar" aria-label="Điều hướng quản trị"></aside>
+    <div class="ac-shell">
+      <header id="adminTopbar" class="ac-topbar"></header>
+      <main id="admin-content" class="ac-content" tabindex="-1"></main>
+      <footer class="ac-footer"><span>© 2026 Hệ thống Phản ánh hiện trường</span><span>Phiên bản 1.0.0 · Prototype</span></footer>
+    </div>
+  </div>
+  <button id="adminBackdrop" class="ac-backdrop" type="button" aria-label="Đóng điều hướng" hidden></button>
+  <div id="adminToast" class="ac-toast" role="status" aria-live="polite"></div>
+  <script src="../assets/platform.js"></script>
+  <script src="assets/admin-console.js"></script>
+  <script src="assets/admin-functional.js"></script>
+</body>
+</html>

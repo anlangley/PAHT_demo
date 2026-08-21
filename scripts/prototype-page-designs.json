@@ -1,0 +1,397 @@
+{
+  "pages": {
+    "citizen-portal/trang-chu": {
+      "title": "Trang chủ người dân",
+      "layout": "citizen-landing",
+      "summary": "Cổng gửi và theo dõi phản ánh hiện trường dành cho người dân.",
+      "steps": ["Mô tả sự việc", "Đính kèm hình ảnh", "Chọn vị trí", "Theo dõi xử lý"],
+      "cards": [
+        { "title": "Gửi phản ánh", "text": "Tạo phản ánh mới với nội dung, ảnh và vị trí." },
+        { "title": "Tra cứu phản ánh", "text": "Theo dõi trạng thái bằng mã phản ánh." },
+        { "title": "Phản ánh của tôi", "text": "Quản lý các phản ánh đã gửi khi đăng nhập." }
+      ],
+      "filters": ["Mã phản ánh", "Trạng thái"],
+      "columns": ["Mã", "Nội dung", "Trạng thái", "SLA"],
+      "actions": ["Gửi phản ánh", "Tra cứu"],
+      "emptyState": "Chưa có phản ánh công khai phù hợp."
+    },
+    "citizen-portal/auth/dang-ky": {
+      "title": "Đăng ký tài khoản",
+      "layout": "auth-register",
+      "summary": "Tạo tài khoản người dân và xác thực OTP mock.",
+      "steps": ["Thông tin liên hệ", "Xác thực OTP"],
+      "fields": ["Họ tên", "Số điện thoại", "Email", "Mật khẩu", "Mã OTP", "Đồng ý điều khoản"],
+      "cards": [
+        { "title": "Bảo vệ dữ liệu", "text": "Thông tin cá nhân chỉ dùng cho nghiệp vụ phản ánh." },
+        { "title": "OTP mock", "text": "Prototype mô phỏng bước xác thực không gửi thật." }
+      ],
+      "actions": ["Gửi OTP", "Hoàn tất đăng ký"],
+      "emptyState": "Nhập đủ thông tin để kích hoạt bước OTP."
+    },
+    "citizen-portal/auth/dang-nhap": {
+      "title": "Đăng nhập người dân",
+      "layout": "auth-login",
+      "summary": "Đăng nhập để gửi và theo dõi phản ánh cá nhân.",
+      "fields": ["Email hoặc số điện thoại", "Mật khẩu"],
+      "cards": [
+        { "title": "Quên mật khẩu", "text": "Khôi phục bằng OTP mock." },
+        { "title": "Chưa có tài khoản", "text": "Đăng ký nhanh bằng thông tin liên hệ." }
+      ],
+      "actions": ["Đăng nhập", "Đăng ký"],
+      "emptyState": "Thông tin đăng nhập chưa được nhập."
+    },
+    "citizen-portal/auth/quen-mat-khau": {
+      "title": "Quên mật khẩu",
+      "layout": "auth-recovery",
+      "summary": "Khôi phục mật khẩu theo flow contact, OTP và mật khẩu mới.",
+      "steps": ["Xác nhận liên hệ", "Nhập OTP", "Tạo mật khẩu mới"],
+      "fields": ["Email hoặc số điện thoại", "Mã OTP", "Mật khẩu mới"],
+      "cards": [
+        { "title": "An toàn tài khoản", "text": "OTP chỉ có hiệu lực trong phiên prototype." },
+        { "title": "Thông báo", "text": "Hiển thị toast khi đổi mật khẩu thành công." }
+      ],
+      "actions": ["Gửi OTP", "Đổi mật khẩu"],
+      "emptyState": "Nhập liên hệ để bắt đầu khôi phục."
+    },
+    "citizen-portal/gui-phan-anh": {
+      "title": "Gửi phản ánh hiện trường",
+      "layout": "citizen-wizard",
+      "summary": "Wizard tạo phản ánh với nội dung, ảnh, vị trí và xác nhận.",
+      "steps": ["Nội dung", "Hình ảnh", "Vị trí", "Xác nhận"],
+      "fields": ["Loại phản ánh", "Mô tả", "Ảnh đính kèm", "Địa chỉ", "Tọa độ"],
+      "cards": [
+        { "title": "Kiểm tra dữ liệu", "text": "Mô tả và vị trí là thông tin bắt buộc." },
+        { "title": "Mã phản ánh", "text": "Sinh mã mock sau khi gửi thành công." }
+      ],
+      "actions": ["Lưu nháp", "Gửi phản ánh"],
+      "emptyState": "Chưa có dữ liệu phản ánh được nhập."
+    },
+    "citizen-portal/chon-vi-tri": {
+      "title": "Chọn vị trí phản ánh",
+      "layout": "citizen-location",
+      "summary": "Chọn địa chỉ và tọa độ trên bản đồ mock.",
+      "fields": ["Tỉnh/Thành phố", "Quận/Huyện", "Địa chỉ chi tiết", "Tọa độ"],
+      "cards": [
+        { "title": "Tìm địa chỉ", "text": "Mô phỏng tìm kiếm theo địa chỉ nhập tay." },
+        { "title": "Xác nhận vị trí", "text": "Gắn tọa độ vào phản ánh trước khi gửi." }
+      ],
+      "actions": ["Tìm vị trí", "Xác nhận"],
+      "emptyState": "Chưa chọn vị trí phản ánh."
+    },
+    "citizen-portal/ai-phan-tich": {
+      "title": "Phân tích đa phương thức",
+      "layout": "citizen-transparency",
+      "summary": "Minh bạch gợi ý AI trước khi cán bộ xác nhận nghiệp vụ.",
+      "cards": [
+        { "title": "Gợi ý phân loại", "text": "AI đề xuất loại phản ánh và độ tin cậy." },
+        { "title": "Không tự động quyết định", "text": "Cán bộ phải xác nhận hoặc override phân loại." }
+      ],
+      "columns": ["Tín hiệu", "Kết quả", "Độ tin cậy", "Ghi chú"],
+      "actions": ["Xem giải thích", "Mở hồ sơ"],
+      "emptyState": "Chưa có kết quả AI cho phản ánh này."
+    },
+    "citizen-portal/gui-thanh-cong": {
+      "title": "Gửi phản ánh thành công",
+      "layout": "citizen-receipt",
+      "summary": "Biên nhận mã phản ánh và hướng dẫn theo dõi.",
+      "steps": ["Đã tiếp nhận", "Phân loại", "Xử lý", "Công khai kết quả"],
+      "cards": [
+        { "title": "Mã phản ánh", "text": "Sao chép mã để tra cứu nhanh." },
+        { "title": "Theo dõi", "text": "Mở chi tiết hoặc tra cứu công khai." }
+      ],
+      "actions": ["Sao chép mã", "Xem chi tiết"],
+      "emptyState": "Không có biên nhận phản ánh."
+    },
+    "citizen-portal/phan-anh-cua-toi": {
+      "title": "Phản ánh của tôi",
+      "layout": "citizen-list",
+      "summary": "Danh sách phản ánh cá nhân theo trạng thái và SLA.",
+      "filters": ["Từ khóa", "Trạng thái", "Khoảng thời gian"],
+      "columns": ["Mã", "Nội dung", "Trạng thái", "Cập nhật cuối"],
+      "actions": ["Lọc", "Mở chi tiết"],
+      "emptyState": "Không có phản ánh cá nhân phù hợp bộ lọc."
+    },
+    "citizen-portal/tra-cuu-phan-anh": {
+      "title": "Tra cứu phản ánh",
+      "layout": "citizen-lookup",
+      "summary": "Tra cứu trạng thái công khai bằng mã phản ánh.",
+      "fields": ["Mã phản ánh", "Số điện thoại xác minh"],
+      "columns": ["Mã", "Trạng thái", "Đơn vị xử lý", "Dự kiến hoàn tất"],
+      "actions": ["Tra cứu", "Xem chi tiết"],
+      "emptyState": "Nhập mã phản ánh để xem kết quả."
+    },
+    "citizen-portal/chi-tiet-phan-anh": {
+      "title": "Chi tiết phản ánh",
+      "layout": "citizen-detail",
+      "summary": "Thông tin phản ánh, timeline xử lý và kết quả công khai.",
+      "steps": ["Đã gửi", "Tiếp nhận", "Đang xử lý", "Hoàn tất"],
+      "cards": [
+        { "title": "Hồ sơ", "text": "Mã, nội dung, vị trí và file đính kèm mock." },
+        { "title": "Kết quả", "text": "Kết luận công khai khi hoàn tất." }
+      ],
+      "actions": ["Tải biên nhận", "Theo dõi"],
+      "emptyState": "Không tìm thấy phản ánh."
+    },
+    "citizen-portal/ho-so-ca-nhan": {
+      "title": "Hồ sơ cá nhân",
+      "layout": "profile-form",
+      "summary": "Quản lý thông tin cá nhân, kênh thông báo và consent.",
+      "fields": ["Họ tên", "Số điện thoại", "Email", "Địa chỉ", "Kênh nhận thông báo", "Đồng ý xử lý dữ liệu"],
+      "cards": [
+        { "title": "Quyền riêng tư", "text": "Cho phép bật/tắt kênh nhận thông báo." },
+        { "title": "Audit", "text": "Mọi thay đổi hồ sơ được ghi nhận mock." }
+      ],
+      "actions": ["Lưu hồ sơ", "Hủy thay đổi"],
+      "emptyState": "Chưa có thay đổi hồ sơ."
+    },
+    "officer-portal/auth/dang-nhap": {
+      "title": "Đăng nhập cán bộ",
+      "layout": "officer-login",
+      "summary": "Đăng nhập theo tài khoản, đơn vị và vai trò xử lý.",
+      "fields": ["Tài khoản cán bộ", "Mật khẩu", "Đơn vị", "Vai trò"],
+      "cards": [
+        { "title": "Bảo mật nghiệp vụ", "text": "Tài khoản cán bộ cần đúng đơn vị và vai trò." },
+        { "title": "Phiên làm việc", "text": "Prototype mô phỏng kiểm tra quyền truy cập." }
+      ],
+      "actions": ["Đăng nhập", "Kiểm tra quyền"],
+      "emptyState": "Chưa chọn vai trò xử lý."
+    },
+    "officer-portal/dashboard": {
+      "title": "Dashboard cán bộ xử lý",
+      "layout": "officer-dashboard",
+      "summary": "Workbench tổng quan queue, SLA và hồ sơ cần xử lý.",
+      "filters": ["Đơn vị", "Trạng thái", "SLA"],
+      "columns": ["Mã", "Loại", "Trạng thái", "SLA"],
+      "actions": ["Mở hồ sơ", "Nhận xử lý"],
+      "emptyState": "Không có hồ sơ đang chờ trong queue."
+    },
+    "officer-portal/tiep-nhan-phan-anh": {
+      "title": "Tiếp nhận phản ánh",
+      "layout": "officer-queue",
+      "summary": "Kiểm tra phản ánh mới và quyết định tiếp nhận.",
+      "filters": ["Loại phản ánh", "Địa bàn", "Độ đầy đủ"],
+      "columns": ["Mã", "Người gửi", "Độ đầy đủ", "SLA"],
+      "actions": ["Tiếp nhận", "Từ chối", "Yêu cầu bổ sung"],
+      "emptyState": "Không còn phản ánh mới cần tiếp nhận."
+    },
+    "officer-portal/xac-nhan-phan-loai": {
+      "title": "Xác nhận phân loại AI",
+      "layout": "officer-ai-review",
+      "summary": "Đối chiếu AI gợi ý với dữ liệu thực tế trước khi phân loại.",
+      "filters": ["Confidence", "Loại AI", "Địa bàn"],
+      "columns": ["Mã", "AI đề xuất", "Confidence", "Quyết định"],
+      "actions": ["Xác nhận", "Override", "Ghi lý do"],
+      "emptyState": "Không có hồ sơ cần xác nhận AI."
+    },
+    "officer-portal/phan-cong-xu-ly": {
+      "title": "Phân công xử lý",
+      "layout": "officer-assignment",
+      "summary": "Gán phản ánh cho đơn vị/cán bộ xử lý và thiết lập SLA.",
+      "fields": ["Đơn vị xử lý", "Cán bộ phụ trách", "SLA", "Ghi chú phân công"],
+      "columns": ["Mã", "Loại", "Đơn vị đề xuất", "SLA"],
+      "actions": ["Phân công", "Đổi đơn vị"],
+      "emptyState": "Không có hồ sơ chờ phân công."
+    },
+    "officer-portal/cong-viec-cua-toi": {
+      "title": "Công việc của tôi",
+      "layout": "officer-taskboard",
+      "summary": "Task board cá nhân theo trạng thái xử lý.",
+      "filters": ["Trạng thái", "SLA", "Từ khóa"],
+      "columns": ["Mã", "Nhiệm vụ", "Trạng thái", "Hạn xử lý"],
+      "actions": ["Nhận việc", "Cập nhật tiến độ"],
+      "emptyState": "Không có công việc phù hợp."
+    },
+    "officer-portal/xu-ly-phan-anh": {
+      "title": "Xử lý phản ánh",
+      "layout": "officer-processing",
+      "summary": "Workspace ghi nhận xử lý, kết quả dự thảo và công khai.",
+      "fields": ["Ghi chú xử lý", "Kết quả dự thảo", "File kết quả", "Trạng thái công khai"],
+      "columns": ["Mã", "Nội dung", "Trạng thái", "Kết quả"],
+      "actions": ["Lưu nháp", "Hoàn tất", "Công khai"],
+      "emptyState": "Chọn hồ sơ để bắt đầu xử lý."
+    },
+    "officer-portal/chuyen-don-vi": {
+      "title": "Chuyển đơn vị",
+      "layout": "officer-transfer",
+      "summary": "Chuyển phản ánh sang đơn vị phù hợp và giữ lịch sử SLA.",
+      "fields": ["Đơn vị hiện tại", "Đơn vị đích", "Lý do chuyển", "Ghi chú SLA"],
+      "columns": ["Mã", "Đơn vị hiện tại", "Đề xuất", "SLA"],
+      "actions": ["Chuyển đơn vị", "Hủy chuyển"],
+      "emptyState": "Không có hồ sơ cần chuyển đơn vị."
+    },
+    "officer-portal/tra-cuu-ho-so": {
+      "title": "Tra cứu hồ sơ",
+      "layout": "officer-search",
+      "summary": "Tra cứu nội bộ nâng cao kèm timeline và audit read-only.",
+      "filters": ["Mã", "Người gửi", "Đơn vị", "Trạng thái"],
+      "columns": ["Mã", "Người gửi", "Đơn vị", "Audit cuối"],
+      "actions": ["Tra cứu", "Xem audit"],
+      "emptyState": "Không có hồ sơ phù hợp điều kiện tìm kiếm."
+    },
+    "system-admin/dashboard": {
+      "title": "Dashboard quản trị hệ thống",
+      "layout": "admin-dashboard",
+      "summary": "Tổng quan KPI, SLA, AI, bottleneck và cảnh báo vận hành.",
+      "filters": ["Kỳ báo cáo", "Đơn vị", "Loại phản ánh"],
+      "columns": ["Chỉ số", "Giá trị", "Xu hướng", "Ngưỡng"],
+      "actions": ["Lọc dashboard", "Drilldown"],
+      "emptyState": "Không có dữ liệu dashboard cho bộ lọc."
+    },
+    "system-admin/quan-ly-phan-anh": {
+      "title": "Quản lý phản ánh",
+      "layout": "admin-supervision",
+      "summary": "Giám sát phản ánh toàn hệ thống và điều phối không sửa ngầm nội dung.",
+      "filters": ["Mã", "Đơn vị", "Trạng thái", "SLA"],
+      "columns": ["Mã", "Đơn vị", "Trạng thái", "Hành động"],
+      "actions": ["Xem hồ sơ", "Điều phối"],
+      "emptyState": "Không có phản ánh phù hợp."
+    },
+    "system-admin/quan-ly-danh-muc": {
+      "title": "Quản lý danh mục",
+      "layout": "admin-crud",
+      "summary": "Quản trị danh mục nghiệp vụ và trạng thái sử dụng.",
+      "fields": ["Mã danh mục", "Tên danh mục", "Nhóm", "Trạng thái"],
+      "columns": ["Mã", "Tên", "Nhóm", "Trạng thái"],
+      "actions": ["Thêm mới", "Lưu", "Khóa"],
+      "emptyState": "Chưa có danh mục phù hợp."
+    },
+    "system-admin/quan-ly-don-vi": {
+      "title": "Quản lý đơn vị",
+      "layout": "admin-crud",
+      "summary": "Quản lý đơn vị xử lý theo cấp, địa bàn và trạng thái.",
+      "fields": ["Mã đơn vị", "Tên đơn vị", "Cấp đơn vị", "Địa bàn", "Trạng thái"],
+      "columns": ["Mã", "Tên đơn vị", "Cấp", "Địa bàn"],
+      "actions": ["Thêm đơn vị", "Lưu", "Tạm dừng"],
+      "emptyState": "Không có đơn vị phù hợp."
+    },
+    "system-admin/routing-rule": {
+      "title": "Quy tắc định tuyến",
+      "layout": "admin-routing",
+      "summary": "Rule builder điều kiện phản ánh, đơn vị xử lý và SLA áp dụng.",
+      "fields": ["Điều kiện", "Đơn vị nhận", "SLA", "Độ ưu tiên"],
+      "columns": ["Điều kiện", "Đơn vị", "SLA", "Ưu tiên"],
+      "actions": ["Preview định tuyến", "Lưu rule"],
+      "emptyState": "Chưa có rule định tuyến phù hợp."
+    },
+    "system-admin/quan-ly-nguoi-dung": {
+      "title": "Quản lý người dùng",
+      "layout": "admin-users",
+      "summary": "Quản lý tài khoản, trạng thái khóa và thao tác reset mock.",
+      "fields": ["Tên đăng nhập", "Email", "Nhóm người dùng", "Trạng thái"],
+      "columns": ["Tài khoản", "Email", "Nhóm", "Trạng thái"],
+      "actions": ["Khóa", "Mở khóa", "Reset mật khẩu"],
+      "emptyState": "Không có người dùng phù hợp."
+    },
+    "system-admin/quan-ly-can-bo": {
+      "title": "Quản lý cán bộ",
+      "layout": "admin-officers",
+      "summary": "Quản lý hồ sơ cán bộ, đơn vị và vai trò xử lý.",
+      "fields": ["Mã cán bộ", "Họ tên", "Đơn vị", "Vai trò", "Trạng thái"],
+      "columns": ["Mã", "Họ tên", "Đơn vị", "Vai trò"],
+      "actions": ["Gán đơn vị", "Gán vai trò", "Khóa"],
+      "emptyState": "Không có cán bộ phù hợp."
+    },
+    "system-admin/quan-ly-vai-tro": {
+      "title": "Quản lý vai trò",
+      "layout": "admin-roles",
+      "summary": "Thiết lập vai trò và nhóm quyền tương ứng.",
+      "fields": ["Mã vai trò", "Tên vai trò", "Mô tả", "Nhóm quyền"],
+      "columns": ["Mã", "Vai trò", "Nhóm quyền", "Trạng thái"],
+      "actions": ["Thêm vai trò", "Gán quyền", "Lưu"],
+      "emptyState": "Không có vai trò phù hợp."
+    },
+    "system-admin/quan-ly-quyen": {
+      "title": "Quản lý quyền",
+      "layout": "admin-permissions",
+      "summary": "Ma trận quyền theo module và vai trò.",
+      "fields": ["Vai trò", "Module", "Quyền xem", "Quyền thao tác", "Quyền cấu hình"],
+      "columns": ["Module", "Xem", "Thao tác", "Cấu hình"],
+      "actions": ["Lưu ma trận", "Sao chép quyền"],
+      "emptyState": "Chưa chọn vai trò để xem ma trận quyền."
+    },
+    "system-admin/ai-monitoring": {
+      "title": "AI Monitoring",
+      "layout": "admin-ai-monitoring",
+      "summary": "Theo dõi sức khỏe AI, confidence, fallback và lỗi mô hình.",
+      "filters": ["Model", "Version", "Confidence", "Lỗi"],
+      "columns": ["Mã", "Model", "Confidence", "Fallback"],
+      "actions": ["Lọc queue", "Mở log AI"],
+      "emptyState": "Không có cảnh báo AI phù hợp."
+    },
+    "system-admin/cau-hinh-ai": {
+      "title": "Cấu hình AI",
+      "layout": "admin-ai-config",
+      "summary": "Cấu hình model, ngưỡng confidence và fallback nghiệp vụ.",
+      "fields": ["Model", "Ngưỡng confidence", "Fallback rule", "Trạng thái"],
+      "columns": ["Tham số", "Giá trị", "Ngưỡng", "Ảnh hưởng"],
+      "actions": ["Preview ảnh hưởng", "Lưu cấu hình"],
+      "emptyState": "Chưa có tham số AI được chọn."
+    },
+    "system-admin/sla-escalation": {
+      "title": "SLA & Escalation",
+      "layout": "admin-sla",
+      "summary": "Cấu hình SLA, cảnh báo quá hạn và preview escalation.",
+      "fields": ["Loại phản ánh", "SLA", "Cấp cảnh báo", "Đơn vị nhận"],
+      "columns": ["Rule", "SLA", "Escalation", "Ảnh hưởng"],
+      "actions": ["Preview escalation", "Lưu rule"],
+      "emptyState": "Không có rule SLA phù hợp."
+    },
+    "system-admin/thong-bao": {
+      "title": "Thông báo",
+      "layout": "admin-notification",
+      "summary": "Quản lý template, kênh gửi và trạng thái delivery.",
+      "fields": ["Template", "Kênh gửi", "Biến nội dung", "Trạng thái"],
+      "columns": ["Template", "Kênh", "Delivery", "Trạng thái"],
+      "actions": ["Preview", "Gửi thử", "Bật/Tắt"],
+      "emptyState": "Không có template thông báo phù hợp."
+    },
+    "system-admin/bao-cao-thong-ke": {
+      "title": "Báo cáo & thống kê",
+      "layout": "admin-report",
+      "summary": "Báo cáo theo kỳ, đơn vị, loại phản ánh và drilldown token-safe.",
+      "filters": ["Kỳ", "Đơn vị", "Loại phản ánh"],
+      "columns": ["Chỉ tiêu", "Kỳ này", "Kỳ trước", "Chênh lệch"],
+      "actions": ["Xuất báo cáo", "Drilldown"],
+      "emptyState": "Không có dữ liệu báo cáo phù hợp."
+    },
+    "system-admin/audit-log": {
+      "title": "Nhật ký hệ thống",
+      "layout": "admin-audit",
+      "summary": "Nhật ký bất biến theo actor, action, object và thời gian.",
+      "filters": ["Actor", "Action", "Object", "Thời gian"],
+      "columns": ["Thời gian", "Actor", "Action", "Object"],
+      "actions": ["Lọc audit", "Xem chi tiết"],
+      "emptyState": "Không có audit log phù hợp."
+    },
+    "system-admin/cau-hinh-he-thong": {
+      "title": "Cấu hình hệ thống",
+      "layout": "admin-system-config",
+      "summary": "Quản lý tham số hệ thống và ghi nhận audit thay đổi.",
+      "fields": ["Mã tham số", "Giá trị", "Phạm vi", "Trạng thái"],
+      "columns": ["Tham số", "Giá trị", "Phạm vi", "Audit"],
+      "actions": ["Lưu cấu hình", "Khôi phục mặc định"],
+      "emptyState": "Chưa chọn tham số hệ thống."
+    },
+    "system-admin/workflow": {
+      "title": "Workflow",
+      "layout": "admin-workflow",
+      "summary": "Mô phỏng state machine và transition của phản ánh.",
+      "fields": ["Trạng thái nguồn", "Trạng thái đích", "Điều kiện", "Vai trò được phép"],
+      "columns": ["Từ", "Đến", "Điều kiện", "Vai trò"],
+      "actions": ["Thêm transition", "Kiểm tra luồng"],
+      "emptyState": "Chưa có transition workflow phù hợp."
+    },
+    "system-admin/console": {
+      "title": "System Admin Console",
+      "layout": "admin-console",
+      "summary": "Command center nhóm vận hành hệ thống, AI, SLA và audit.",
+      "cards": [
+        { "title": "Vận hành", "text": "Dashboard, phản ánh, báo cáo." },
+        { "title": "Cấu hình", "text": "Danh mục, đơn vị, routing, workflow." },
+        { "title": "Bảo mật", "text": "Người dùng, vai trò, quyền, audit." }
+      ],
+      "actions": ["Mở dashboard", "Kiểm tra audit"],
+      "emptyState": "Chọn nhóm chức năng để bắt đầu."
+    }
+  }
+}

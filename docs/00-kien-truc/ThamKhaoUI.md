@@ -2,7 +2,7 @@
 
 Prototype tham khảo **pattern tổ chức giao diện**, không sao chép nhận diện thương hiệu/Quốc huy.
 
-## Cổng Dịch vụ công Bộ Công an
+## Cổng Dịch vụ công cấp bộ/ngành
 
 Pattern sử dụng:
 
@@ -10,7 +10,7 @@ Pattern sử dụng:
 - Trang danh sách dùng bộ lọc nhiều điều kiện và bảng kết quả.
 - Đăng nhập/đăng ký tách khỏi thao tác nghiệp vụ.
 
-Tham khảo: `https://dichvucong.bocongan.gov.vn/`
+Tham khảo pattern từ các cổng dịch vụ công cấp bộ/ngành; không sao chép thương hiệu hoặc nội dung nghiệp vụ của cơ quan cụ thể.
 
 ## Cổng Dịch vụ công Quốc gia
 
@@ -22,7 +22,7 @@ Pattern sử dụng:
 
 Tham khảo: `https://dichvucong.gov.vn/`
 
-## Cổng Thông tin điện tử Bộ Công an / Chính phủ
+## Cổng Thông tin điện tử cơ quan nhà nước
 
 Pattern sử dụng:
 
