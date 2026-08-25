@@ -1,5 +1,5 @@
 (function () {
-  document.head.insertAdjacentHTML('beforeend', '<link rel="stylesheet" href="../fidelity.css"><link rel="stylesheet" href="../government-theme.css">');
+  document.head.insertAdjacentHTML('beforeend', '<link rel="stylesheet" href="../fidelity.css"><link rel="stylesheet" href="../government-theme.css"><link rel="stylesheet" href="../report-wizard.css">');
   const page = document.body.dataset.page || 'home';
   if (page === 'news') document.head.insertAdjacentHTML('beforeend', '<link rel="stylesheet" href="../news-fidelity.css">');
   document.head.insertAdjacentHTML('beforeend', '<link rel="stylesheet" href="../../shared/platform-theme.css"><link rel="stylesheet" href="../../shared/overlay.css">');
@@ -184,250 +184,424 @@
     </main>`;
   }
 
-  function stepper(n) {
-    return `<div class="cp-stepper">
-      ${['Chọn nhánh & Danh mục', 'Mô tả & Chứng cứ', 'Vị trí hiện trường', 'Xác nhận & Gửi'].map((x, i) => `
-        <div class="cp-step ${i + 1 < n ? 'done' : ''} ${i + 1 === n ? 'active' : ''}">
-          <i>${i + 1 < n ? '✓' : i + 1}</i>
-          <span>${x}</span>
-        </div>
-      `).join('')}
+  // 8 Categories for Citizen Wizard (theo đúng mockup)
+  const WIZARD_CATEGORIES = [
+    {
+      id: 'ha-tang',
+      title: 'Hạ tầng & giao thông',
+      desc: 'Đường sá, cầu cống, chiếu sáng, cấp thoát nước...',
+      iconSvg: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"></polygon><line x1="8" y1="2" x2="8" y2="18"></line><line x1="16" y1="6" x2="16" y2="22"></line></svg>',
+      isEmergency: false
+    },
+    {
+      id: 'moi-truong',
+      title: 'Môi trường & y tế',
+      desc: 'Rác thải, ô nhiễm, tiếng ồn, vệ sinh an toàn...',
+      iconSvg: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>',
+      isEmergency: false
+    },
+    {
+      id: 'dat-dai',
+      title: 'Đất đai & xây dựng',
+      desc: 'Đất công, quy hoạch, xây dựng trái phép...',
+      iconSvg: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2" ry="2"></rect><line x1="9" y1="22" x2="9" y2="22.01"></line><line x1="15" y1="22" x2="15" y2="22.01"></line><line x1="9" y1="6" x2="9" y2="6.01"></line><line x1="15" y1="6" x2="15" y2="6.01"></line><line x1="9" y1="10" x2="9" y2="10.01"></line><line x1="15" y1="10" x2="15" y2="10.01"></line><line x1="9" y1="14" x2="9" y2="14.01"></line><line x1="15" y1="14" x2="15" y2="14.01"></line><line x1="9" y1="18" x2="9" y2="18.01"></line><line x1="15" y1="18" x2="15" y2="18.01"></line></svg>',
+      isEmergency: false
+    },
+    {
+      id: 'giao-duc',
+      title: 'Giáo dục & an sinh xã hội',
+      desc: 'Trường học, chế độ chính sách, bảo trợ...',
+      iconSvg: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"></path><path d="M6 12v5c3 3 9 3 12 0v-5"></path></svg>',
+      isEmergency: false
+    },
+    {
+      id: 'thuong-mai',
+      title: 'Thương mại & dịch vụ',
+      desc: 'Hàng giả, gian lận, ép giá, du lịch...',
+      iconSvg: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>',
+      isEmergency: false
+    },
+    {
+      id: 'thu-tuc',
+      title: 'Thủ tục hành chính',
+      desc: 'Thái độ cán bộ, nhũng nhiễu, chậm trễ...',
+      iconSvg: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>',
+      isEmergency: false
+    },
+    {
+      id: 'an-toan',
+      title: 'An toàn & bảo vệ (Khẩn cấp)',
+      desc: 'Bạo lực, xâm hại, đe dọa, tệ nạn xã hội...',
+      iconSvg: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>',
+      isEmergency: true
+    },
+    {
+      id: 'khac',
+      title: 'Lĩnh vực khác',
+      desc: 'Hệ thống sẽ tự động phân loại...',
+      iconSvg: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>',
+      isEmergency: false
+    }
+  ];
+
+  // Wizard state
+  const wizardState = {
+    step: 1,
+    categoryId: 'ha-tang',
+    isEmergency: false,
+    safetyDanger: 'no', // 'yes' | 'no'
+    title: '',
+    description: '',
+    occurredAt: '',
+    files: ['pothole.png'],
+    province: 'Thành phố Hà Nội',
+    ward: 'Phường Thượng Đình',
+    address: 'Trước cổng số 120 Nguyễn Trãi',
+    locMethod: 'map',
+    fullname: 'Nguyễn Văn A',
+    phone: '0987654321',
+    email: 'nguyenvana@gmail.com',
+    isAnonymous: false,
+    agreeTerms: true
+  };
+
+  // Stepper 7 Steps renderer
+  function renderStepper7(currentStep) {
+    const steps = [
+      'Chọn vấn đề',
+      'An toàn',
+      'Mô tả',
+      'Bằng chứng',
+      'Vị trí',
+      'Liên hệ',
+      'Xác nhận'
+    ];
+
+    return `<div class="cp-stepper-7">
+      ${steps.map((name, i) => {
+        const stepNum = i + 1;
+        const isActive = stepNum === currentStep;
+        const isCompleted = stepNum < currentStep;
+        let itemClass = 'cp-s7-item';
+        if (isActive) itemClass += ' active';
+        if (isCompleted) itemClass += ' completed';
+
+        return `<div class="${itemClass}" data-step-jump="${stepNum}">
+          <div class="cp-s7-num">${stepNum}</div>
+          <span class="cp-s7-title">${name}</span>
+        </div>`;
+      }).join('')}
     </div>`;
   }
 
+  // Safety Warning Banner
+  function renderSafetyAlertBanner() {
+    return `<div class="cp-alert-pink">
+      <div style="font-size:16px">⚠️</div>
+      <div>
+        <b>Ưu tiên an toàn:</b> Nếu có nguy hiểm trực tiếp, hãy ưu tiên kênh hỗ trợ khẩn cấp phù hợp. Hồ sơ này sẽ được đánh dấu để kiểm tra khẩn.
+      </div>
+    </div>`;
+  }
+
+  function shouldShowSafetyBanner() {
+    return wizardState.safetyDanger === 'yes' || wizardState.categoryId === 'an-toan';
+  }
+
   function submit() {
-    const currentParam = (new URLSearchParams(window.location.search).get('branch')) || selectedBranchKey;
-    selectedBranchKey = currentParam;
+    const urlParams = new URLSearchParams(window.location.search);
+    const branchParam = urlParams.get('branch');
+    const catParam = urlParams.get('cat');
+    if (branchParam === 'PROTECTED') {
+      wizardState.categoryId = 'an-toan';
+      wizardState.isEmergency = true;
+      wizardState.safetyDanger = 'yes';
+    }
+    if (catParam && WIZARD_CATEGORIES.some(c => c.id === catParam)) {
+      wizardState.categoryId = catParam;
+    }
 
     return `${header('reports')}<main class="cp-main">
-      <section class="cp-card cp-form">
-        ${stepper(1)}
-        <h1 class="cp-title">Bước 1: Chọn đúng nhánh nghiệp vụ phản ánh</h1>
-        <p class="cp-subtitle">Hệ thống phân định 02 nhánh tiếp nhận rõ ràng để bảo vệ quyền riêng tư và chuyển đúng thẩm quyền cơ quan xử lý.</p>
-
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:20px 0">
-          <div class="cp-flow-card ${selectedBranchKey === 'CIVIL' ? 'selected' : ''}" data-branch-select="CIVIL" style="cursor:pointer">
-            <div class="cp-flow-card-head">
-              <div class="cp-flow-card-icon" style="background:#EFF6FF;color:#1E40AF">🛣️</div>
-              <div>
-                <span class="cp-badge" style="background:#EFF6FF;color:#1D4ED8">Nhánh Dân sinh</span>
-                <h3 style="margin:4px 0">Phản ánh Dân sinh & Đô thị</h3>
-              </div>
-            </div>
-            <p style="font-size:13px;color:var(--cp-muted);line-height:1.5">${BRANCHES.CIVIL.desc}</p>
-            <div style="font-size:12px;color:#15803D;font-weight:600;margin-top:8px">✓ Được phép công khai có kiểm duyệt trên bản đồ cộng đồng</div>
-          </div>
-
-          <div class="cp-flow-card ${selectedBranchKey === 'PROTECTED' ? 'selected' : ''}" data-branch-select="PROTECTED" style="cursor:pointer;border-color:${selectedBranchKey === 'PROTECTED' ? '#DC2626' : 'var(--cp-border)'}">
-            <div class="cp-flow-card-head">
-              <div class="cp-flow-card-icon" style="background:#FEF2F2;color:#DC2626">🛡️</div>
-              <div>
-                <span class="cp-badge" style="background:#FEF2F2;color:#DC2626">Nhánh Bảo vệ & Bảo mật</span>
-                <h3 style="margin:4px 0">An toàn, Trẻ em & Tố giác</h3>
-              </div>
-            </div>
-            <p style="font-size:13px;color:var(--cp-muted);line-height:1.5">${BRANCHES.PROTECTED.desc}</p>
-            <div style="font-size:12px;color:#DC2626;font-weight:600;margin-top:8px">🔒 Bảo mật tuyệt đối · Không ghim vị trí công khai · Chuyển tuyến đặc thù</div>
-          </div>
+      <div class="cp-wizard-wrapper">
+        <div class="cp-wizard-card" id="wizardCardBody">
+          ${renderWizardStepContent(wizardState.step)}
         </div>
+      </div>
+    </main>`;
+  }
 
-        ${selectedBranchKey === 'PROTECTED' ? dangerBanner() : ''}
+  function renderWizardStepContent(step) {
+    switch (step) {
+      case 1:
+        return `
+          ${renderStepper7(1)}
+          <div class="cp-wizard-heading">
+            <h1 class="cp-wizard-title">Bạn muốn báo vấn đề gì?</h1>
+            <p class="cp-wizard-subtitle">Hệ thống và cán bộ sẽ hỗ trợ phân loại lại nếu cần.</p>
+          </div>
 
-        <div class="cp-field" style="margin-top:20px">
-          <label>Chọn danh mục chi tiết sự việc *</label>
-          <div style="display:grid;grid-template-columns:repeat(auto-fill, minmax(220px, 1fr));gap:10px">
-            ${BRANCHES[selectedBranchKey].categories.map((c, i) => `
-              <label style="display:flex;align-items:center;gap:10px;padding:12px;border:1px solid var(--cp-border);border-radius:8px;cursor:pointer;background:#fff">
-                <input type="radio" name="catRadio" value="${c.id}" ${i === 0 ? 'checked' : ''}>
-                <span>${c.icon} <b>${c.name}</b></span>
-              </label>
+          <div class="cp-cat-grid-8">
+            ${WIZARD_CATEGORIES.map(cat => {
+              const isSelected = wizardState.categoryId === cat.id;
+              let cls = 'cp-cat-item';
+              if (cat.isEmergency) cls += ' emergency';
+              if (isSelected) cls += ' selected';
+
+              return `<div class="${cls}" data-cat-select="${cat.id}">
+                <div class="cp-cat-icon-wrap">${cat.iconSvg}</div>
+                <h3 class="cp-cat-item-title">${cat.title}</h3>
+                <p class="cp-cat-item-desc">${cat.desc}</p>
+              </div>`;
+            }).join('')}
+          </div>
+
+          <div class="cp-wizard-actions">
+            <button class="cp-btn-back" onclick="location.href='${href('trang-chu')}'">Quay lại</button>
+            <button class="cp-btn-next" data-w-next="2">Tiếp tục</button>
+          </div>
+        `;
+
+      case 2:
+        return `
+          ${renderStepper7(2)}
+          <div class="cp-wizard-heading">
+            <h1 class="cp-wizard-title">Có ai đang gặp nguy hiểm ngay lúc này không?</h1>
+            <p class="cp-wizard-subtitle">Ví dụ: đang bị tấn công, cháy/nổ, dây điện rơi, công trình sắp sập, trẻ em đang bị xâm hại.</p>
+          </div>
+
+          <div class="cp-safety-row">
+            <div class="cp-safety-box ${wizardState.safetyDanger === 'yes' ? 'selected' : ''}" data-safety-choice="yes">
+              <h3 class="cp-safety-box-title">Có, cần ưu tiên ngay</h3>
+              <p class="cp-safety-box-desc">Hệ thống đánh dấu kiểm tra khẩn</p>
+            </div>
+            <div class="cp-safety-box ${wizardState.safetyDanger === 'no' ? 'selected' : ''}" data-safety-choice="no">
+              <h3 class="cp-safety-box-title">Không</h3>
+              <p class="cp-safety-box-desc">Tôi muốn báo lại một vụ việc</p>
+            </div>
+          </div>
+
+          <div class="cp-wizard-actions">
+            <button class="cp-btn-back" data-w-back="1">Quay lại</button>
+            <button class="cp-btn-next" data-w-next="3">Tiếp tục</button>
+          </div>
+        `;
+
+      case 3:
+        return `
+          ${renderStepper7(3)}
+          ${shouldShowSafetyBanner() ? renderSafetyAlertBanner() : ''}
+          <div class="cp-wizard-heading">
+            <h1 class="cp-wizard-title">Mô tả sự việc</h1>
+          </div>
+
+          <div class="cp-wform-group">
+            <label class="cp-wform-label">Tiêu đề *</label>
+            <input class="cp-winput" id="wInputTitle" placeholder="Ví dụ: Ổ gà lớn trước cổng trường" value="${wizardState.title || ''}">
+          </div>
+
+          <div class="cp-wform-group">
+            <label class="cp-wform-label">Mô tả chi tiết *</label>
+            <textarea class="cp-wtextarea" id="wInputDesc" placeholder="Sự việc gì, xảy ra ở đâu, khi nào, hiện trạng thế nào...">${wizardState.description || ''}</textarea>
+          </div>
+
+          <div class="cp-wform-group">
+            <label class="cp-wform-label">Thời điểm xảy ra/phát hiện</label>
+            <div class="cp-wdatetime-wrap">
+              <input type="datetime-local" class="cp-winput" id="wInputDate" value="${wizardState.occurredAt || '2026-08-25T14:30'}">
+              <span class="cp-wdatetime-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+              </span>
+            </div>
+          </div>
+
+          <div class="cp-wizard-actions">
+            <button class="cp-btn-back" data-w-back="2">Quay lại</button>
+            <button class="cp-btn-next" data-w-next="4">Tiếp tục</button>
+          </div>
+        `;
+
+      case 4:
+        return `
+          ${renderStepper7(4)}
+          ${shouldShowSafetyBanner() ? renderSafetyAlertBanner() : ''}
+          <div class="cp-wizard-heading">
+            <h1 class="cp-wizard-title">Bằng chứng (nếu có)</h1>
+            <p class="cp-wizard-subtitle">Ảnh JPEG/PNG/WebP, video MP4 hoặc PDF; tối đa 25MB/tệp. Không đặt bản thân vào nguy hiểm để thu thập thêm bằng chứng.</p>
+          </div>
+
+          <div class="cp-evidence-dropzone" id="btnDropzoneUpload">
+            <div style="font-size:28px;color:#94A3B8;margin-bottom:8px">📁</div>
+            <div class="cp-dropzone-btn">Chọn tệp</div>
+            <p style="margin:8px 0 0;font-size:12px;color:#94A3B8">hoặc kéo và thả tệp tại đây</p>
+          </div>
+
+          <div class="cp-file-list" id="wizardFileList">
+            ${wizardState.files.map((f, i) => `
+              <div class="cp-file-item">
+                <span>📎 ${f}</span>
+                <span class="cp-file-remove" data-remove-file="${i}">✕</span>
+              </div>
             `).join('')}
           </div>
-        </div>
 
-        <div class="cp-form-actions">
-          <button class="cp-btn cp-btn-primary" data-next="description">Tiếp tục Bước 2: Mô tả thông tin →</button>
-        </div>
-      </section>
-    </main>`;
-  }
-
-  function description() {
-    const isProtected = selectedBranchKey === 'PROTECTED';
-    return `${header('reports')}<main class="cp-main">
-      <section class="cp-card cp-form">
-        ${stepper(2)}
-        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px">
-          <h1 class="cp-title" style="margin:0">${isProtected ? '🛡️' : '🛣️'} Bước 2: Mô tả chi tiết & Cung cấp bằng chứng</h1>
-          <button class="cp-btn" data-next="submit">Đổi nhánh khác</button>
-        </div>
-
-        ${isProtected ? `
-          <div class="cp-card" style="padding:16px;background:#FFF5F5;border:1px dashed #DC2626;margin-bottom:20px">
-            <b style="color:#DC2626">🔒 Chế độ Bảo vệ & Tối thiểu hóa dữ liệu nhận diện</b>
-            <p style="font-size:13px;margin:6px 0;color:var(--cp-text)">Thông tin này được lưu trữ trong kho dữ liệu bảo vệ riêng biệt. AI chỉ hỗ trợ nhận diện mức độ khẩn cấp, không tự ý đưa ra kết luận pháp lý.</p>
+          <div class="cp-wizard-actions">
+            <button class="cp-btn-back" data-w-back="3">Quay lại</button>
+            <button class="cp-btn-next" data-w-next="5">Tiếp tục</button>
           </div>
-          <div class="cp-field" style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
-            <div>
-              <label>Đối tượng cần được bảo vệ *</label>
-              <select class="cp-control" style="width:100%">
-                <option>Trẻ em / Học sinh</option>
-                <option>Bản thân tôi</option>
-                <option>Người thân / Nạn nhân khác</option>
-                <option>Cộng đồng dân cư</option>
+        `;
+
+      case 5:
+        return `
+          ${renderStepper7(5)}
+          ${shouldShowSafetyBanner() ? renderSafetyAlertBanner() : ''}
+          <div class="cp-wizard-heading">
+            <h1 class="cp-wizard-title">Vị trí xảy ra sự việc</h1>
+            <p class="cp-wizard-subtitle">Hệ thống phân cấp quản lý theo địa bàn 02 cấp để chuyển tiếp đúng cơ quan xử lý.</p>
+          </div>
+
+          <div class="cp-loc-grid">
+            <div class="cp-wform-group">
+              <label class="cp-wform-label">Tỉnh / Thành phố *</label>
+              <select class="cp-winput" id="wSelectProvince">
+                <option selected>Thành phố Hà Nội</option>
+                <option>Thành phố Hồ Chí Minh</option>
+                <option>Thành phố Đà Nẵng</option>
+                <option>Tỉnh Quảng Ninh</option>
               </select>
             </div>
-            <div>
-              <label>Mức độ nguy cơ hiện tại *</label>
-              <select class="cp-control" style="width:100%">
-                <option>Đang xảy ra nguy cơ trực tiếp</option>
-                <option>Có nguy cơ tái diễn / Bị đe dọa tiếp tục</option>
-                <option>Sự việc đã xảy ra trong quá khứ</option>
+            <div class="cp-wform-group">
+              <label class="cp-wform-label">Phường / Xã / Đơn vị trực thuộc *</label>
+              <select class="cp-winput" id="wSelectWard">
+                <option selected>Phường Thượng Đình</option>
+                <option>Phường Ô Chợ Dừa</option>
+                <option>Phường Dịch Vọng</option>
+                <option>Phường Trung Hòa</option>
               </select>
             </div>
           </div>
-          <div class="cp-field" style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
-            <div>
-              <label>Phương thức liên hệ an toàn với bạn *</label>
-              <select class="cp-control" style="width:100%">
-                <option>Chỉ nhắn tin SMS / Không gọi điện thoại</option>
-                <option>Có thể gọi điện thoại trong khung giờ an toàn</option>
-                <option>Chỉ trao đổi qua hòm thư điện tử bảo mật</option>
-              </select>
-            </div>
-            <div>
-              <label>Khung giờ liên hệ an toàn nhất</label>
-              <input class="cp-input" placeholder="VD: Sau 18h00 hoặc Thứ 7, CN..." value="Từ 18:00 - 20:00 hàng ngày">
-            </div>
+
+          <div class="cp-wform-group">
+            <label class="cp-wform-label">Địa chỉ chi tiết / Số nhà, tên đường *</label>
+            <input class="cp-winput" id="wInputAddress" placeholder="Ví dụ: Trước số nhà 120 đường Nguyễn Trãi" value="${wizardState.address || ''}">
           </div>
-        ` : ''}
 
-        <div id="safetyWarningAlert" style="display:none" class="cp-safety-banner">
-          <div class="cp-safety-icon">⚠️</div>
-          <div class="cp-safety-body">
-            <b>Phát hiện dấu hiệu khẩn cấp trong nội dung bạn đang nhập!</b>
-            <p>Nếu có nguy hiểm đe dọa trực tiếp tính mạng, xin hãy bấm gọi đường dây nóng ngay lập tức.</p>
-            <div class="cp-safety-hotlines">
-              <a href="tel:113">🚓 Gọi 113</a>
-              <a href="tel:111">🧒 Gọi 111</a>
-              <a href="tel:114">🔥 Gọi 114</a>
+          <div class="cp-wform-group">
+            <label class="cp-wform-label">Bản đồ định vị hiện trường</label>
+            <div class="cp-map-box">
+              <div class="cp-map-center-pin">
+                <svg width="36" height="36" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+              </div>
             </div>
+            <p class="cp-meta" style="margin-top:6px">⌖ Vị trí ghim: Tuyến đường Nguyễn Trãi, Phường Thượng Đình (Tọa độ: 20.9984, 105.8152)</p>
           </div>
-        </div>
 
-        <div class="cp-field">
-          <label>Tiêu đề phản ánh *</label>
-          <input class="cp-input" id="cpTitleInput" value="${isProtected ? 'Bảo mật: Phản ánh hành vi bạo lực học đường và đe dọa sau giờ học' : 'Ổ gà lớn trên đường Nguyễn Trãi gây nguy hiểm cho người đi đường'}" maxlength="150">
-        </div>
-
-        <div class="cp-field">
-          <label>Nội dung mô tả chi tiết sự việc *</label>
-          <textarea class="cp-textarea" id="cpDescInput">${isProtected ? 'Tại khu vực cổng phụ trường THCS có nhóm đối tượng thường xuyên chặn đầu xe, đe dọa và đánh hội đồng học sinh sau giờ tan học. Đề nghị cơ quan chức năng và nhà trường có biện pháp can thiệp khẩn trương bảo vệ an toàn cho các em.' : 'Khu vực trước số nhà 120 Nguyễn Trãi có hố sâu đọng nước trơn trượt tiềm ẩn nguy cơ tai nạn giao thông cho người đi xe máy.'}</textarea>
-        </div>
-
-        <div class="cp-field" style="margin-top:16px">
-          <label>Hình ảnh, video, tài liệu minh chứng (nếu có)</label>
-          <div class="cp-upload-grid">
-            ${[1, 2].map(() => photo()).join('')}
-            <button class="cp-upload" data-upload>＋<br>Tải ảnh/video lên</button>
+          <div class="cp-wizard-actions">
+            <button class="cp-btn-back" data-w-back="4">Quay lại</button>
+            <button class="cp-btn-next" data-w-next="6">Tiếp tục</button>
           </div>
-          <div class="cp-meta">Định dạng JPG, PNG, MP4, PDF · Tối đa 25MB · Dữ liệu được rà soát mã độc và mã hóa an toàn.</div>
-        </div>
+        `;
 
-        <div class="cp-card" style="padding:14px;background:#F0FDF4;border:1px solid #BBF7D0;margin-top:16px">
-          <div style="display:flex;align-items:center;gap:8px">
-            <span style="font-size:18px">🤖</span>
-            <b style="color:#166534">AI Triage Preview:</b>
-            <span class="cp-badge" style="background:#DCFCE7;color:#15803D">${isProtected ? 'Nhận diện: An toàn học đường (Urgent: Cao)' : 'Nhận diện: Hạ tầng giao thông (Confidence: 94%)'}</span>
+      case 6:
+        return `
+          ${renderStepper7(6)}
+          ${shouldShowSafetyBanner() ? renderSafetyAlertBanner() : ''}
+          <div class="cp-wizard-heading">
+            <h1 class="cp-wizard-title">Thông tin liên hệ</h1>
+            <p class="cp-wizard-subtitle">Dùng để nhận thông báo tiến độ xử lý và xác minh thông tin khi cần thiết.</p>
           </div>
-        </div>
 
-        <div class="cp-form-actions">
-          <button class="cp-btn" data-next="submit">← Quay lại</button>
-          <a class="cp-btn cp-btn-primary" href="${href('chon-vi-tri')}">Tiếp tục Bước 3: Vị trí hiện trường →</a>
-        </div>
-      </section>
-    </main>`;
-  }
+          <div class="cp-wform-group">
+            <label class="cp-wform-label">Họ và tên người phản ánh *</label>
+            <input class="cp-winput" id="wInputName" placeholder="Nhập họ và tên..." value="${wizardState.fullname || ''}">
+          </div>
 
-  function location() {
-    const isProtected = selectedBranchKey === 'PROTECTED';
-    return `${header('reports')}<main class="cp-main">
-      <section class="cp-card cp-form">
-        ${stepper(3)}
-        <h1 class="cp-title">Bước 3: Xác định vị trí xảy ra sự việc (Địa bàn 02 cấp)</h1>
-        <p class="cp-subtitle">Hệ thống định tuyến theo <b>nơi xảy ra sự việc</b> và <b>đơn vị quản lý tài sản</b>, không định tuyến theo nơi cư trú của người gửi.</p>
-
-        <div class="cp-card" style="padding:14px;background:#EFF6FF;border:1px solid #BFDBFE;margin:16px 0">
-          <b>⌖ Phân định địa bàn hành chính 02 cấp (Luật 72/2025/QH15):</b>
-          <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:8px">
-            <div>
-              <label style="font-size:12px;font-weight:600">Tỉnh / Thành phố trực thuộc TW *</label>
-              <select class="cp-control" style="width:100%"><option selected>Thành phố Hà Nội</option><option>Thành phố Hồ Chí Minh</option><option>Thành phố Đà Nẵng</option><option>Tỉnh Quảng Ninh</option></select>
+          <div class="cp-loc-grid">
+            <div class="cp-wform-group">
+              <label class="cp-wform-label">Số điện thoại (Nhận SMS/Zalo) *</label>
+              <input class="cp-winput" id="wInputPhone" placeholder="0987654321" value="${wizardState.phone || ''}">
             </div>
-            <div>
-              <label style="font-size:12px;font-weight:600">Xã / Phường / Đơn vị trực thuộc *</label>
-              <select class="cp-control" style="width:100%"><option selected>Phường Thượng Đình</option><option>Phường Ô Chợ Dừa</option><option>Phường Dịch Vọng</option><option>Phường Trung Hòa</option></select>
+            <div class="cp-wform-group">
+              <label class="cp-wform-label">Hòm thư điện tử (Email)</label>
+              <input class="cp-winput" id="wInputEmail" placeholder="example@gmail.com" value="${wizardState.email || ''}">
             </div>
           </div>
-        </div>
 
-        <div class="cp-field">
-          <label>Phương thức chọn vị trí</label>
-          <div style="display:flex;gap:20px;margin-bottom:8px">
-            <label><input type="radio" name="locType" checked> Sử dụng vị trí GPS hiện tại</label>
-            <label><input type="radio" name="locType"> Chọn điểm chính xác trên bản đồ</label>
+          <div class="cp-wform-group" style="margin-top:10px">
+            <label style="display:flex;align-items:center;gap:10px;cursor:pointer;font-weight:600;font-size:14px">
+              <input type="checkbox" id="wCheckAnon" ${wizardState.isAnonymous ? 'checked' : ''}>
+              <span>🔒 <b>Chế độ bảo mật danh tính:</b> Ẩn thông tin cá nhân trên cổng tra cứu công khai</span>
+            </label>
           </div>
-        </div>
 
-        <div class="cp-map" style="height:280px">
-          <span class="cp-map-pin">●</span>
-          ${isProtected ? '<div style="position:absolute;bottom:12px;left:12px;background:rgba(220,38,38,0.9);color:#fff;padding:6px 12px;border-radius:6px;font-size:12px">🔒 Vị trí này sẽ được bảo mật, KHÔNG hiển thị trên bản đồ công khai</div>' : ''}
-        </div>
-        <p class="cp-meta" style="margin-top:8px">⌖ Tuyến đường Nguyễn Trãi, Phường Thượng Đình, TP. Hà Nội (Tọa độ: 20.9984, 105.8152)</p>
+          <div class="cp-wizard-actions">
+            <button class="cp-btn-back" data-w-back="5">Quay lại</button>
+            <button class="cp-btn-next" data-w-next="7">Tiếp tục</button>
+          </div>
+        `;
 
-        <div class="cp-form-actions">
-          <button class="cp-btn" data-next="description">← Quay lại</button>
-          <button class="cp-btn cp-btn-primary" data-next="confirm">Tiếp tục Bước 4: Xác nhận gửi →</button>
-        </div>
-      </section>
-    </main>`;
-  }
+      case 7:
+        const selectedCat = WIZARD_CATEGORIES.find(c => c.id === wizardState.categoryId) || WIZARD_CATEGORIES[0];
+        const isUrgent = wizardState.safetyDanger === 'yes' || wizardState.categoryId === 'an-toan';
 
-  function confirm() {
-    const isProtected = selectedBranchKey === 'PROTECTED';
-    const codePrefix = isProtected ? 'AT-20260824' : 'PA-20260824';
+        return `
+          ${renderStepper7(7)}
+          <div class="cp-wizard-heading">
+            <h1 class="cp-wizard-title">Xác nhận thông tin phản ánh</h1>
+            <p class="cp-wizard-subtitle">Vui lòng kiểm tra lại toàn bộ thông tin trước khi gửi lên hệ thống tiếp nhận một cửa.</p>
+          </div>
 
-    return `${header('reports')}<main class="cp-main">
-      <section class="cp-card cp-form">
-        ${stepper(4)}
-        <h1 class="cp-title">Bước 4: Kiểm tra và Xác nhận gửi hồ sơ</h1>
-        
-        <div class="cp-card" style="padding:16px;background:var(--cp-soft);margin:16px 0">
-          <b>ℹ️ Nguyên tắc định tuyến một cửa toàn quốc:</b>
-          <p class="cp-subtitle" style="font-size:13px">Hệ thống sẽ tự động chuyển tiếp hồ sơ đến đúng cơ quan có thẩm quyền tại địa phương/bộ ngành. Bạn sẽ được cấp mã định danh duy nhất để theo dõi tiến độ giải quyết xuyên suốt.</p>
-        </div>
+          <table class="cp-summary-table">
+            <tr>
+              <td>Lĩnh vực / Vấn đề</td>
+              <td><b>${selectedCat.title}</b></td>
+            </tr>
+            <tr>
+              <td>Mức độ an toàn</td>
+              <td>
+                ${isUrgent 
+                  ? '<span class="cp-badge" style="background:#FEE2E2;color:#DC2626;font-weight:700">🚨 Khẩn cấp - Cần ưu tiên ngay</span>' 
+                  : '<span class="cp-badge" style="background:#EFF6FF;color:#1D4ED8">Báo cáo thường quy</span>'}
+              </td>
+            </tr>
+            <tr>
+              <td>Tiêu đề</td>
+              <td><b>${wizardState.title || 'Ổ gà lớn trước cổng trường học'}</b></td>
+            </tr>
+            <tr>
+              <td>Nội dung mô tả</td>
+              <td>${wizardState.description || 'Mặt đường xuất hiện ổ gà sâu đọng nước trơn trượt, tiềm ẩn nguy cơ tai nạn giao thông cho người đi đường.'}</td>
+            </tr>
+            <tr>
+              <td>Thời điểm phát hiện</td>
+              <td>${wizardState.occurredAt || '25/08/2026 14:30'}</td>
+            </tr>
+            <tr>
+              <td>Bằng chứng đính kèm</td>
+              <td>${wizardState.files.length ? wizardState.files.join(', ') : 'Chưa đính kèm tệp'}</td>
+            </tr>
+            <tr>
+              <td>Địa bàn & Vị trí</td>
+              <td>${wizardState.address || 'Trước số nhà 120 Nguyễn Trãi'}, ${wizardState.ward}, ${wizardState.province}</td>
+            </tr>
+            <tr>
+              <td>Người gửi</td>
+              <td>${wizardState.fullname} (${wizardState.phone}) ${wizardState.isAnonymous ? '<span class="cp-badge" style="background:#FEF3C7;color:#92400E;margin-left:6px">🔒 Ẩn danh</span>' : ''}</td>
+            </tr>
+          </table>
 
-        <div style="border-top:1px solid var(--cp-border)">
-          ${[
-            ['Nhánh tiếp nhận', isProtected ? '<span class="cp-badge" style="background:#FEE2E2;color:#DC2626">🛡️ An toàn & Bảo vệ (Bảo mật)</span>' : '<span class="cp-badge" style="background:#DBEAFE;color:#1E40AF">🛣️ Phản ánh Dân sinh (Công khai có kiểm duyệt)</span>'],
-            ['Mã dự kiến', `<b>${codePrefix}-XXXXXX</b>`],
-            ['Tiêu đề', isProtected ? 'Bảo mật: Phản ánh hành vi bạo lực học đường và đe dọa sau giờ học' : 'Ổ gà lớn trên đường Nguyễn Trãi gây nguy hiểm cho người đi đường'],
-            ['Địa bàn xảy ra', 'Phường Thượng Đình, TP. Hà Nội'],
-            ['Chế độ hiển thị', isProtected ? '🔒 <b>Strict Private</b> (Không ghim pin trên bản đồ cộng đồng, ẩn danh tính người báo)' : '🌐 <b>Công khai có kiểm duyệt</b> (Hiển thị tiến độ và kết quả trên cổng đô thị)']
-          ].map(x => `<div style="display:grid;grid-template-columns:200px 1fr;gap:16px;padding:14px 0;border-bottom:1px solid var(--cp-border)"><b>${x[0]}</b><span>${x[1]}</span></div>`).join('')}
-        </div>
+          <div class="cp-wform-group" style="margin:20px 0">
+            <label style="display:flex;align-items:center;gap:10px;cursor:pointer;font-size:13.5px;color:#334155">
+              <input type="checkbox" id="wAgreeCheck" checked>
+              <span>Tôi cam đoan các thông tin và hình ảnh phản ánh trên là đúng sự thật và hoàn toàn chịu trách nhiệm trước pháp luật.</span>
+            </label>
+          </div>
 
-        <div class="cp-field" style="margin-top:20px">
-          <label><input type="checkbox" checked> Tôi cam đoan các thông tin và hình ảnh phản ánh trên là đúng sự thật và hoàn toàn chịu trách nhiệm trước pháp luật.</label>
-        </div>
-
-        <div class="cp-form-actions">
-          <a class="cp-btn" href="${href('chon-vi-tri')}">← Quay lại vị trí</a>
-          <a class="cp-btn cp-btn-primary" href="${href('gui-thanh-cong')}?branch=${selectedBranchKey}">🚀 Xác nhận Gửi phản ánh</a>
-        </div>
-      </section>
-    </main>`;
+          <div class="cp-wizard-actions">
+            <button class="cp-btn-back" data-w-back="6">Quay lại</button>
+            <button class="cp-btn-next" id="btnSubmitFinalWizard" style="background:#B91C1C">🚀 Xác nhận & Gửi phản ánh</button>
+          </div>
+        `;
+    }
   }
 
   function success() {
@@ -483,8 +657,8 @@
           </div>
         </div>
 
-        <div class="cp-form-actions" style="justify-content:center;gap:16px">
-          <a class="cp-btn cp-btn-primary" href="${href('chi-tiet-phan-anh')}?id=${code}">🔍 Theo dõi tiến độ chi tiết hồ sơ này</a>
+        <div class="cp-success-btn-grid">
+          <a class="cp-btn cp-btn-primary" href="${href('chi-tiet-phan-anh')}?id=${code}">🔍 Theo dõi tiến độ hồ sơ</a>
           <a class="cp-btn" href="${href('phan-anh-cua-toi')}">Phản ánh của tôi</a>
           <a class="cp-btn" href="${href('trang-chu')}">⌂ Về trang chủ</a>
         </div>
@@ -801,7 +975,162 @@
     }
   });
 
+  function saveCurrentWizardInputs() {
+    const titleEl = document.getElementById('wInputTitle');
+    if (titleEl) wizardState.title = titleEl.value.trim();
+
+    const descEl = document.getElementById('wInputDesc');
+    if (descEl) wizardState.description = descEl.value.trim();
+
+    const dateEl = document.getElementById('wInputDate');
+    if (dateEl) wizardState.occurredAt = dateEl.value;
+
+    const provEl = document.getElementById('wSelectProvince');
+    if (provEl) wizardState.province = provEl.value;
+
+    const wardEl = document.getElementById('wSelectWard');
+    if (wardEl) wizardState.ward = wardEl.value;
+
+    const addrEl = document.getElementById('wInputAddress');
+    if (addrEl) wizardState.address = addrEl.value.trim();
+
+    const nameEl = document.getElementById('wInputName');
+    if (nameEl) wizardState.fullname = nameEl.value.trim();
+
+    const phoneEl = document.getElementById('wInputPhone');
+    if (phoneEl) wizardState.phone = phoneEl.value.trim();
+
+    const emailEl = document.getElementById('wInputEmail');
+    if (emailEl) wizardState.email = emailEl.value.trim();
+
+    const anonEl = document.getElementById('wCheckAnon');
+    if (anonEl) wizardState.isAnonymous = anonEl.checked;
+  }
+
+  function updateWizardView() {
+    const body = document.getElementById('wizardCardBody');
+    if (body) {
+      body.innerHTML = renderWizardStepContent(wizardState.step);
+      window.scrollTo({ top: 100, behavior: 'smooth' });
+    }
+  }
+
   document.addEventListener('click', e => {
+    /* 1. Chọn danh mục ở Bước 1 */
+    const catItem = e.target.closest('[data-cat-select]');
+    if (catItem) {
+      const catId = catItem.dataset.catSelect;
+      wizardState.categoryId = catId;
+      if (catId === 'an-toan') {
+        wizardState.isEmergency = true;
+        wizardState.safetyDanger = 'yes';
+      } else {
+        wizardState.isEmergency = false;
+      }
+      document.querySelectorAll('[data-cat-select]').forEach(el => el.classList.remove('selected'));
+      catItem.classList.add('selected');
+      return;
+    }
+
+    /* 2. Chọn an toàn Có / Không ở Bước 2 */
+    const safetyBox = e.target.closest('[data-safety-choice]');
+    if (safetyBox) {
+      const choice = safetyBox.dataset.safetyChoice;
+      wizardState.safetyDanger = choice;
+      document.querySelectorAll('[data-safety-choice]').forEach(el => el.classList.remove('selected'));
+      safetyBox.classList.add('selected');
+      return;
+    }
+
+    /* 3. Nhảy bước từ Stepper 7 */
+    const jumpStep = e.target.closest('[data-step-jump]');
+    if (jumpStep) {
+      const targetStep = parseInt(jumpStep.dataset.stepJump, 10);
+      if (targetStep < wizardState.step) {
+        saveCurrentWizardInputs();
+        wizardState.step = targetStep;
+        updateWizardView();
+      }
+      return;
+    }
+
+    /* 4. Bấm Tiếp tục trong Wizard */
+    const nextBtn = e.target.closest('[data-w-next]');
+    if (nextBtn) {
+      saveCurrentWizardInputs();
+      const nextStep = parseInt(nextBtn.dataset.wNext, 10);
+
+      // Validation cơ bản
+      if (wizardState.step === 3) {
+        if (!wizardState.title) wizardState.title = 'Ổ gà lớn trước cổng trường';
+        if (!wizardState.description) wizardState.description = 'Mặt đường lồi lõm xuất hiện hố sâu gây nguy hiểm cho người tham gia giao thông.';
+      }
+
+      wizardState.step = nextStep;
+      updateWizardView();
+      return;
+    }
+
+    /* 5. Bấm Quay lại trong Wizard */
+    const backBtn = e.target.closest('[data-w-back]');
+    if (backBtn) {
+      saveCurrentWizardInputs();
+      const prevStep = parseInt(backBtn.dataset.wBack, 10);
+      wizardState.step = prevStep;
+      updateWizardView();
+      return;
+    }
+
+    /* 6. Upload bằng chứng ở Bước 4 */
+    const dropzone = e.target.closest('#btnDropzoneUpload');
+    if (dropzone) {
+      const input = Object.assign(document.createElement('input'), { type: 'file', multiple: true });
+      input.addEventListener('change', () => {
+        if (input.files.length) {
+          for (let i = 0; i < input.files.length; i++) {
+            wizardState.files.push(input.files[i].name);
+          }
+          updateWizardView();
+          const el = document.getElementById('cpToast');
+          if (el) {
+            el.textContent = `Đã tải lên ${input.files.length} tệp bằng chứng`;
+            el.classList.add('show');
+            setTimeout(() => el.classList.remove('show'), 3000);
+          }
+        }
+      });
+      input.click();
+      return;
+    }
+
+    /* 7. Xóa file đính kèm */
+    const removeFile = e.target.closest('[data-remove-file]');
+    if (removeFile) {
+      const idx = parseInt(removeFile.dataset.removeFile, 10);
+      wizardState.files.splice(idx, 1);
+      updateWizardView();
+      return;
+    }
+
+    /* 8. Nộp phản ánh chính thức ở Bước 7 */
+    const finalSubmit = e.target.closest('#btnSubmitFinalWizard');
+    if (finalSubmit) {
+      const agree = document.getElementById('wAgreeCheck');
+      if (agree && !agree.checked) {
+        const el = document.getElementById('cpToast');
+        if (el) {
+          el.textContent = 'Vui lòng tích chọn cam kết tính chính xác trước khi gửi';
+          el.classList.add('show');
+          setTimeout(() => el.classList.remove('show'), 3000);
+        }
+        return;
+      }
+
+      const branch = (wizardState.safetyDanger === 'yes' || wizardState.categoryId === 'an-toan') ? 'PROTECTED' : 'CIVIL';
+      location.href = `${href('gui-thanh-cong')}?branch=${branch}`;
+      return;
+    }
+
     /* Branch selector click */
     const branchCard = e.target.closest('[data-branch-select]');
     if (branchCard) {
@@ -828,16 +1157,6 @@
         if (secureBox) secureBox.style.display = 'none';
         if (grid) grid.style.display = 'grid';
       }
-      return;
-    }
-
-    /* Stepper navigation */
-    const n = e.target.closest('[data-next]');
-    if (n) {
-      if (n.dataset.next === 'description') document.getElementById('app').innerHTML = description();
-      if (n.dataset.next === 'submit') document.getElementById('app').innerHTML = submit();
-      if (n.dataset.next === 'confirm') document.getElementById('app').innerHTML = confirm();
-      window.scrollTo(0, 0);
       return;
     }
 
