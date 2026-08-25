@@ -3,23 +3,28 @@
 <head>
   <!--
   DECISION RECORD
-  - Source: portal ba hệ thống và yêu cầu đồng bộ màu với System Admin ngày 21/08/2026.
-  - Layout: portal module cards render từ modules/shared/menu.js.
-  - Brand: dùng chung blue/navy của System Admin cho Citizen, Officer và System Admin.
+  - Source: tách biệt 4 cổng (Người dân, Trung gian, Bộ phận xử lý, Quản trị & Lên kế hoạch).
+  - Layout: portal module cards render từ modules/shared/menu.js theo window.MENU_CONFIG.
+  - Brand: dùng chung blue/navy của System Admin, bổ sung accent green cho Bộ phận xử lý.
   - Field gaps: không có field nghiệp vụ trên trang portal.
   - External dependency: none.
   -->
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Hệ thống phản ánh hiện trường</title>
+  <title>Hệ thống phản ánh hiện trường — PAHT</title>
   <link rel="stylesheet" href="shared/style.css"><link rel="stylesheet" href="shared/portal-unified.css"><link rel="stylesheet" href="shared/portal-government.css">
 </head>
 <body class="is-home portal-unified">
   <main class="portal-page">
-    <section class="portal-hero"><div class="portal-mark" aria-hidden="true"><span></span></div><h1>Hệ thống hỗ trợ tiếp nhận, phân loại<br>và định tuyến phản ánh của người dân</h1><div class="portal-ornament" aria-hidden="true">✦</div><p class="portal-lead">Nền tảng gồm cổng người dân, cổng cán bộ và cổng quản trị hệ thống.</p></section>
-    <section aria-label="Chọn cổng truy cập"><div id="module-cards" class="portal-module-grid"></div></section>
-    <section class="portal-credentials" aria-label="Tài khoản trình diễn"><div><span class="portal-account-icon">◉</span><p><strong>Người dân demo</strong><small>0987654321 / Abc@12345</small></p></div><div><span class="portal-account-icon">◇</span><p><strong>Cán bộ demo</strong><small>cb.tiepnhan01 / Officer@123</small></p></div><div><span class="portal-account-icon">⚙</span><p><strong>Quản trị demo</strong><small>sysadmin / Admin@12345</small></p></div></section>
+    <section class="portal-hero"><div class="portal-mark" aria-hidden="true"><span></span></div><h1>Hệ thống hỗ trợ tiếp nhận, phân loại<br>và định tuyến phản ánh của người dân</h1><div class="portal-ornament" aria-hidden="true">✦</div><p class="portal-lead">Nền tảng gồm: Giao diện Người dân, Giao diện Trung gian, Giao diện Bộ phận xử lý, Giao diện Quản trị & Lên kế hoạch.</p></section>
+    <section aria-label="Chọn cổng truy cập"><div id="module-cards" class="portal-module-grid" style="grid-template-columns:repeat(auto-fit, minmax(260px, 1fr))"></div></section>
+    <section class="portal-credentials" aria-label="Tài khoản trình diễn">
+      <div><span class="portal-account-icon">◉</span><p><strong>Người dân</strong><small>0987654321 / Abc@12345</small></p></div>
+      <div><span class="portal-account-icon">◇</span><p><strong>Cán bộ trung gian</strong><small>cb.tiepnhan01 / Officer@123</small></p></div>
+      <div><span class="portal-account-icon" style="color:#15803D">🏢</span><p><strong>Bộ phận xử lý</strong><small>agency.urenco / Agency@123</small></p></div>
+      <div><span class="portal-account-icon">⚙</span><p><strong>Quản trị & Lập KH</strong><small>sysadmin / Admin@123</small></p></div>
+    </section>
     <div class="portal-footer-actions"><button id="resetDemo" class="portal-reset" type="button">↻ Khôi phục dữ liệu demo</button><p>ⓘ Dữ liệu minh họa — không nhập thông tin nghiệp vụ hoặc dữ liệu cá nhân thật.</p></div>
   </main><div id="portalToast" class="portal-toast" role="status">Đã khôi phục dữ liệu demo</div>
   <script>window.ROOT_HREF='./';</script><script src="shared/menu-config.js"></script><script src="shared/menu.js"></script>
-  <script>document.addEventListener('DOMContentLoaded',function(){renderModuleCards('module-cards');var copy=[['Citizen Portal','Gửi phản ánh, nhận mã, quản lý phản ánh của tôi và theo dõi tiến độ.','Vào cổng người dân'],['Officer Portal','Tiếp nhận, xác nhận AI, định tuyến, phân công và xử lý phản ánh.','Vào cổng cán bộ'],['System Administration','Quản lý tài khoản, đơn vị, RBAC, routing, workflow, AI và audit.','Vào quản trị hệ thống']];document.querySelectorAll('.portal-module-grid .module-card').forEach(function(card,i){card.querySelector('.module-card-title').textContent=copy[i][0];card.querySelector('.module-card-desc').textContent=copy[i][1];card.dataset.cta=copy[i][2]});document.getElementById('resetDemo').addEventListener('click',function(){localStorage.clear();var toast=document.getElementById('portalToast');toast.classList.add('show');setTimeout(function(){toast.classList.remove('show')},3000)})});</script>
+  <script>document.addEventListener('DOMContentLoaded',function(){renderModuleCards('module-cards');var copy=[['Giao diện Người dân','Gửi phản ánh, nhận mã, quản lý phản ánh của tôi và theo dõi tiến độ.','Vào Giao diện Người dân'],['Giao diện Trung gian','Tiếp nhận, xác nhận AI, định tuyến, phân công và xử lý phản ánh.','Vào Giao diện Trung gian'],['Giao diện Bộ phận xử lý','Tác nghiệp 1 màn hình 3 cột: nhận việc P0-P2, đếm ngược SLA, nộp ảnh After và nghiệm thu.','Vào Giao diện Bộ phận xử lý'],['Giao diện Quản trị & Lên kế hoạch','Quản lý tài khoản, đơn vị, RBAC, routing, workflow và lập Kế hoạch vốn.','Vào Giao diện Quản trị & Kế hoạch']];document.querySelectorAll('.portal-module-grid .module-card').forEach(function(card,i){if(copy[i]){card.querySelector('.module-card-title').textContent=copy[i][0];card.querySelector('.module-card-desc').textContent=copy[i][1];card.dataset.cta=copy[i][2]}});document.getElementById('resetDemo').addEventListener('click',function(){localStorage.clear();var toast=document.getElementById('portalToast');toast.classList.add('show');setTimeout(function(){toast.classList.remove('show')},3000)})});</script>
 </body></html>

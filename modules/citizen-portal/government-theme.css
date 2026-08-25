@@ -1,1 +1,29 @@
-:root{--cp-primary:#9f0712;--cp-primary-dark:#72040b;--cp-navy:#4d0509;--cp-text:#182238;--cp-muted:#617087;--cp-border:#e4ded8;--cp-page:#fffaf5;--cp-warning:#d99a00;--cp-danger:#c62828;--cp-soft:#fff1f1}.cp-header{background:#fff}.cp-btn-primary{background:linear-gradient(180deg,#b70815,var(--cp-primary));border-color:var(--cp-primary)}.cp-hero{background:linear-gradient(110deg,rgba(77,5,9,.94),rgba(159,7,18,.22)),url("assets/hero-hanoi.png") center/cover no-repeat}.cp-logo svg{stroke:var(--cp-primary)}
+:root {
+  --cp-primary: #9f0712;
+  --cp-primary-dark: #72040b;
+  --cp-navy: #4d0509;
+  --cp-text: #182238;
+  --cp-muted: #617087;
+  --cp-border: #e4ded8;
+  --cp-page: #fffaf5;
+  --cp-warning: #d99a00;
+  --cp-danger: #c62828;
+  --cp-soft: #fff1f1
+}
+
+.cp-header {
+  background: #fff
+}
+
+.cp-btn-primary {
+  background: linear-gradient(180deg, #b70815, var(--cp-primary));
+  border-color: var(--cp-primary)
+}
+
+.cp-hero {
+  background: linear-gradient(110deg, rgba(77, 5, 9, .94), rgba(159, 7, 18, .22)), url("assets/hero-hanoi.png") center/cover no-repeat
+}
+
+.cp-logo svg {
+  stroke: var(--cp-primary)
+}

@@ -5,6 +5,7 @@ Desktop.ini
 
 # Editor settings
 .idea/
+.vs/
 *.swp
 *.swo
 

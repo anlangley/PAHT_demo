@@ -1,37 +1,41 @@
 window.PAGE_CONFIG={
   "module": "system-admin",
   "feature": "sla-escalation",
-  "title": "SLA & Escalation"
+  "title": "Ma trận SLA 6 Luồng Nghiệp vụ & Cấu hình Escalation"
 };
 window.PAGE_DESIGN={
   "fields": [
-    "Loại phản ánh",
-    "SLA",
-    "Cấp cảnh báo",
-    "Đơn vị nhận"
+    "Luồng nghiệp vụ (A-F)",
+    "Hạn xử lý chuẩn (SLA)",
+    "Cấp báo động (Yellow/Red)",
+    "Đơn vị chủ trì / Tiếp nhận"
   ],
   "filters": [],
   "columns": [
-    "Rule",
-    "SLA",
-    "Escalation",
-    "Ảnh hưởng"
+    "Luồng nghiệp vụ",
+    "Mức ưu tiên",
+    "SLA Tiếp nhận",
+    "SLA Giải quyết",
+    "Cơ chế Escalation"
   ],
   "cards": [],
   "steps": [],
   "actions": [
-    "Preview escalation",
-    "Lưu rule"
+    "Kiểm tra mô phỏng SLA",
+    "Lưu Ma trận SLA"
   ],
-  "title": "SLA & Escalation",
+  "title": "Ma trận SLA 6 Luồng Nghiệp vụ & Cấu hình Escalation",
   "layout": "admin-sla",
-  "summary": "Cấu hình SLA, cảnh báo quá hạn và preview escalation.",
-  "emptyState": "Không có rule SLA phù hợp.",
+  "summary": "Cấu hình chuẩn hóa SLA cho 6 luồng BPMN (Khẩn cấp P0 tính bằng phút, Dân sinh 48h, Khiếu nại/Tố cáo theo luật 30 ngày).",
+  "emptyState": "Không có cấu hình SLA nào.",
   "moduleLabel": "Quản trị hệ thống",
   "slug": "system-admin/sla-escalation"
 };
 window.PAGE_ROWS=[
-  { code:'PA-2026-0001', name:'Đèn chiếu sáng hư hỏng', status:'Mới tiếp nhận', sla:'22 giờ', owner:'Đội hạ tầng', trend:'+8%' },
-  { code:'PA-2026-0002', name:'Nắp cống mất an toàn', status:'Đang xử lý', sla:'6 giờ', owner:'Phường trung tâm', trend:'-3%' },
-  { code:'PA-2026-0003', name:'Rác thải tồn đọng', status:'Hoàn tất', sla:'Đúng hạn', owner:'Môi trường đô thị', trend:'+2%' }
+  { code:'LUỒNG F (Khẩn cấp P0)', name:'Cháy nổ, sập đổ, nguy hiểm tính mạng', status:'P0', sla:'Tiếp nhận: 15 phút · Xử lý: 1 giờ', owner:'PCCC / Cảnh sát 113 / Cứu nạn', trend:'Báo động tức thời' },
+  { code:'LUỒNG E (Tố giác tội phạm)', name:'Tin báo tội phạm, trật tự hình sự', status:'P1', sla:'Tiếp nhận: 2 giờ · Bàn giao: 24 giờ', owner:'Cơ quan Cảnh sát Điều tra', trend:'Escalation sau 12h' },
+  { code:'LUỒNG A (Hiện trường dân sinh)', name:'Hạ tầng, cây xanh, rác thải, ngập úng', status:'P2', sla:'Tiếp nhận: 4 giờ · Khắc phục: 48 giờ', owner:'UBND Phường/Quận & Đơn vị kỹ thuật', trend:'Cảnh báo vàng sau 36h' },
+  { code:'LUỒNG B (Kiến nghị chính sách)', name:'Đề xuất cải tiến hạ tầng, quy trình, TTHC', status:'P3', sla:'Tiếp nhận: 24 giờ · Phản hồi: 15 ngày', owner:'Sở ban ngành chuyên môn', trend:'Escalation sau 10 ngày' },
+  { code:'LUỒNG C (Khiếu nại hành chính)', name:'Quyết định/hành vi hành chính (Luật KN)', status:'P1', sla:'Thụ lý: 10 ngày · Giải quyết: 30 ngày', owner:'Chủ tịch UBND & Phòng Tư pháp', trend:'Cảnh báo vàng sau 20 ngày' },
+  { code:'LUỒNG D (Tố cáo sai phạm)', name:'Vi phạm pháp luật, tham nhũng (Bảo mật)', status:'P1', sla:'Thụ lý: 10 ngày · Giải quyết: 30 ngày', owner:'Thanh tra & Cơ quan có thẩm quyền', trend:'Giám sát bảo mật cao' }
 ];

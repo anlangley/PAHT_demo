@@ -1,5 +1,5 @@
 /* Reference fidelity layer for the public citizen portal. */
-body{font-size:15px;background:#fff}.cp-header{box-shadow:0 1px 2px rgba(16,29,52,.03)}.cp-header-inner,.cp-main{width:min(calc(100% - 96px),1568px)}.cp-header-inner{height:80px;gap:48px}.cp-brand{min-width:250px;font-size:20px;line-height:1.12}.cp-logo{width:52px;height:52px;border:0;border-radius:0}.cp-logo svg{display:block;width:52px;height:52px;stroke:var(--cp-primary);stroke-width:1.8;fill:none}.cp-nav{gap:28px;margin-left:28px}.cp-nav a{font-size:16px;padding:0 8px}.cp-actions{gap:16px;margin-left:auto}.cp-actions .cp-btn{height:48px;padding:0 24px;font-size:16px;border-radius:8px}.cp-icon-btn{border:0;font-size:22px}.cp-avatar{width:44px;height:44px;border:0}.cp-main{padding-top:18px}.cp-title{font-size:32px;letter-spacing:-.5px}.cp-subtitle{font-size:16px}.cp-card{border-color:#d8e0ea;box-shadow:0 1px 2px rgba(16,29,52,.025)}
+body{font-size:15px;background:#fff}.cp-header{box-shadow:0 1px 2px rgba(16,29,52,.03)}.cp-header-inner,.cp-main{width:min(calc(100% - 48px),1568px)}.cp-header-inner{height:64px;gap:16px;flex-wrap:nowrap}.cp-brand{font-size:16px;line-height:1.12;white-space:nowrap;flex-shrink:0}.cp-logo{width:36px;height:36px;border:0;border-radius:0;flex-shrink:0}.cp-logo svg{display:block;width:36px;height:36px;stroke:var(--cp-primary);stroke-width:1.8;fill:none}.cp-nav{gap:4px;margin-left:auto;flex-shrink:1;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-ms-overflow-style:none}.cp-nav::-webkit-scrollbar{display:none}.cp-nav a{font-size:13px;padding:0 6px;white-space:nowrap}.cp-actions{gap:8px;margin-left:8px;flex-shrink:0}.cp-actions .cp-btn{height:36px;padding:0 12px;font-size:13px;border-radius:8px;white-space:nowrap}.cp-icon-btn{border:0;font-size:20px}.cp-avatar{width:32px;height:32px;border:0}.cp-main{padding-top:18px}.cp-title{font-size:32px;letter-spacing:-.5px}.cp-subtitle{font-size:16px}.cp-card{border-color:#d8e0ea;box-shadow:0 1px 2px rgba(16,29,52,.025)}
 .cp-hero-grid{grid-template-columns:minmax(0,2.28fr) minmax(360px,1fr);gap:16px;margin-top:0}.cp-hero{min-height:445px;padding:40px}.cp-hero h1{font-size:40px;line-height:1.2;max-width:510px}.cp-hero p{font-size:20px;max-width:450px}.cp-hero .cp-btn{height:52px;padding:0 24px;font-size:17px}.cp-news{padding:18px}.cp-news .cp-section-head h2{font-size:22px}.cp-news-item{grid-template-columns:128px 1fr;min-height:91px;padding:9px 0;align-items:center}.cp-news-item .cp-photo{height:80px}.cp-news-item b{font-size:15px;line-height:1.45}.cp-categories{height:106px;margin:16px 0;padding:10px 20px;align-items:center}.cp-category{font-size:14px}.cp-category i{width:56px;height:56px;font-size:27px}.cp-section-head{margin-bottom:12px}.cp-section-head h2{font-size:21px}.cp-main>section.cp-grid-4{gap:16px}.cp-main>section.cp-grid-4 .cp-report .cp-photo{height:116px}.cp-main>section.cp-grid-4 .cp-report-body{padding:10px 12px}.cp-main>section.cp-grid-4 .cp-report h3{font-size:14px;line-height:1.35}
 .cp-report{position:relative}.cp-report-body>.cp-badge{position:absolute;top:12px;left:12px;background:#fff}.cp-report-grid{gap:18px}.cp-report-grid .cp-report .cp-photo{height:154px}.cp-report-grid .cp-report-body{min-height:136px;padding:16px 18px}.cp-report-grid .cp-report h3{font-size:17px}.cp-toolbar{margin:16px 0}.cp-tabs{gap:32px}.cp-tabs button{font-size:16px;padding:14px 16px}.cp-control{height:48px;min-width:160px;font-size:15px;padding:0 16px}.cp-pagination{margin:18px}
 .cp-form{padding:28px 32px}.cp-stepper{height:72px;margin:-10px 0 30px;padding-bottom:16px;border-bottom:1px solid var(--cp-border)}.cp-step{font-size:16px}.cp-step i{width:40px;height:40px}.cp-form>.cp-grid-4{gap:28px;margin-top:28px!important}.cp-form>.cp-grid-4>.cp-category{min-height:182px;display:flex;flex-direction:column;justify-content:center;align-items:center;font-size:20px}.cp-form>.cp-grid-4>.cp-category i{width:72px;height:72px;font-size:38px}.cp-form-actions .cp-btn{height:52px;min-width:180px;font-size:16px}.cp-field label{font-size:16px}.cp-input{height:56px}.cp-textarea{min-height:120px}.cp-upload-grid .cp-photo,.cp-upload{height:132px}
@@ -9,3 +9,41 @@ body{font-size:15px;background:#fff}.cp-header{box-shadow:0 1px 2px rgba(16,29,5
 @media(max-width:900px){.cp-header-inner,.cp-main{width:calc(100% - 32px)}.cp-hero-grid,.cp-detail,.cp-profile{grid-template-columns:1fr}.cp-form>.cp-grid-4{grid-template-columns:repeat(2,1fr)}}
 .cp-form>.cp-grid-4>.cp-category{position:relative}.cp-form>.cp-grid-4>.cp-category:first-child{background:#f5f9ff}.cp-form>.cp-grid-4>.cp-category:first-child:after{content:"✓";position:absolute;right:16px;top:16px;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--cp-primary);color:#fff}.cp-form>.cp-grid-4>.cp-category:nth-child(2) i{color:#18aa65;background:#e7f8eb}.cp-form>.cp-grid-4>.cp-category:nth-child(3) i{color:#fc6b03;background:#fff3eb}.cp-form>.cp-grid-4>.cp-category:nth-child(4) i{color:#18aa65;background:#e7f8eb}.cp-form>.cp-grid-4>.cp-category:nth-child(5) i{color:#ef4444;background:#fdecec}.cp-form>.cp-grid-4>.cp-category:nth-child(6) i{color:#7c3aed;background:#f3eefe}.cp-report-grid .cp-report-body:after{content:"▢  12                                      ♡  6";display:block;margin-top:18px;color:var(--cp-muted);font-size:14px;white-space:pre}.cp-map{background:url("assets/hanoi-map.png") center/cover no-repeat}.cp-map-marker{position:absolute;width:24px;height:24px;border:7px solid currentColor;border-radius:50%;background:#fff;box-shadow:0 4px 8px rgba(16,29,52,.18)}.cp-map-marker.blue{color:#2f6fed}.cp-map-marker.green{color:#18aa65}.cp-map-marker.orange{color:#fc7a1a}.cp-detail .cp-title{font-size:23px;letter-spacing:0}.cp-update-card{margin-top:16px;padding:22px}.cp-update-card h2{margin-top:0}.cp-update-images{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}.cp-update-images .cp-photo{height:90px}.cp-success-page{background:linear-gradient(180deg,#fff 0,#f4f9ff 100%)}
 .cp-map-popup{position:absolute;left:32%;top:18%;width:420px;padding:18px;background:#fff;border:1px solid var(--cp-border);border-radius:12px;box-shadow:var(--cp-shadow);z-index:3}.cp-map-popup .cp-photo{width:108px;height:100px;float:left;margin-right:14px}.cp-map-popup h3{margin:6px 0 8px;font-size:17px}.cp-map-popup .cp-link{display:inline-block;margin-top:8px}.cp-map-popup:after{content:"";position:absolute;left:52%;bottom:-12px;width:22px;height:22px;background:#fff;border-right:1px solid var(--cp-border);border-bottom:1px solid var(--cp-border);transform:rotate(45deg)}
+
+/* 6 BPMN Flows Styles & Emergency SOS */
+.cp-btn-sos{background:#DC2626!important;border-color:#B91C1C!important;color:#fff!important;font-weight:800!important;box-shadow:0 2px 8px rgba(220,38,38,0.4);animation:pulse-sos 2s infinite}
+@keyframes pulse-sos{0%{box-shadow:0 0 0 0 rgba(220,38,38,0.5)}70%{box-shadow:0 0 0 10px rgba(220,38,38,0)}100%{box-shadow:0 0 0 0 rgba(220,38,38,0)}}
+
+.cp-flow-badge{display:inline-flex;align-items:center;gap:4px;padding:4px 10px;border-radius:100px;font-size:12px;font-weight:700}
+.cp-flow-a{background:#DCFCE7;color:#166534;border:1px solid #86EFAC}
+.cp-flow-b{background:#EFF6FF;color:#1D4ED8;border:1px solid #93C5FD}
+.cp-flow-c{background:#FEF3C7;color:#92400E;border:1px solid #FCD34D}
+.cp-flow-d{background:#FFEDD5;color:#9A3412;border:1px solid #FDBA74}
+.cp-flow-e{background:#FEE2E2;color:#991B1B;border:1px solid #FCA5A5}
+.cp-flow-f{background:#FFE4E6;color:#881337;border:1px solid #FDA4AF}
+
+/* Safety Alert Banner */
+.cp-safety-banner{background:#FEF2F2;border:1.5px solid #F87171;border-radius:10px;padding:16px;margin-bottom:20px;display:flex;gap:14px;align-items:flex-start}
+.cp-safety-icon{font-size:26px;color:#DC2626;line-height:1}
+.cp-safety-body b{color:#991B1B;font-size:15px;display:block;margin-bottom:4px}
+.cp-safety-body p{margin:0;color:#7F1D1D;font-size:13px;line-height:1.5}
+.cp-safety-hotlines{display:flex;gap:10px;margin-top:10px;flex-wrap:wrap}
+.cp-safety-hotlines a{display:inline-flex;align-items:center;gap:6px;background:#DC2626;color:#fff;padding:6px 14px;border-radius:6px;font-weight:700;font-size:13px;text-decoration:none}
+.cp-safety-hotlines a:hover{background:#B91C1C}
+
+/* Flow Selector Cards */
+.cp-flow-selector{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:20px 0}
+.cp-flow-card{border:2px solid var(--cp-border);border-radius:12px;padding:18px;background:#fff;cursor:pointer;transition:all .2s;text-align:left;position:relative}
+.cp-flow-card:hover{border-color:var(--cp-primary);transform:translateY(-2px);box-shadow:0 4px 12px rgba(0,0,0,0.06)}
+.cp-flow-card.selected{border-color:var(--cp-primary);background:#F8FAFC}
+.cp-flow-card.selected::after{content:"✓";position:absolute;right:14px;top:14px;width:24px;height:24px;border-radius:50%;background:var(--cp-primary);color:#fff;display:grid;place-items:center;font-size:13px;font-weight:bold}
+.cp-flow-card-head{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.cp-flow-card-icon{width:36px;height:36px;border-radius:8px;display:grid;place-items:center;font-size:18px;font-weight:bold}
+.cp-flow-card h3{margin:0;font-size:16px;color:var(--cp-text)}
+.cp-flow-card p{margin:0;font-size:13px;color:var(--cp-muted);line-height:1.4}
+
+/* Masked / Privacy Notice */
+.cp-privacy-box{background:#FFFBEB;border:1px solid #FDE68A;border-radius:8px;padding:14px 16px;margin-bottom:16px;display:flex;gap:12px;align-items:flex-start}
+.cp-privacy-box b{color:#92400E;display:block;margin-bottom:2px}
+.cp-privacy-box p{color:#78350F;margin:0;font-size:13px}
+

@@ -1,0 +1,113 @@
+/*
+ * Mock Data dành cho Cổng Bên Thứ 3 (Đơn vị thực thi / Cơ quan chuyên trách)
+ * Dựa trên đặc tả phantich.md: 4 nhóm đơn vị và 6 kịch bản xử lý.
+ */
+window.AGENCY_MOCK_DATA = {
+  currentAgency: {
+    id: "AG-URENCO-01",
+    name: "Công ty Môi trường Đô thị (URENCO)",
+    group: "Nhóm 2 - Doanh nghiệp Tiện ích Đô thị",
+    officerName: "Nguyễn Văn Hùng (Đầu mối tiếp nhận)",
+    phone: "0912.345.678"
+  },
+  availableAgencies: [
+    { id: "AG-URENCO-01", name: "Công ty Môi trường Đô thị (URENCO)", group: "Nhóm 2" },
+    { id: "AG-UBND-P01", name: "UBND Phường Thượng Đình", group: "Nhóm 1" },
+    { id: "AG-EVN-01", name: "Điện lực Đống Đa - EVN Hà Nội", group: "Nhóm 2" },
+    { id: "AG-CA-P01", name: "Công an Phường Thượng Đình", group: "Nhóm 1" },
+    { id: "AG-CAY-XANH", name: "Công ty Cây xanh Hà Nội", group: "Nhóm 2" },
+    { id: "AG-THOAT-NUOC", name: "Công ty Thoát nước Hà Nội", group: "Nhóm 2" },
+    { id: "AG-BQL-VIN", name: "BQL Khu đô thị Royal City", group: "Nhóm 4" }
+  ],
+  cases: [
+    {
+      id: "PAHT-2026-8890",
+      flow: "Luồng F",
+      flowName: "Khẩn cấp / Báo động P0",
+      priority: "P0",
+      priorityLabel: "P0 - Khẩn cấp",
+      slaMinutesLeft: 14,
+      slaTotal: "15 phút",
+      status: "IN_PROGRESS",
+      statusLabel: "Đang xử lý khẩn cấp",
+      title: "Cháy cột điện hạ thế bốc khói dữ dội cạnh trường mầm non",
+      category: "Điện lực & Chiếu sáng",
+      address: "Số 45 Ngõ 129 Nguyễn Trãi, P. Thượng Đình, Thanh Xuân, Hà Nội",
+      gisCoord: "20.9984, 105.8152",
+      citizenDesc: "Cột điện trước cổng trường mầm non bốc cháy kèm tiếng nổ lẹt đẹt, khói mù mịt đe dọa an toàn các cháu và người dân xung quanh!",
+      citizenName: "Trần Thị Mai (Đã ẩn PII)",
+      citizenPhone: "0988***765",
+      createdAt: "25/08/2026 10:05",
+      beforePhoto: "../assets/streetlight.png",
+      afterPhoto: null,
+      notes: "Cán bộ trung gian đã kích hoạt còi báo động P0. Yêu cầu lực lượng tiếp cận hiện trường dưới 15 phút."
+    },
+    {
+      id: "PAHT-2026-8899",
+      flow: "Luồng A",
+      flowName: "Phản ánh hiện trường",
+      priority: "P1",
+      priorityLabel: "P1 - Cấp thiết",
+      slaMinutesLeft: 225,
+      slaTotal: "04 giờ",
+      status: "IN_PROGRESS",
+      statusLabel: "Đang xử lý",
+      title: "Bãi rác tự phát bốc mùi hôi thối, tràn xuống nửa lòng đường đi bộ",
+      category: "Rác thải & Môi trường",
+      address: "123 Nguyễn Huệ, P. Bến Nghé, Quận 1 (Khu vực giáp ranh)",
+      gisCoord: "10.7769, 106.7009",
+      citizenDesc: "Bãi rác tự phát tồn tại 3 ngày không ai dọn, rác sinh hoạt và phế thải xây dựng tràn nửa lối đi bộ, bốc mùi hôi nồng nặc.",
+      citizenName: "Lê Hoàng Nam",
+      citizenPhone: "0903***112",
+      createdAt: "25/08/2026 07:30",
+      beforePhoto: "../assets/garbage.png",
+      afterPhoto: null,
+      notes: "Tổ địa bàn số 2 đã nhận lệnh, xe gom rác đang di chuyển."
+    },
+    {
+      id: "PAHT-2026-8901",
+      flow: "Luồng A",
+      flowName: "Phản ánh hiện trường",
+      priority: "P2",
+      priorityLabel: "P2 - Tiêu chuẩn",
+      slaMinutesLeft: 1390,
+      slaTotal: "24 giờ",
+      status: "IN_PROGRESS",
+      statusLabel: "Đang xử lý",
+      title: "Cây xanh gãy cành lớn đè vướng dây cáp viễn thông",
+      category: "Cây xanh & Cáp viễn thông",
+      address: "Trước số nhà 88 phố Láng Hạ, Đống Đa, Hà Nội",
+      gisCoord: "21.0165, 105.8142",
+      citizenDesc: "Cành xà cừ sau trận giông tối qua gãy chùng xuống, đè lên bó cáp viễn thông làm võng sát nóc xe buýt đi qua.",
+      citizenName: "Vũ Đình Trọng",
+      citizenPhone: "0915***889",
+      createdAt: "25/08/2026 06:15",
+      beforePhoto: "../assets/fallen-tree.png",
+      afterPhoto: null,
+      notes: "Cần phối hợp giữa Đội Cây xanh và Nhà mạng Viễn thông."
+    },
+    {
+      id: "PAHT-2026-8875",
+      flow: "Luồng A",
+      flowName: "Phản ánh hiện trường",
+      priority: "P2",
+      priorityLabel: "P2 - Tiêu chuẩn",
+      slaMinutesLeft: 0,
+      slaTotal: "24 giờ",
+      status: "RESOLVED",
+      statusLabel: "Đã hoàn thành",
+      title: "Ổ gà lớn sâu 15cm đọng nước góc ngã tư gây té xe",
+      category: "Đường sá & Cầu cống",
+      address: "Ngã tư Thượng Đình - Khương Đình, Hà Nội",
+      gisCoord: "20.9950, 105.8120",
+      citizenDesc: "Hố sâu trên mặt đường nhựa làm nhiều người đi xe máy bị ngã khi trời mưa ngập.",
+      citizenName: "Phạm Hồng Nhung",
+      citizenPhone: "0977***443",
+      createdAt: "24/08/2026 09:00",
+      beforePhoto: "../assets/pothole.png",
+      afterPhoto: "../assets/pothole.png",
+      resolvedAt: "24/08/2026 15:40",
+      notes: "Đội duy tu đã thảm nhựa nguội phẳng phiu, đảm bảo an toàn giao thông."
+    }
+  ]
+};

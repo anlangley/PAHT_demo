@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <!--
+  DECISION RECORD
+  - Source: đặc tả luồng 6 nhánh tại phantich.md (Bước 4: Bên thứ 3 / Đơn vị thực thi tiếp nhận & xử lý).
+  - Layout: SPA Workspace với Sidebar điều hướng, Topbar breadcrumb, Content Area động, đặc trưng màn hình 3 Cột xử lý hiện trường.
+  - Theme: Xanh lá thực thi (#15803D) kết hợp Navy Slate (#0F172A), đồng bộ 100% với Citizen, Officer, Admin.
+  - Mock Data: Toàn bộ 7 tab đều có mock data sống động (Luồng A-F, KPI, SLA đếm ngược, Báo cáo tiến độ, Kế hoạch vốn).
+  -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Giao diện Bộ phận xử lý — Phản ánh hiện trường</title>
+  <link rel="stylesheet" href="agency-workspace.css">
+</head>
+<body class="agency-body">
+  <div id="agencyApp" class="ag-app"></div>
+  <div id="agToast" class="ag-toast" role="status" aria-live="polite"></div>
+
+  <script src="agency-mock-data.js"></script>
+  <script src="agency-app.js"></script>
+</body>
+</html>

@@ -4,3 +4,32 @@ tr.ow-hidden{display:none}.ow-page:disabled{opacity:.4;cursor:default;pointer-ev
 /* Old Modal & Drawer CSS replaced by overlay.css */
 .ow-loading{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(255,255,255,.8);z-index:999;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:600;color:var(--primary)}
 @media(max-width:900px){.ow-shell{grid-template-columns:1fr}.ow-sidebar{display:none}.ow-content{padding:16px}.ow-grid,.ow-grid.equal{grid-template-columns:1fr}.ow-topbar{padding:0 16px}.ow-topbar h1{font-size:20px}.ow-drawer{width:100%}}
+
+/* 6 BPMN Flows Styles in Officer Workspace */
+.ow-flow-tag{display:inline-flex;align-items:center;gap:4px;padding:3px 8px;border-radius:4px;font-size:12px;font-weight:700}
+.ow-flow-a{background:#DCFCE7;color:#166534;border:1px solid #86EFAC}
+.ow-flow-b{background:#EFF6FF;color:#1D4ED8;border:1px solid #93C5FD}
+.ow-flow-c{background:#FEF3C7;color:#92400E;border:1px solid #FCD34D}
+.ow-flow-d{background:#FFEDD5;color:#9A3412;border:1px solid #FDBA74}
+.ow-flow-e{background:#FEE2E2;color:#991B1B;border:1px solid #FCA5A5}
+.ow-flow-f{background:#FFE4E6;color:#881337;border:1px solid #FDA4AF;animation:pulse-red 2s infinite}
+@keyframes pulse-red{0%{opacity:1}50%{opacity:0.6}100%{opacity:1}}
+
+/* AI Triage Proposal Box */
+.ow-triage-box{background:#F8FAFC;border:1.5px solid #CBD5E1;border-radius:8px;padding:14px;margin-bottom:14px}
+.ow-triage-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.ow-triage-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ow-triage-item{background:#fff;padding:10px 12px;border:1px solid var(--border);border-radius:6px}
+.ow-triage-item span{font-size:11px;color:var(--muted);display:block;margin-bottom:2px}
+.ow-triage-item b{font-size:13px;color:var(--heading)}
+
+/* Priority Badges */
+.ow-p0{background:#991B1B;color:#fff;padding:2px 6px;border-radius:4px;font-weight:bold;font-size:11px}
+.ow-p1{background:#DC2626;color:#fff;padding:2px 6px;border-radius:4px;font-weight:bold;font-size:11px}
+.ow-p2{background:#D97706;color:#fff;padding:2px 6px;border-radius:4px;font-weight:bold;font-size:11px}
+.ow-p3{background:#4B5563;color:#fff;padding:2px 6px;border-radius:4px;font-weight:bold;font-size:11px}
+
+/* Emergency Live SLA Tracker */
+.ow-emergency-tracker{background:#FEF2F2;border:1.5px solid #F87171;border-radius:8px;padding:14px;margin-bottom:12px;display:flex;align-items:center;justify-content:space-between}
+.ow-emergency-timer{font-family:monospace;font-size:22px;font-weight:900;color:#DC2626}
+

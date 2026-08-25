@@ -1,0 +1,1160 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <!--
+  DECISION RECORD:
+  - Feature: Prototype Hoàn Chỉnh LUỒNG A (Phản Ánh Dân Sinh / Hiện Trường)
+  - Đồng bộ 100% theo các ảnh thực tế trong `screenshots/`:
+    + screenshots/00_portal/01_portal_hub.png (Theme màu đỏ đun / Wine-red #8B1818, nền kem ấm, logo thương hiệu)
+    + screenshots/01_citizen-portal/01_trang-chu.png (Header Dân, thanh điều hướng, nút + Gửi phản ánh đỏ)
+    + screenshots/01_citizen-portal/02_gui-phan-anh.png (Stepper 4 bước đỏ đun, grid danh mục bo góc)
+    + screenshots/01_citizen-portal/04_chon-vi-tri.png (Bản đồ chọn toạ độ ghim tròn đỏ, radio vị trí hiện tại)
+    + screenshots/01_citizen-portal/05_gui-thanh-cong.png (Mã PAH-2026-001234 khung viền đỏ nét đứt)
+    + screenshots/01_citizen-portal/08_chi-tiet-phan-anh.png (Màn hình chi tiết, ảnh hiện trường, timeline tiến trình)
+    + screenshots/02_officer-portal/01_dashboard_tong-quan.png (Sidebar đỏ rượu vang #4A0808, KPI 5 thẻ, chart khối lượng)
+    + screenshots/02_officer-portal/04_phan-cong-xu-ly.png (Bảng hồ sơ + Panel phân công tải trọng cán bộ 12/50)
+  -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PAHT - Luồng A: Phản Ánh Dân Sinh / Hiện Trường (Chuẩn Screenshot)</title>
+  <style>
+    :root {
+      --paht-primary: #A31D1D;
+      --paht-primary-hover: #8B1818;
+      --paht-primary-soft: #FDF2F2;
+      --paht-sidebar-bg: #4A0808;
+      --paht-sidebar-hover: #5E0D0D;
+      --paht-sidebar-active: #A31D1D;
+      
+      --paht-bg: #F8FAFC;
+      --paht-surface: #FFFFFF;
+      --paht-border: #E2E8F0;
+      --paht-text-main: #1E293B;
+      --paht-text-muted: #64748B;
+      
+      --tag-green-bg: #DCFCE7; --tag-green-text: #166534;
+      --tag-orange-bg: #FEF3C7; --tag-orange-text: #92400E;
+      --tag-red-bg: #FEE2E2; --tag-red-text: #991B1B;
+      --tag-blue-bg: #EFF6FF; --tag-blue-text: #1D4ED8;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: var(--paht-bg);
+      color: var(--paht-text-main);
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    /* Top Demo Switcher Toolbar */
+    .flow-nav-header {
+      position: sticky;
+      top: 0;
+      z-index: 9999;
+      background: #1E1B1B;
+      color: #FFFFFF;
+      padding: 8px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 2px solid var(--paht-primary);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .flow-nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      font-size: 13px;
+    }
+    .brand-icon {
+      width: 20px;
+      height: 20px;
+      background: var(--paht-primary);
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #FFF;
+      font-size: 11px;
+    }
+    .stage-btn-group {
+      display: flex;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+    .stage-btn {
+      background: #2D2727;
+      color: #CBD5E1;
+      border: 1px solid #453E3E;
+      padding: 6px 12px;
+      border-radius: 4px;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s;
+    }
+    .stage-btn:hover {
+      background: #453E3E;
+      color: #FFF;
+    }
+    .stage-btn.active {
+      background: var(--paht-primary);
+      color: #FFF;
+      border-color: #F87171;
+    }
+
+    /* Stages Container */
+    .stage-view {
+      display: none;
+      animation: fadeIn 0.2s ease-in-out;
+    }
+    .stage-view.active {
+      display: block;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(3px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── CITIZEN PORTAL STYLES (From screenshots/01_citizen-portal/) ── */
+    .cp-header {
+      background: #FFFFFF;
+      border-bottom: 1px solid var(--paht-border);
+      padding: 0 32px;
+      height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .cp-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--paht-text-main);
+    }
+    .cp-logo-icon {
+      width: 32px;
+      height: 32px;
+      color: var(--paht-primary);
+    }
+    .cp-brand-text {
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 1.2;
+      color: #111827;
+    }
+    .cp-nav {
+      display: flex;
+      gap: 28px;
+      font-size: 13px;
+      font-weight: 500;
+    }
+    .cp-nav a {
+      text-decoration: none;
+      color: var(--paht-text-main);
+      padding: 22px 0;
+      position: relative;
+    }
+    .cp-nav a.active {
+      color: var(--paht-primary);
+      font-weight: 700;
+    }
+    .cp-nav a.active::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: var(--paht-primary);
+      border-radius: 2px 2px 0 0;
+    }
+    .cp-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .btn-cp-primary {
+      background: var(--paht-primary);
+      color: #FFFFFF;
+      border: none;
+      padding: 9px 18px;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 13px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      transition: background 0.2s;
+    }
+    .btn-cp-primary:hover {
+      background: var(--paht-primary-hover);
+    }
+
+    .cp-container {
+      max-width: 1040px;
+      margin: 28px auto 48px;
+      padding: 0 16px;
+    }
+    .cp-card {
+      background: #FFFFFF;
+      border: 1px solid var(--paht-border);
+      border-radius: 10px;
+      padding: 28px 32px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+    }
+
+    /* Stepper from Screenshot 02 */
+    .cp-stepper {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 28px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid #F1F5F9;
+    }
+    .cp-step {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--paht-text-muted);
+    }
+    .cp-step-num {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: #F1F5F9;
+      color: #64748B;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .cp-step.active {
+      color: var(--paht-primary);
+    }
+    .cp-step.active .cp-step-num {
+      background: var(--paht-primary);
+      color: #FFFFFF;
+    }
+    .cp-step.done .cp-step-num {
+      background: var(--paht-primary);
+      color: #FFFFFF;
+    }
+    .cp-step-line {
+      flex: 1;
+      height: 1px;
+      background: #E2E8F0;
+      margin: 0 12px;
+    }
+
+    /* Categories Grid from Screenshot 02 */
+    .cp-cat-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin: 20px 0 28px;
+    }
+    .cp-cat-card {
+      border: 1px solid var(--paht-border);
+      background: #FFFFFF;
+      border-radius: 8px;
+      padding: 24px 16px;
+      text-align: center;
+      cursor: pointer;
+      position: relative;
+      transition: all 0.2s;
+    }
+    .cp-cat-card:hover {
+      border-color: var(--paht-primary);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(163,29,29,0.08);
+    }
+    .cp-cat-card.selected {
+      border: 1.5px solid var(--paht-primary);
+      background: #FFFBFB;
+    }
+    .cp-cat-card.selected::after {
+      content: '✓';
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      width: 18px;
+      height: 18px;
+      background: var(--paht-primary);
+      color: #FFF;
+      border-radius: 50%;
+      font-size: 10px;
+      font-weight: bold;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .cp-cat-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: #FEE2E2;
+      color: var(--paht-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      margin: 0 auto 10px;
+    }
+    .cp-cat-card b {
+      font-size: 13px;
+      display: block;
+      color: #1E293B;
+    }
+
+    /* Map Box from Screenshot 04 */
+    .cp-map-container {
+      height: 220px;
+      background: #EBF3FA;
+      border: 1px solid #CBD5E1;
+      border-radius: 8px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 12px 0;
+      background-image: radial-gradient(#CBD5E1 1px, transparent 1px);
+      background-size: 16px 16px;
+    }
+    .cp-map-pin {
+      width: 28px;
+      height: 28px;
+      background: var(--paht-primary);
+      border: 3px solid #FFFFFF;
+      border-radius: 50%;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+      position: relative;
+      animation: pulse 1.5s infinite;
+    }
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(163,29,29,0.5); }
+      70% { box-shadow: 0 0 0 12px rgba(163,29,29,0); }
+      100% { box-shadow: 0 0 0 0 rgba(163,29,29,0); }
+    }
+
+    /* Success Card from Screenshot 05 */
+    .success-box {
+      text-align: center;
+      padding: 32px 16px;
+    }
+    .success-icon-round {
+      width: 64px;
+      height: 64px;
+      background: #DCFCE7;
+      color: #16A34A;
+      border-radius: 50%;
+      font-size: 32px;
+      font-weight: bold;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 16px;
+    }
+    .tracking-code-pill {
+      border: 1.5px dashed var(--paht-primary);
+      background: #FFF5F5;
+      padding: 16px 24px;
+      border-radius: 8px;
+      max-width: 480px;
+      margin: 20px auto;
+    }
+    .tracking-code-pill span {
+      font-size: 12px;
+      color: var(--paht-text-muted);
+      display: block;
+      margin-bottom: 4px;
+    }
+    .tracking-code-pill strong {
+      font-size: 26px;
+      font-family: monospace;
+      color: var(--paht-primary);
+      letter-spacing: 1px;
+    }
+
+    /* ── OFFICER WORKSPACE STYLES (From screenshots/02_officer-portal/) ── */
+    .ow-layout {
+      display: flex;
+      min-height: calc(100vh - 45px);
+    }
+    .ow-sidebar {
+      width: 230px;
+      background: var(--paht-sidebar-bg);
+      color: #FFFFFF;
+      padding: 16px 10px;
+      flex-shrink: 0;
+    }
+    .ow-brand-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 10px 18px;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+      margin-bottom: 14px;
+    }
+    .ow-brand-icon {
+      width: 28px;
+      height: 28px;
+      background: #A31D1D;
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      color: #FFF;
+    }
+    .ow-brand-title {
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+    .ow-brand-title small {
+      font-size: 10px;
+      opacity: 0.7;
+      display: block;
+      font-weight: 400;
+    }
+    .ow-menu-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 12px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #E2E8F0;
+      cursor: pointer;
+      margin-bottom: 3px;
+      text-decoration: none;
+      transition: all 0.15s;
+    }
+    .ow-menu-item:hover {
+      background: var(--paht-sidebar-hover);
+      color: #FFFFFF;
+    }
+    .ow-menu-item.active {
+      background: var(--paht-sidebar-active);
+      color: #FFFFFF;
+    }
+
+    .ow-main-content {
+      flex: 1;
+      background: #F8FAFC;
+    }
+    .ow-topbar {
+      background: #FFFFFF;
+      border-bottom: 1px solid var(--paht-border);
+      padding: 0 24px;
+      height: 54px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .ow-page-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: #0F172A;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .ow-user-badge {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .ow-avatar-circle {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--paht-primary);
+      color: #FFF;
+      font-weight: 700;
+      font-size: 11px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .ow-body-padded {
+      padding: 20px 24px;
+    }
+
+    /* KPI Row from Screenshot 01 & 04 */
+    .kpi-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+    .kpi-card {
+      background: #FFFFFF;
+      border: 1px solid var(--paht-border);
+      border-radius: 8px;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .kpi-icon-square {
+      width: 40px;
+      height: 40px;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      color: #FFF;
+    }
+    .kpi-val strong {
+      font-size: 20px;
+      font-weight: 800;
+      display: block;
+      line-height: 1.1;
+      color: #0F172A;
+    }
+    .kpi-val span {
+      font-size: 11px;
+      color: var(--paht-text-muted);
+    }
+
+    /* 2-Column Split from Screenshot 04 */
+    .split-grid-2col {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 16px;
+      align-items: start;
+    }
+    .ow-table-card {
+      background: #FFFFFF;
+      border: 1px solid var(--paht-border);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    .ow-card-header {
+      padding: 12px 16px;
+      background: #FAFAFA;
+      border-bottom: 1px solid var(--paht-border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .ow-card-header h3 {
+      font-size: 13px;
+      font-weight: 700;
+      color: #0F172A;
+    }
+
+    table.data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+    }
+    table.data-table th {
+      background: #F8FAFC;
+      padding: 9px 12px;
+      text-align: left;
+      font-weight: 600;
+      color: var(--paht-text-muted);
+      border-bottom: 1px solid var(--paht-border);
+    }
+    table.data-table td {
+      padding: 10px 12px;
+      border-bottom: 1px solid #F1F5F9;
+    }
+    table.data-table tr.selected {
+      background: #FFF8F8;
+    }
+
+    /* Officer Assignment Items from Screenshot 04 */
+    .officer-select-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border: 1px solid var(--paht-border);
+      border-radius: 6px;
+      margin-bottom: 8px;
+      cursor: pointer;
+      transition: border-color 0.15s;
+    }
+    .officer-select-item:hover {
+      border-color: var(--paht-primary);
+    }
+    .officer-load-bar {
+      height: 4px;
+      background: #E2E8F0;
+      border-radius: 2px;
+      margin-top: 4px;
+      overflow: hidden;
+    }
+    .officer-load-fill {
+      height: 100%;
+      background: var(--paht-primary);
+    }
+
+    /* Status Badges */
+    .badge-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 12px;
+      font-size: 11px;
+      font-weight: 600;
+    }
+    .badge-pill.green { background: var(--tag-green-bg); color: var(--tag-green-text); }
+    .badge-pill.orange { background: var(--tag-orange-bg); color: var(--tag-orange-text); }
+    .badge-pill.red { background: var(--tag-red-bg); color: var(--tag-red-text); }
+    .badge-pill.blue { background: var(--tag-blue-bg); color: var(--tag-blue-text); }
+  </style>
+</head>
+<body>
+
+  <!-- Top Demo Switcher Toolbar -->
+  <nav class="flow-nav-header">
+    <div class="flow-nav-brand">
+      <div class="brand-icon">★</div>
+      <span>PAHT – LUỒNG A: PHẢN ÁNH DÂN SINH (ĐỒNG BỘ 100% SCREENSHOTS)</span>
+    </div>
+    <div class="stage-btn-group">
+      <button class="stage-btn active" onclick="switchStage('stg-1', this)">
+        <span>1. Dân Gửi Đơn (02_gui-phan-anh)</span>
+      </button>
+      <button class="stage-btn" onclick="switchStage('stg-2', this)">
+        <span>2. Bản Đồ Vị Trí (04_chon-vi-tri)</span>
+      </button>
+      <button class="stage-btn" onclick="switchStage('stg-3', this)">
+        <span>3. Gửi Thành Công (05_gui-thanh-cong)</span>
+      </button>
+      <button class="stage-btn" onclick="switchStage('stg-4', this)">
+        <span>4. Phân Công Xử Lý (04_phan-cong-xu-ly)</span>
+      </button>
+      <button class="stage-btn" onclick="switchStage('stg-5', this)">
+        <span>5. Chi Tiết & Đánh Giá (08_chi-tiet-phan-anh)</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- =========================================================================
+       STAGE 1: CITIZEN FORM (SCREENSHOT 01_citizen-portal/02_gui-phan-anh.png)
+       ========================================================================= -->
+  <section id="stg-1" class="stage-view active">
+    <!-- Citizen Header (Screenshot 01) -->
+    <header class="cp-header">
+      <a class="cp-brand" href="#!">
+        <svg class="cp-logo-icon" viewBox="0 0 52 52" fill="none" stroke="currentColor" stroke-width="2.5">
+          <path d="M5 23 26 6l21 17M9 21v25h34V21M18 43V29h16v14"/>
+          <circle cx="22" cy="25" r="3"/>
+          <circle cx="30" cy="25" r="3"/>
+        </svg>
+        <div class="cp-brand-text">Phản ánh<br>hiện trường</div>
+      </a>
+      <nav class="cp-nav">
+        <a href="#!">Trang chủ</a>
+        <a href="#!">Tin tức</a>
+        <a class="active" href="#!">Phản ánh</a>
+        <a href="#!">Bản đồ</a>
+        <a href="#!">Hướng dẫn</a>
+      </nav>
+      <div class="cp-actions">
+        <button class="btn-cp-primary">+ Gửi phản ánh</button>
+        <div style="width:32px; height:32px; border-radius:50%; background:#FEE2E2; color:var(--paht-primary); display:flex; align-items:center; justify-content:center; font-weight:bold;">●</div>
+      </div>
+    </header>
+
+    <div class="cp-container">
+      <div class="cp-card">
+        
+        <!-- Stepper (Screenshot 02) -->
+        <div class="cp-stepper">
+          <div class="cp-step active">
+            <div class="cp-step-num">1</div>
+            <span>Chọn danh mục</span>
+          </div>
+          <div class="cp-step-line"></div>
+          <div class="cp-step">
+            <div class="cp-step-num">2</div>
+            <span>Mô tả vấn đề</span>
+          </div>
+          <div class="cp-step-line"></div>
+          <div class="cp-step">
+            <div class="cp-step-num">3</div>
+            <span>Vị trí</span>
+          </div>
+          <div class="cp-step-line"></div>
+          <div class="cp-step">
+            <div class="cp-step-num">4</div>
+            <span>Xác nhận</span>
+          </div>
+        </div>
+
+        <h2 style="font-size:18px; font-weight:700; color:#111827; margin-bottom:4px;">Bạn muốn phản ánh vấn đề gì?</h2>
+        <p style="font-size:12px; color:var(--paht-text-muted); margin-bottom:18px;">Chọn danh mục phù hợp để hệ thống phân loại và định tuyến chính xác hơn.</p>
+
+        <!-- Categories Grid (Screenshot 02) -->
+        <div class="cp-cat-grid">
+          <div class="cp-cat-card selected">
+            <div class="cp-cat-icon">▰</div>
+            <b>Đường sá</b>
+          </div>
+          <div class="cp-cat-card">
+            <div class="cp-cat-icon" style="background:#DCFCE7; color:#166534;">▣</div>
+            <b>Rác thải</b>
+          </div>
+          <div class="cp-cat-card">
+            <div class="cp-cat-icon" style="background:#FEF3C7; color:#92400E;">♟</div>
+            <b>Đèn đường</b>
+          </div>
+          <div class="cp-cat-card">
+            <div class="cp-cat-icon" style="background:#F0FDF4; color:#15803D;">♣</div>
+            <b>Cây xanh</b>
+          </div>
+          <div class="cp-cat-card">
+            <div class="cp-cat-icon">▱</div>
+            <b>Giao thông</b>
+          </div>
+          <div class="cp-cat-card">
+            <div class="cp-cat-icon" style="background:#F3E8FF; color:#7E22CE;">⌂</div>
+            <b>Xây dựng</b>
+          </div>
+          <div class="cp-cat-card">
+            <div class="cp-cat-icon">◆</div>
+            <b>Khác</b>
+          </div>
+        </div>
+
+        <!-- Description Input -->
+        <div style="border-top:1px solid #F1F5F9; padding-top:20px; display:flex; flex-direction:column; gap:12px;">
+          <div>
+            <label style="font-weight:600; font-size:12px; display:block; margin-bottom:4px;">Tiêu đề *</label>
+            <input type="text" value="Ổ gà lớn trên đường Nguyễn Trãi gây nguy hiểm cho người đi đường" style="width:100%; padding:9px 12px; border:1px solid var(--paht-border); border-radius:6px; font-size:13px;">
+          </div>
+          <div>
+            <label style="font-weight:600; font-size:12px; display:block; margin-bottom:4px;">Nội dung chi tiết *</label>
+            <textarea rows="3" style="width:100%; padding:9px 12px; border:1px solid var(--paht-border); border-radius:6px; font-size:13px;">Đoạn trước số 120 Nguyễn Trãi, Thượng Đình có hố sạt lở sâu 1.2m nắp cống bị sập, nước đọng khi mưa gây trơn trượt và nguy hiểm cho người đi xe máy.</textarea>
+          </div>
+        </div>
+
+        <div style="display:flex; justify-content:flex-end; margin-top:24px;">
+          <button class="btn-cp-primary" onclick="switchStage('stg-2', document.querySelectorAll('.stage-btn')[1])">
+            Tiếp tục sang bước chọn vị trí →
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       STAGE 2: PICK LOCATION (SCREENSHOT 01_citizen-portal/04_chon-vi-tri.png)
+       ========================================================================= -->
+  <section id="stg-2" class="stage-view">
+    <header class="cp-header">
+      <a class="cp-brand" href="#!">
+        <svg class="cp-logo-icon" viewBox="0 0 52 52" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 23 26 6l21 17M9 21v25h34V21M18 43V29h16v14"/><circle cx="22" cy="25" r="3"/><circle cx="30" cy="25" r="3"/></svg>
+        <div class="cp-brand-text">Phản ánh<br>hiện trường</div>
+      </a>
+      <nav class="cp-nav">
+        <a href="#!">Trang chủ</a>
+        <a href="#!">Tin tức</a>
+        <a class="active" href="#!">Phản ánh</a>
+      </nav>
+    </header>
+
+    <div class="cp-container">
+      <div class="cp-card">
+        
+        <!-- Stepper -->
+        <div class="cp-stepper">
+          <div class="cp-step done"><div class="cp-step-num">✓</div><span>Chọn danh mục</span></div>
+          <div class="cp-step-line"></div>
+          <div class="cp-step done"><div class="cp-step-num">✓</div><span>Mô tả vấn đề</span></div>
+          <div class="cp-step-line"></div>
+          <div class="cp-step active"><div class="cp-step-num">3</div><span>Vị trí</span></div>
+          <div class="cp-step-line"></div>
+          <div class="cp-step"><div class="cp-step-num">4</div><span>Xác nhận</span></div>
+        </div>
+
+        <h2 style="font-size:18px; font-weight:700; color:#111827; margin-bottom:14px;">Chọn vị trí phản ánh</h2>
+
+        <div style="display:flex; flex-direction:column; gap:8px; margin-bottom:12px;">
+          <label style="font-size:13px; font-weight:600; display:flex; align-items:center; gap:8px;">
+            <input type="radio" name="loc" checked> Dùng vị trí hiện tại
+          </label>
+          <span style="font-size:12px; color:var(--paht-text-muted); margin-left:24px;">Nguyễn Trãi, Thanh Xuân, Hà Nội</span>
+          <label style="font-size:13px; font-weight:600; display:flex; align-items:center; gap:8px; margin-top:4px;">
+            <input type="radio" name="loc"> Chọn trên bản đồ
+          </label>
+        </div>
+
+        <!-- Map from Screenshot 04 -->
+        <div class="cp-map-container">
+          <div class="cp-map-pin"></div>
+        </div>
+        <p style="font-size:12px; color:#334155; margin-top:8px;">
+          📍 <strong>Địa chỉ xác nhận:</strong> Đường Nguyễn Trãi, Phường Thượng Đình, Quận Thanh Xuân, Hà Nội
+        </p>
+
+        <div style="display:flex; justify-content:space-between; margin-top:24px;">
+          <button class="stage-btn" style="background:#F1F5F9; color:#334155; border-color:#CBD5E1;" onclick="switchStage('stg-1', document.querySelectorAll('.stage-btn')[0])">← Quay lại</button>
+          <button class="btn-cp-primary" onclick="switchStage('stg-3', document.querySelectorAll('.stage-btn')[2])">Gửi phản ánh ngay →</button>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       STAGE 3: SUBMIT SUCCESS (SCREENSHOT 01_citizen-portal/05_gui-thanh-cong.png)
+       ========================================================================= -->
+  <section id="stg-3" class="stage-view">
+    <header class="cp-header">
+      <a class="cp-brand" href="#!">
+        <svg class="cp-logo-icon" viewBox="0 0 52 52" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 23 26 6l21 17M9 21v25h34V21M18 43V29h16v14"/></svg>
+        <div class="cp-brand-text">Phản ánh<br>hiện trường</div>
+      </a>
+    </header>
+
+    <div class="cp-container">
+      <div class="cp-card success-box">
+        <div class="success-icon-round">✓</div>
+        <h2 style="font-size:24px; font-weight:800; color:#16A34A; margin-bottom:6px;">Cảm ơn bạn!</h2>
+        <p style="font-size:13px; color:var(--paht-text-muted);">Phản ánh của bạn đã được gửi thành công đến cơ quan chức năng.</p>
+
+        <!-- Tracking code pill (Screenshot 05) -->
+        <div class="tracking-code-pill">
+          <span>Mã phản ánh của bạn là</span>
+          <strong>PAH-2026-001234</strong>
+        </div>
+
+        <p style="font-size:12px; color:var(--paht-text-muted); margin-bottom:20px;">
+          🔔 Chúng tôi sẽ gửi thông báo cập nhật tiến độ xử lý qua ứng dụng và SMS.
+        </p>
+
+        <div style="display:flex; justify-content:center; gap:12px;">
+          <button class="btn-cp-primary" onclick="switchStage('stg-4', document.querySelectorAll('.stage-btn')[3])">
+            Mở Cổng Cán Bộ Thụ Lý & Phân Công →
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       STAGE 4: OFFICER ASSIGN (SCREENSHOT 02_officer-portal/04_phan-cong-xu-ly.png)
+       ========================================================================= -->
+  <section id="stg-4" class="stage-view">
+    <div class="ow-layout">
+      
+      <!-- Sidebar (Wine red #4A0808) -->
+      <aside class="ow-sidebar">
+        <div class="ow-brand-head">
+          <div class="ow-brand-icon">▥</div>
+          <div class="ow-brand-title">
+            PHẢN ÁNH HIỆN TRƯỜNG
+            <small>Cổng cán bộ</small>
+          </div>
+        </div>
+        <a class="ow-menu-item" href="#!"><i>⌂</i> Tổng quan</a>
+        <a class="ow-menu-item" href="#!"><i>▣</i> Công việc của tôi</a>
+        <a class="ow-menu-item" href="#!"><i>▥</i> Phản ánh của đơn vị</a>
+        <a class="ow-menu-item active" href="#!"><i>♟</i> Phân công xử lý</a>
+        <a class="ow-menu-item" href="#!"><i>⌘</i> Phối hợp / Chuyển đơn vị</a>
+        <a class="ow-menu-item" href="#!"><i>✓</i> Đã hoàn thành</a>
+        <a class="ow-menu-item" href="#!"><i>▥</i> Báo cáo công việc</a>
+      </aside>
+
+      <!-- Main Workspace -->
+      <main class="ow-main-content">
+        <header class="ow-topbar">
+          <div class="ow-page-title">☰　Phân công xử lý (Screenshot 04)</div>
+          <div class="ow-user-badge">
+            <span>🔔 <b>5</b></span>
+            <div class="ow-avatar-circle">NA</div>
+            <div><strong style="font-size:12px;">nguyenvana</strong><br><small style="font-size:10px; color:#64748B;">Cán bộ điều phối</small></div>
+          </div>
+        </header>
+
+        <div class="ow-body-padded">
+          
+          <!-- 4 KPI Cards (Screenshot 04) -->
+          <div class="kpi-row">
+            <div class="kpi-card">
+              <div class="kpi-icon-square" style="background:#A31D1D;">▣</div>
+              <div class="kpi-val"><strong>34</strong><span>Chờ phân công</span></div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-icon-square" style="background:#16A34A;">♟</div>
+              <div class="kpi-val"><strong>28</strong><span>Đã phân công hôm nay</span></div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-icon-square" style="background:#D97706;">●</div>
+              <div class="kpi-val"><strong>6</strong><span>Cán bộ đang quá tải</span></div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-icon-square" style="background:#DC2626;">★</div>
+              <div class="kpi-val"><strong>8</strong><span>Hồ sơ ưu tiên cao</span></div>
+            </div>
+          </div>
+
+          <!-- 2-Column Workspace (Screenshot 04) -->
+          <div class="split-grid-2col">
+            
+            <!-- Table Queue -->
+            <div class="ow-table-card">
+              <div class="ow-card-header">
+                <h3>Hồ sơ chờ phân công / mới tiếp nhận</h3>
+                <button class="stage-btn" style="background:#F1F5F9; color:#334155;">↻ Làm mới</button>
+              </div>
+              <table class="data-table">
+                <thead>
+                  <tr><th>Mã hồ sơ</th><th>Tiêu đề</th><th>Danh mục</th><th>AI confidence</th><th>Trạng thái</th></tr>
+                </thead>
+                <tbody>
+                  <tr class="selected">
+                    <td><b style="color:var(--paht-primary);">PA250515-00076</b></td>
+                    <td>Mặt đường Nguyễn Trãi bị ổ gà, sạt lở cống</td>
+                    <td>Hạ tầng kỹ thuật</td>
+                    <td><b>92%</b></td>
+                    <td><span class="badge-pill blue">Mới</span></td>
+                  </tr>
+                  <tr>
+                    <td><b>PA250515-00068</b></td>
+                    <td>Rác thải sinh hoạt đổ không đúng nơi quy định</td>
+                    <td>Vệ sinh môi trường</td>
+                    <td>87%</td>
+                    <td><span class="badge-pill green">Đang xử lý</span></td>
+                  </tr>
+                  <tr>
+                    <td><b>PA250514-00055</b></td>
+                    <td>Đèn đường không sáng tại ngõ 56 Võ Chí Công</td>
+                    <td>Hạ tầng kỹ thuật</td>
+                    <td>88%</td>
+                    <td><span class="badge-pill orange">Chờ bổ sung</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <!-- Assignment Panel (Screenshot 04) -->
+            <div class="ow-table-card">
+              <div class="ow-card-header">
+                <h3>Phân công cho cán bộ</h3>
+              </div>
+              <div style="padding:16px;">
+                
+                <label class="officer-select-item" style="border-color:var(--paht-primary); background:#FFFBFB;">
+                  <input type="radio" name="officer" checked>
+                  <div style="flex:1;">
+                    <div style="display:flex; justify-content:space-between;">
+                      <strong>Nguyễn Văn An</strong>
+                      <span class="badge-pill blue">Sẵn sàng</span>
+                    </div>
+                    <small style="color:var(--paht-text-muted);">12/50 hồ sơ</small>
+                    <div class="officer-load-bar"><div class="officer-load-fill" style="width:24%;"></div></div>
+                  </div>
+                </label>
+
+                <label class="officer-select-item">
+                  <input type="radio" name="officer">
+                  <div style="flex:1;">
+                    <div style="display:flex; justify-content:space-between;">
+                      <strong>Trần Thị Bích Ngọc</strong>
+                      <span class="badge-pill blue">Sẵn sàng</span>
+                    </div>
+                    <small style="color:var(--paht-text-muted);">20/50 hồ sơ</small>
+                    <div class="officer-load-bar"><div class="officer-load-fill" style="width:40%;"></div></div>
+                  </div>
+                </label>
+
+                <label class="officer-select-item">
+                  <input type="radio" name="officer">
+                  <div style="flex:1;">
+                    <div style="display:flex; justify-content:space-between;">
+                      <strong>Lê Minh Đức</strong>
+                      <span class="badge-pill red">Quá tải</span>
+                    </div>
+                    <small style="color:var(--paht-text-muted);">48/50 hồ sơ</small>
+                    <div class="officer-load-bar"><div class="officer-load-fill" style="width:96%; background:#DC2626;"></div></div>
+                  </div>
+                </label>
+
+                <div style="margin:14px 0 10px;">
+                  <label style="font-size:11px; font-weight:600; display:block; margin-bottom:4px;">Ghi chú giao việc:</label>
+                  <textarea placeholder="Cử đội kỹ thuật số 3 rào chắn và đúc nắp cống xong trong 24h..." style="width:100%; padding:8px; border:1px solid var(--paht-border); border-radius:4px; font-size:12px;"></textarea>
+                </div>
+
+                <button class="btn-cp-primary" style="width:100%; justify-content:center;" onclick="switchStage('stg-5', document.querySelectorAll('.stage-btn')[4])">
+                  ♟ Xác nhận phân công & Chuyển sang Hoàn Tất
+                </button>
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+      </main>
+
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       STAGE 5: DETAIL & RATING (SCREENSHOT 01_citizen-portal/08_chi-tiet-phan-anh.png)
+       ========================================================================= -->
+  <section id="stg-5" class="stage-view">
+    <header class="cp-header">
+      <a class="cp-brand" href="#!">
+        <svg class="cp-logo-icon" viewBox="0 0 52 52" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 23 26 6l21 17M9 21v25h34V21M18 43V29h16v14"/></svg>
+        <div class="cp-brand-text">Phản ánh<br>hiện trường</div>
+      </a>
+      <nav class="cp-nav">
+        <a href="#!">Trang chủ</a>
+        <a class="active" href="#!">Phản ánh</a>
+      </nav>
+    </header>
+
+    <div class="cp-container">
+      
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+        <span style="color:var(--paht-primary); font-weight:600; font-size:13px; cursor:pointer;" onclick="switchStage('stg-1', document.querySelectorAll('.stage-btn')[0])">← Quay lại danh sách phản ánh</span>
+        <span class="badge-pill green" style="font-size:12px; padding:4px 12px;">✓ ĐÃ XỬ LÝ XONG</span>
+      </div>
+
+      <!-- 2-Column Detail Layout from Screenshot 08 -->
+      <div style="display:grid; grid-template-columns:1.6fr 1fr; gap:20px; align-items:start;">
+        
+        <!-- Left Main Column (Screenshot 08) -->
+        <div class="cp-card" style="padding:24px;">
+          <h1 style="font-size:18px; font-weight:700; color:#111827; margin-bottom:4px;">Ổ gà lớn trên đường Nguyễn Trãi gây nguy hiểm cho người đi đường</h1>
+          <p style="font-size:11px; color:var(--paht-text-muted); margin-bottom:16px;">
+            Mã phản ánh: <strong>PAH-2026-001234</strong> · 22/08/2026 10:32 · Thanh Xuân, Hà Nội
+          </p>
+
+          <!-- Before / After Images (Screenshot 08) -->
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:18px;">
+            <div style="border:1px solid #FCA5A5; background:#FEE2E2; border-radius:6px; padding:10px; text-align:center;">
+              <span style="font-size:11px; font-weight:700; color:#991B1B; display:block; margin-bottom:6px;">ẢNH HIỆN TRƯỜNG TRƯỚC</span>
+              <div style="height:100px; background:#FECACA; border-radius:4px; display:flex; align-items:center; justify-content:center; font-size:11px;">
+                🚧 Hố sạt lở sâu 1.2m
+              </div>
+            </div>
+            <div style="border:1px solid #86EFAC; background:#DCFCE7; border-radius:6px; padding:10px; text-align:center;">
+              <span style="font-size:11px; font-weight:700; color:#166534; display:block; margin-bottom:6px;">ẢNH NGHIỆM THU SAU</span>
+              <div style="height:100px; background:#BBF7D0; border-radius:4px; display:flex; align-items:center; justify-content:center; font-size:11px; color:#166534;">
+                ✓ Đã đúc tấm đan mới
+              </div>
+            </div>
+          </div>
+
+          <h3 style="font-size:14px; font-weight:700; margin-bottom:6px;">Mô tả vấn đề</h3>
+          <p style="font-size:13px; color:#334155; line-height:1.6; margin-bottom:16px;">
+            Mặt đường bị hư hỏng với nhiều ổ gà, ổ voi lớn và sâu, có nước đọng khi mưa. Khu vực có mật độ phương tiện cao, tiềm ẩn nguy cơ mất an toàn.
+          </p>
+
+          <h3 style="font-size:14px; font-weight:700; margin-bottom:6px;">Vị trí hiện trường</h3>
+          <div class="cp-map-container" style="height:140px;">
+            <div class="cp-map-pin"></div>
+          </div>
+          <p style="font-size:11px; color:var(--paht-text-muted);">📍 Đường Nguyễn Trãi, Phường Thượng Đình, Quận Thanh Xuân, Hà Nội</p>
+
+          <!-- Citizen Rating Section -->
+          <div style="margin-top:20px; border-top:1px solid #F1F5F9; padding-top:16px;">
+            <h3 style="font-size:14px; font-weight:700;">⭐ Đánh giá chất lượng phục vụ của bạn</h3>
+            <div class="star-box" id="stars" style="display:flex; gap:6px; font-size:24px; color:#CBD5E1; cursor:pointer; margin:6px 0;">
+              <span class="star active" onclick="rate(1)" style="color:#F59E0B;">★</span>
+              <span class="star active" onclick="rate(2)" style="color:#F59E0B;">★</span>
+              <span class="star active" onclick="rate(3)" style="color:#F59E0B;">★</span>
+              <span class="star active" onclick="rate(4)" style="color:#F59E0B;">★</span>
+              <span class="star active" onclick="rate(5)" style="color:#F59E0B;">★</span>
+            </div>
+            <textarea placeholder="Nhập cảm nhận của bạn..." style="width:100%; padding:8px; border:1px solid var(--paht-border); border-radius:6px; font-size:12px; margin-bottom:8px;">Xử lý rất nhanh và an toàn. Cảm ơn cơ quan chính quyền!</textarea>
+            <button class="btn-cp-primary" onclick="alert('Cảm ơn bạn đã gửi đánh giá 5 sao hài lòng!')">
+              Gửi đánh giá & Đóng hồ sơ
+            </button>
+          </div>
+        </div>
+
+        <!-- Right Column: Timeline & Authority (Screenshot 08) -->
+        <div style="display:flex; flex-direction:column; gap:16px;">
+          
+          <div class="cp-card" style="padding:20px;">
+            <h3 style="font-size:14px; font-weight:700; margin-bottom:14px;">Tình trạng xử lý</h3>
+            <div style="display:flex; flex-direction:column; gap:14px; border-left:2px solid #E2E8F0; padding-left:14px; margin-left:6px;">
+              <div>
+                <strong style="font-size:12px; color:#111827; display:block;">✓ Đã tiếp nhận</strong>
+                <small style="font-size:10px; color:var(--paht-text-muted);">22/08/2026 10:32</small>
+              </div>
+              <div>
+                <strong style="font-size:12px; color:#111827; display:block;">✓ Đã chuyển đơn vị phụ trách</strong>
+                <small style="font-size:10px; color:var(--paht-text-muted);">22/08/2026 11:00</small>
+              </div>
+              <div>
+                <strong style="font-size:12px; color:#111827; display:block;">✓ Đang xử lý tại hiện trường</strong>
+                <small style="font-size:10px; color:var(--paht-text-muted);">22/08/2026 14:15</small>
+              </div>
+              <div>
+                <strong style="font-size:12px; color:#16A34A; display:block;">✓ Hoàn thành nghiệm thu</strong>
+                <small style="font-size:10px; color:var(--paht-text-muted);">22/08/2026 16:30</small>
+              </div>
+            </div>
+          </div>
+
+          <div class="cp-card" style="padding:20px;">
+            <h3 style="font-size:14px; font-weight:700; margin-bottom:8px;">Đơn vị phụ trách</h3>
+            <strong style="font-size:13px; color:#111827;">UBND quận Thanh Xuân</strong>
+            <p style="font-size:11px; color:var(--paht-text-muted); margin-top:4px;">
+              Phòng Quản lý đô thị<br>☎ Hotline: 024 3858 1234
+            </p>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Interactive JavaScript Logic -->
+  <script>
+    function switchStage(stageId, btn) {
+      document.querySelectorAll('.stage-view').forEach(s => s.classList.remove('active'));
+      document.querySelectorAll('.stage-btn').forEach(b => b.classList.remove('active'));
+      
+      const target = document.getElementById(stageId);
+      if (target) target.classList.add('active');
+      if (btn) btn.classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function rate(num) {
+      const starSpans = document.querySelectorAll('#stars span');
+      starSpans.forEach((s, idx) => {
+        if (idx < num) {
+          s.style.color = '#F59E0B';
+        } else {
+          s.style.color = '#CBD5E1';
+        }
+      });
+    }
+  </script>
+
+</body>
+</html>

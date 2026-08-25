@@ -1,1 +1,157 @@
-<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Routing Rule - Trống Đồng AI</title><link rel="stylesheet" href="../../assets/styles.css"><link rel="stylesheet" href="../../assets/ui-enhance.css"></head><body><div class="admin"><aside class="side"><h2>TRỐNG ĐỒNG AI</h2><a href="../dashboard/index.html">SYSTEM ADMINISTRATION</a><a href="#">Tổng quan</a><a href="#">Nghiệp vụ / Cấu hình</a><a href="#">Tra cứu</a><a href="#">Audit</a></aside><section class="main"><div class="bar"><b>SYSTEM ADMINISTRATION</b><span>👤 System Admin</span></div><main class="content"><h1 class="title">Routing Rule</h1><p class="muted">Cấu hình Category + Issue Type + Location → Organization Unit.</p><div class="card"><div style="display:flex;gap:8px;margin-bottom:14px"><input id="q" placeholder="Tìm kiếm..."><button id="act" class="btn primary">+ Thêm / Thao tác</button></div><div class="table"><table id="dataTable"><thead><tr><th>Mã/Key</th><th>Tên/Nhóm</th><th>Giá trị/Trạng thái</th></tr></thead><tbody><tr><td>RR-HTGT-001</td><td>Hạ tầng giao thông</td><td>Đội Quản lý hạ tầng</td></tr><tr><td>RR-MT-001</td><td>Môi trường</td><td>Đội Môi trường</td></tr></tbody></table></div></div></main></section></div><div id="toast" class="toast"></div><script src="../../assets/common.js"></script><script src="../../assets/platform.js"></script><script src="mock-data.js"></script><script src="script.js"></script></body></html>
+<!-- DECISION RECORD: Quản trị Ma trận Thẩm quyền Quốc gia (Jurisdiction Registry) theo mô hình chính quyền 02 cấp và phân định theo quản lý tài sản -->
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Ma trận Thẩm quyền Quốc gia (Jurisdiction Registry) - PAHT</title>
+  <link rel="stylesheet" href="../../assets/styles.css">
+  <link rel="stylesheet" href="../../assets/ui-enhance.css">
+  <style>
+    .jr-matrix th { white-space: nowrap; font-size: 12px; }
+    .jr-matrix td { font-size: 12px; vertical-align: middle; }
+    .jr-badge-sec { background: #FEE2E2; color: #DC2626; padding: 2px 6px; border-radius: 4px; font-weight: 700; font-size: 11px; }
+    .jr-badge-pub { background: #DBEAFE; color: #1E40AF; padding: 2px 6px; border-radius: 4px; font-weight: 700; font-size: 11px; }
+  </style>
+</head>
+<body>
+<div class="admin">
+  <aside class="side">
+    <h2>PAHT QUỐC GIA</h2>
+    <a href="../dashboard/index.html">SYSTEM ADMINISTRATION</a>
+    <a href="../dashboard/index.html">Tổng quan & SLA</a>
+    <a href="index.html" class="active">Ma trận Thẩm quyền (Registry)</a>
+    <a href="../quan-ly-don-vi/index.html">Đơn vị & Năng lực</a>
+    <a href="../audit-log/index.html">Audit Log & Feedback AI</a>
+  </aside>
+  <section class="main">
+    <div class="bar">
+      <b>DANH MỤC THẨM QUYỀN QUỐC GIA (JURISDICTION REGISTRY)</b>
+      <span>👤 System Admin (Cục Chuyển đổi số)</span>
+    </div>
+    <main class="content">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:16px">
+        <div>
+          <h1 class="title" style="margin:0 0 6px">Ma trận Thẩm quyền & Quy tắc Định tuyến Đa chiều</h1>
+          <p class="muted" style="margin:0">Cấu hình ánh xạ: Lĩnh vực + Địa bàn 02 cấp + Quản lý tài sản (Asset Owner) + Phạm vi tác động → Cơ quan Thụ lý.</p>
+        </div>
+        <button id="act" class="btn primary" style="height:36px;padding:0 16px">+ Thêm Quy tắc Thẩm quyền</button>
+      </div>
+
+      <div class="card">
+        <div style="display:flex;gap:12px;margin-bottom:14px;flex-wrap:wrap">
+          <input id="q" placeholder="Tìm theo Mã rule, Lĩnh vực, Địa bàn hoặc Tên cơ quan..." style="flex:1;min-width:280px;height:36px;padding:0 12px;border:1px solid #d1d5db;border-radius:6px">
+          <select style="height:36px;padding:0 12px;border:1px solid #d1d5db;border-radius:6px">
+            <option>Tất cả nhánh</option>
+            <option>Nhánh Dân sinh</option>
+            <option>Nhánh An toàn & Bảo vệ</option>
+          </select>
+          <select style="height:36px;padding:0 12px;border:1px solid #d1d5db;border-radius:6px">
+            <option>Phạm vi thẩm quyền</option>
+            <option>Cấp Xã/Phường (Local)</option>
+            <option>Cấp Tỉnh (Province)</option>
+            <option>Liên tỉnh / Trung ương</option>
+          </select>
+        </div>
+        <div class="table">
+          <table id="dataTable" class="jr-matrix">
+            <thead>
+              <tr>
+                <th>Mã Rule</th>
+                <th>Nhánh / Lĩnh vực</th>
+                <th>Địa bàn 02 cấp</th>
+                <th>Đối tượng / Tài sản quản lý</th>
+                <th>Phạm vi Thẩm quyền</th>
+                <th>Cơ quan Chủ trì (Primary)</th>
+                <th>Bảo mật</th>
+                <th>Thời gian Hiệu lực</th>
+                <th>Trạng thái</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><b>RR-GT-001</b></td>
+                <td><span class="jr-badge-pub">Dân sinh</span> Đường sá / Cầu cống</td>
+                <td>Phường Thượng Đình, TP. Hà Nội</td>
+                <td>Tuyến đường đô thị loại 1</td>
+                <td>Cấp Xã/Phường</td>
+                <td><b>Công ty CP Quản lý & Duy tu Đường bộ</b></td>
+                <td>Không</td>
+                <td>01/01/2026 - 31/12/2026 (v1.2)</td>
+                <td><span class="badge green">Hiệu lực</span></td>
+              </tr>
+              <tr>
+                <td><b>RR-EDU-003</b></td>
+                <td><span class="jr-badge-sec">Bảo vệ</span> Bạo lực học đường</td>
+                <td>Phường Trung Hòa, TP. Hà Nội</td>
+                <td>Môi trường giáo dục / THCS</td>
+                <td>Cấp Xã & Chuyên ngành</td>
+                <td><b>Phòng GD&ĐT & CA Phường sở tại</b></td>
+                <td><span class="jr-badge-sec">RESTRICTED</span></td>
+                <td>01/01/2026 - 31/12/2026 (v2.0)</td>
+                <td><span class="badge green">Hiệu lực</span></td>
+              </tr>
+              <tr>
+                <td><b>RR-ENV-002</b></td>
+                <td><span class="jr-badge-pub">Dân sinh</span> Rác thải & Môi trường</td>
+                <td>Phường Ô Chợ Dừa, TP. Hà Nội</td>
+                <td>Điểm tập kết rác thải dân sinh</td>
+                <td>Cấp Xã/Phường</td>
+                <td><b>Công ty Môi trường Đô thị Hà Nội</b></td>
+                <td>Không</td>
+                <td>01/01/2026 - 31/12/2026 (v1.0)</td>
+                <td><span class="badge green">Hiệu lực</span></td>
+              </tr>
+              <tr>
+                <td><b>RR-MULTI-005</b></td>
+                <td><span class="jr-badge-pub">Dân sinh</span> Cây đổ & Đứt dây điện</td>
+                <td>Phường Dịch Vọng, TP. Hà Nội</td>
+                <td>Hạ tầng đa ngành (Cây xanh + Lưới điện)</td>
+                <td>Liên ngành</td>
+                <td><b>Công ty Cây xanh (Lead) + Điện lực</b></td>
+                <td>Không</td>
+                <td>01/01/2026 - 31/12/2026 (v1.1)</td>
+                <td><span class="badge green">Hiệu lực</span></td>
+              </tr>
+              <tr>
+                <td><b>RR-SEC-009</b></td>
+                <td><span class="jr-badge-sec">Bảo vệ</span> Tin báo tội phạm / Rải đinh</td>
+                <td>Phường Cầu Diễn, TP. Hà Nội</td>
+                <td>Tuyến đường vành đai & An ninh</td>
+                <td>Cấp Tỉnh/Thành phố</td>
+                <td><b>Công an Thành phố (Đội CSĐT)</b></td>
+                <td><span class="jr-badge-sec">RESTRICTED</span></td>
+                <td>01/01/2026 - 31/12/2026 (v1.5)</td>
+                <td><span class="badge green">Hiệu lực</span></td>
+              </tr>
+              <tr>
+                <td><b>RR-ENV-PROV</b></td>
+                <td><span class="jr-badge-pub">Dân sinh</span> Ô nhiễm kênh liên xã</td>
+                <td>Nhiều xã/phường, TP. Hà Nội</td>
+                <td>Lưu vực sông / kênh thoát nước liên địa bàn</td>
+                <td>Cấp Tỉnh</td>
+                <td><b>Sở Tài nguyên & Môi trường TP</b></td>
+                <td>Không</td>
+                <td>01/01/2026 - 31/12/2026 (v1.0)</td>
+                <td><span class="badge green">Hiệu lực</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+  </section>
+</div>
+<div id="toast" class="toast"></div>
+<script src="../../assets/common.js"></script>
+<script src="../../assets/platform.js"></script>
+<script>
+  document.getElementById('act')?.addEventListener('click', function(){
+    const ruleCode = prompt('Nhập Mã Quy tắc Thẩm quyền mới:', 'RR-GT-002');
+    if(ruleCode){
+      alert('✓ Đã khởi tạo quy tắc thẩm quyền: ' + ruleCode + ' (Lưu vào Jurisdiction Registry)');
+    }
+  });
+</script>
+</body>
+</html>

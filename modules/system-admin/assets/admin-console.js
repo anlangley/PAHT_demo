@@ -43,14 +43,14 @@
   }
 
   const pages = {
-    dashboard: 'Dashboard', reports: 'Quản lý phản ánh', categories: 'Danh mục phản ánh',
+    dashboard: 'Dashboard', 'ke-hoach-von': 'Lập kế hoạch đầu tư công', reports: 'Giám sát toàn tuyến', categories: 'Danh mục phản ánh',
     organizations: 'Cơ quan / Đơn vị', routing: 'Quy tắc định tuyến', users: 'Người dùng & Phân quyền',
     ai: 'AI Monitoring', sla: 'SLA & Escalation', notifications: 'Thông báo', analytics: 'Báo cáo & Thống kê',
     settings: 'Nhật ký hệ thống & Cấu hình'
   };
 
   const nav = [
-    ['Tổng quan'], ['dashboard', 'home'], ['reports', 'report'],
+    ['Tổng quan'], ['dashboard', 'home'], ['ke-hoach-von', 'calendar'], ['reports', 'report'],
     ['Quản trị hệ thống'], ['categories', 'category'], ['organizations', 'building'], ['routing', 'route'],
     ['users', 'users'], ['ai', 'ai'], ['sla', 'clock'], ['notifications', 'bell'], ['analytics', 'chart'], ['settings', 'log']
   ];
@@ -121,7 +121,7 @@
 
   function renderReports() {
     return `<section class="ac-page">
-      ${pageHead('Quản lý phản ánh','Tra cứu, giám sát trạng thái và điều phối xử lý phản ánh.')}
+      ${pageHead('Giám sát toàn tuyến','Tra cứu, giám sát trạng thái và điều phối xử lý phản ánh.')}
       <div class="ac-toolbar"><input id="reportSearch" class="ac-control ac-search" placeholder="Nhập mã, tiêu đề, địa điểm..."><select class="ac-control"><option>Trạng thái: Tất cả</option></select><select class="ac-control"><option>Danh mục: Tất cả</option></select><select class="ac-control"><option>Quận/Huyện: Tất cả</option></select><select class="ac-control"><option>Mức ưu tiên: Tất cả</option></select><div class="ac-toolbar-end"><button class="ac-btn" data-toast="Đã đặt lại bộ lọc">${icon('refresh','ac-icon-sm')}Đặt lại</button><button class="ac-btn ac-btn-primary" data-toast="Đã mở biểu mẫu tạo phản ánh">${icon('plus','ac-icon-sm')}Tạo phản ánh</button></div></div>
       <div class="ac-grid ac-grid-aside"><div class="ac-table-wrap"><div class="ac-card-title" style="padding:13px 14px;margin:0">Tổng cộng <span style="color:var(--ac-blue-600)">12,482</span> phản ánh <button class="ac-btn ac-btn-sm" data-toast="Đã xuất Excel">${icon('download','ac-icon-sm')}Xuất Excel</button></div><table class="ac-table" id="reportsTable"><thead><tr><th></th><th>Mã</th><th>Tiêu đề</th><th>Danh mục</th><th>Khu vực</th><th>AI confidence</th><th>Đơn vị phụ trách</th><th>Trạng thái</th><th>SLA</th><th></th></tr></thead><tbody>${reportRows()}</tbody></table>${pagination()}</div>
       <aside class="ac-detail-panel"><div class="ac-detail-head"><b>PAH-2026-001234</b><button class="ac-icon-btn" aria-label="Đóng chi tiết">×</button></div><div class="ac-detail-body ac-stack"><div class="ac-field"><label>Hình ảnh hiện trường</label><div style="height:130px;border-radius:8px;background:linear-gradient(145deg,#abb7c5,#e0e5ea 46%,#8f9dab);display:grid;place-items:center;color:#fff">Ảnh hiện trường · 1/3</div></div><div><b>Mô tả ngắn</b><p style="font-size:11px;color:var(--ac-muted)">Ổ gà, mặt đường hư hỏng trên đường Nguyễn Trãi, đoạn gần số nhà 233, gây khó khăn cho người tham gia giao thông.</p></div><div><b>Tóm tắt xử lý</b></div><div class="ac-timeline"><div class="ac-timeline-item">20/08/2026 10:24<br>Phản ánh được gửi bởi người dân</div><div class="ac-timeline-item">10:28 · AI phân loại Hạ tầng đô thị (92%)</div><div class="ac-timeline-item">10:30 · Chuyển UBND Quận Thanh Xuân</div><div class="ac-timeline-item">10:31 · Đơn vị tiếp nhận</div></div><button class="ac-btn ac-btn-primary" data-toast="Đã mở chi tiết phản ánh">${icon('eye','ac-icon-sm')}Xem chi tiết</button><div class="ac-grid ac-grid-2"><button class="ac-btn" data-toast="Đã mở chuyển đơn vị">Chuyển đơn vị</button><button class="ac-btn" data-toast="Đã mở đổi trạng thái">Đổi trạng thái</button></div></div></aside></div>
@@ -173,7 +173,57 @@
     return `<section class="ac-page">${pageHead('Thông báo','Quản lý kênh gửi, mẫu và lịch sử thông báo.',`<button class="ac-btn ac-btn-primary" data-toast="Đã mở biểu mẫu thông báo">${icon('plus','ac-icon-sm')}Tạo thông báo</button>`)}<div class="ac-grid ac-grid-3">${kpi('Đã gửi hôm nay','1,248','8.2%','blue','bell')}${kpi('Tỷ lệ gửi thành công','98.7%','1.3%','green','check')}${kpi('Đang chờ gửi','36','2.1%','amber','clock')}</div><div class="ac-grid ac-grid-3">${['Email','SMS','Push notification'].map((x,i)=>`<article class="ac-card"><h3 class="ac-card-title">${x}<button class="ac-switch" aria-pressed="true"></button></h3><p class="ac-card-subtitle">Kênh thông báo ${x.toLowerCase()} đang hoạt động.</p><div class="ac-stack"><span>Tiếp nhận phản ánh ${badge('Hoạt động')}</span><span>Sắp quá hạn ${badge('Hoạt động')}</span><span>Hoàn thành ${badge('Hoạt động')}</span></div></article>`).join('')}</div></section>`;
   }
 
-  const renderers = { dashboard: renderDashboard, reports: renderReports, categories: renderCategories, organizations: renderOrganizations, routing: renderRouting, users: renderUsers, ai: renderAI, sla: renderSLA, notifications: renderNotifications, analytics: renderAnalytics, settings: renderSettings };
+  function renderKeHoachVon() {
+    const projects = [
+      ['PAH-2026-001229', 'Đề xuất cải tạo rãnh thoát nước đường Lê Trọng Tấn', 'Quận Thanh Xuân', 'Sở Xây dựng', '2.5 Tỷ', 'Chờ tiếp nhận'],
+      ['PAH-2026-001211', 'Lắp đặt đèn tín hiệu giao thông ngã tư X', 'Quận Cầu Giấy', 'Sở GTVT', '1.2 Tỷ', 'Hoàn thành'],
+      ['PAH-2026-001190', 'Ngầm hóa cáp viễn thông ngõ 12', 'Quận Đống Đa', 'Sở TTTT', '5 Tỷ', 'Đang xử lý']
+    ];
+    return `<section class="ac-page">
+      ${pageHead('Lập kế hoạch đầu tư công (Kế hoạch vốn)','Tổng hợp các phản ánh hiện trường đòi hỏi nguồn vốn lớn, không thể xử lý ngay bằng ngân sách thường xuyên.', `<button class="ac-btn ac-btn-primary" data-toast="Đã tạo dự án mới">${icon('plus','ac-icon-sm')}Tạo Dự Án / Kế Hoạch Mới</button>`)}
+      
+      <div class="ac-grid ac-grid-3">
+        ${kpi('Hồ sơ chờ lập dự án', '42', '12%','blue', 'target')}
+        ${kpi('Dự án đang xin vốn', '12', '4%','amber', 'chart')}
+        ${kpi('Dự án đã triển khai', '5', '1.2%','green', 'check')}
+      </div>
+      
+      <div class="ac-table-wrap" style="margin-top:20px">
+        <div class="ac-toolbar">
+          <input class="ac-control ac-search" placeholder="Tìm kiếm theo mã, nội dung...">
+          <select class="ac-control"><option>Tất cả trạng thái</option><option>Chờ lập dự án</option><option>Đang lập dự án</option><option>Đã duyệt</option></select>
+          <div class="ac-toolbar-end"><button class="ac-btn">${icon('download','ac-icon-sm')}Xuất Báo cáo</button></div>
+        </div>
+        <table class="ac-table">
+          <thead>
+            <tr>
+              <th>Mã PAHT gốc</th>
+              <th>Tên Dự án / Kế hoạch đề xuất</th>
+              <th>Địa bàn</th>
+              <th>Cơ quan chủ trì</th>
+              <th>Dự toán sơ bộ</th>
+              <th>Trạng thái Kế hoạch</th>
+              <th>Thao tác</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${projects.map((p,i)=>`<tr>
+              <td><a class="ac-link">${p[0]}</a></td>
+              <td><b>${p[1]}</b></td>
+              <td>${p[2]}</td>
+              <td>${p[3]}</td>
+              <td>${p[4]}</td>
+              <td>${badge(p[5])}</td>
+              <td><button class="ac-icon-btn">${icon('eye','ac-icon-sm')}</button></td>
+            </tr>`).join('')}
+          </tbody>
+        </table>
+        ${pagination('42 hồ sơ')}
+      </div>
+    </section>`;
+  }
+
+  const renderers = { dashboard: renderDashboard, 'ke-hoach-von': renderKeHoachVon, reports: renderReports, categories: renderCategories, organizations: renderOrganizations, routing: renderRouting, users: renderUsers, ai: renderAI, sla: renderSLA, notifications: renderNotifications, analytics: renderAnalytics, settings: renderSettings };
 
   function renderSidebar() {
     $('#adminSidebar').innerHTML = `<div class="ac-brand"><span class="ac-brand-mark">${icon('home','ac-icon-lg')}</span><div class="ac-brand-copy"><strong>PHẢN ÁNH HIỆN TRƯỜNG</strong><span>Quản trị hệ thống</span></div></div><nav class="ac-nav">${nav.map(item => item.length === 1 ? `<div class="ac-nav-group">${item[0]}</div>` : `<a class="ac-nav-link" href="${appUrl(item[0])}" ${currentView===item[0]?'aria-current="page"':''}>${item[0]==='ai'?'<span class="ac-ai">AI</span>':icon(item[1])}<span>${pages[item[0]]}</span></a>`).join('')}</nav><div class="ac-collapse">‹ <span>Thu gọn</span></div>`;

@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bộ Sưu Tập Hình Ảnh Mockup 6 Luồng Nghiệp Vụ PAHT</title>
+  <style>
+    :root {
+      --gov-primary: #105E96;
+      --gov-navy-dark: #1E3A5F;
+      --gov-bg: #F0F2F5;
+      --gov-surface: #FFFFFF;
+      --gov-border: #E2E8F0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: var(--gov-bg);
+      color: #1E293B;
+      padding: 24px;
+    }
+    .gallery-header {
+      max-width: 1200px;
+      margin: 0 auto 24px;
+      background: linear-gradient(90deg, #105E96 0%, #1A7FC1 100%);
+      color: #FFF;
+      padding: 24px 32px;
+      border-radius: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .gallery-grid {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+    .image-card {
+      background: #FFFFFF;
+      border: 1px solid var(--gov-border);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .image-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 24px rgba(16,94,150,0.12);
+    }
+    .card-header {
+      padding: 12px 16px;
+      background: #FAFAFA;
+      border-bottom: 1px solid var(--gov-border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .card-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--gov-navy-dark);
+    }
+    .image-card img {
+      width: 100%;
+      height: auto;
+      display: block;
+      cursor: pointer;
+      border-bottom: 1px solid var(--gov-border);
+    }
+    .card-desc {
+      padding: 12px 16px;
+      font-size: 12px;
+      color: #475467;
+      line-height: 1.5;
+    }
+    .badge {
+      padding: 3px 8px;
+      border-radius: 4px;
+      font-size: 11px;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="gallery-header">
+    <div>
+      <h1 style="font-size:22px; font-weight:800; text-transform:uppercase;">BỘ MOCKUP GIAO DIỆN 6 LUỒNG NGHIỆP VỤ (PAHT)</h1>
+      <p style="font-size:13px; opacity:0.9; margin-top:4px;">Tổng hợp đầy đủ hình ảnh thiết kế High-Fidelity theo chuẩn BPMN</p>
+    </div>
+    <a href="./index.html" style="background:#FFF; color:#105E96; text-decoration:none; padding:8px 16px; border-radius:6px; font-weight:700; font-size:13px;">➔ Mở Bản Tương Tác Trực Tiếp</a>
+  </div>
+
+  <div class="gallery-grid">
+
+    <!-- 1 -->
+    <div class="image-card">
+      <div class="card-header">
+        <span class="card-title">01. Cổng Điều Hướng Trung Tâm (Portal Hub)</span>
+        <span class="badge" style="background:#EFF6FF; color:#105E96;">Navigation</span>
+      </div>
+      <a href="images/01_portal_hub_redesign.png" target="_blank"><img src="images/01_portal_hub_redesign.png" alt="Portal Hub"></a>
+      <div class="card-desc">Thiết kế chuẩn màu Xanh Navy hành chính (#105E96), biểu trưng Sao Vàng - Đỏ trang trọng, 3 Card đồng bộ phân hệ.</div>
+    </div>
+
+    <!-- 2 -->
+    <div class="image-card">
+      <div class="card-header">
+        <span class="card-title">02. Cổng Người Dân - 6 Kênh Lựa Chọn Nộp Đơn</span>
+        <span class="badge" style="background:#DCFCE7; color:#16A34A;">Citizen Portal</span>
+      </div>
+      <a href="images/02_citizen_6flows_selection.png" target="_blank"><img src="images/02_citizen_6flows_selection.png" alt="Citizen 6 Flows"></a>
+      <div class="card-desc">Giao diện người dân nộp đơn trực tuyến với 6 luồng rõ ràng kèm mức độ ưu tiên và hướng dẫn Safety Check.</div>
+    </div>
+
+    <!-- 3 -->
+    <div class="image-card">
+      <div class="card-header">
+        <span class="card-title">03. Trợ Lý AI Triage & Tiền Xử Lý 6 Luồng</span>
+        <span class="badge" style="background:#EFF6FF; color:#2563EB;">AI Engine</span>
+      </div>
+      <a href="images/03_ai_triage_6flows_engine.png" target="_blank"><img src="images/03_ai_triage_6flows_engine.png" alt="AI Triage"></a>
+      <div class="card-desc">AI Engine phân tích Intent, Domain, Priority P0-P3, Safety Check và gợi ý cơ quan chủ trì / phối hợp (Human-in-the-loop).</div>
+    </div>
+
+    <!-- 4 -->
+    <div class="image-card">
+      <div class="card-header">
+        <span class="card-title">04. Luồng A – Phản Ánh Dân Sinh / Hiện Trường</span>
+        <span class="badge" style="background:#DCFCE7; color:#16A34A;">Luồng A (72h)</span>
+      </div>
+      <a href="images/04_flow_a_danso_hientruong.png" target="_blank"><img src="images/04_flow_a_danso_hientruong.png" alt="Flow A"></a>
+      <div class="card-desc">Xử lý hạ tầng, thoát nước, rác thải; ảnh Before/After hiện trường và kiểm soát SLA 72 giờ.</div>
+    </div>
+
+    <!-- 5 -->
+    <div class="image-card">
+      <div class="card-header">
+        <span class="card-title">05. Luồng B – Kiến Nghị & Góp Ý Quản Lý</span>
+        <span class="badge" style="background:#EFF6FF; color:#2563EB;">Luồng B (15 ngày)</span>
+      </div>
+      <a href="images/05_flow_b_kiennghi_gop_y.png" target="_blank"><img src="images/05_flow_b_kiennghi_gop_y.png" alt="Flow B"></a>
+      <div class="card-desc">Nghiên cứu chính sách, tham vấn ý kiến chuyên môn, tiếp thu hoặc trả lời giải thích công dân.</div>
+    </div>
+
+    <!-- 6 -->
+    <div class="image-card">
+      <div class="card-header">
+        <span class="card-title">06. Luồng C – Giải Quyết Khiếu Nại Hành Chính</span>
+        <span class="badge" style="background:#FEF3C7; color:#D97706;">Luồng C</span>
+      </div>
+      <a href="images/06_flow_c_khieunai_hanhchinh.png" target="_blank"><img src="images/06_flow_c_khieunai_hanhchinh.png" alt="Flow C"></a>
+      <div class="card-desc">Thụ lý sơ bộ, xác minh chứng cứ, lịch đối thoại trực tiếp và ban hành Quyết định giải quyết khiếu nại.</div>
+    </div>
+
+    <!-- 7 -->
+    <div class="image-card">
+      <div class="card-header">
+        <span class="card-title">07. Luồng D – Giải Quyết Tố Cáo & Bảo Vệ PII</span>
+        <span class="badge" style="background:#FFEDD5; color:#EA580C;">Luồng D (Bảo mật)</span>
+      </div>
+      <a href="images/07_flow_d_tocao_baomat_pii.png" target="_blank"><img src="images/07_flow_d_tocao_baomat_pii.png" alt="Flow D"></a>
+      <div class="card-desc">Bảo mật danh tính người tố cáo 100%, xác minh sai phạm công vụ, kiểm tra dấu hiệu tội phạm, kiểm toán Audit Log.</div>
+    </div>
+
+    <!-- 8 -->
+    <div class="image-card">
+      <div class="card-header">
+        <span class="card-title">08. Luồng E – Tố Giác / Tin Báo Tội Phạm (CSĐT)</span>
+        <span class="badge" style="background:#FEE2E2; color:#DC2626;">Luồng E (Hình sự)</span>
+      </div>
+      <a href="images/08_flow_e_togiac_toipham.png" target="_blank"><img src="images/08_flow_e_togiac_toipham.png" alt="Flow E"></a>
+      <div class="card-desc">Tiếp nhận tin báo hình sự, nhận diện Criminal Signal, chuyển Cơ quan CSĐT và bảo mật thông tin điều tra.</div>
+    </div>
+
+    <!-- 9 -->
+    <div class="image-card">
+      <div class="card-header">
+        <span class="card-title">09. Luồng F – Sự Việc Khẩn Cấp P0 & Bảo Vệ Đặc Biệt</span>
+        <span class="badge" style="background:#7F1D1D; color:#FFF;">Luồng F (P0)</span>
+      </div>
+      <a href="images/09_flow_f_khancap_p0_cuuho.png" target="_blank"><img src="images/09_flow_f_khancap_p0_cuuho.png" alt="Flow F"></a>
+      <div class="card-desc">Báo động khẩn cấp cứu hỏa 114 / cấp cứu 115 / tổng đài 111 bảo vệ trẻ em, không áp dụng ticket thông thường.</div>
+    </div>
+
+    <!-- 10 -->
+    <div class="image-card">
+      <div class="card-header">
+        <span class="card-title">10. Sơ Đồ Quy Trình BPMN 2.0 (5 Swimlanes)</span>
+        <span class="badge" style="background:#F1F5F9; color:#334155;">BPMN Standard</span>
+      </div>
+      <a href="images/10_bpmn_6flows_swimlane.png" target="_blank"><img src="images/10_bpmn_6flows_swimlane.png" alt="BPMN Diagram"></a>
+      <div class="card-desc">Mô hình hóa 5 làn swimlane: Người dân ➔ Hệ thống / AI ➔ Điều phối viên ➔ Cơ quan chủ trì ➔ Cơ quan phối hợp.</div>
+    </div>
+
+    <!-- 11 -->
+    <div class="image-card">
+      <div class="card-header">
+        <span class="card-title">11. Dashboard Chỉ Số Điều Hành IOC Thành Phố</span>
+        <span class="badge" style="background:#DCFCE7; color:#16A34A;">IOC Dashboard</span>
+      </div>
+      <a href="images/11_ioc_kpi_dashboard.png" target="_blank"><img src="images/11_ioc_kpi_dashboard.png" alt="IOC Dashboard"></a>
+      <div class="card-desc">Thống kê hiệu suất toàn diện của cả 6 luồng, tỷ lệ giải quyết đúng hạn, thời gian trung bình và mức độ hài lòng.</div>
+    </div>
+
+  </div>
+
+</body>
+</html>

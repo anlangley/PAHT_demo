@@ -12,7 +12,7 @@ window.MENU_CONFIG = {
   },
   modules: [
     {
-      label: "Cổng người dân",
+      label: "Giao diện Người dân",
       key: "citizen-portal",
       desc: "Gửi phản ánh đa phương thức, theo dõi tiến độ và tra cứu kết quả.",
       available: true,
@@ -37,7 +37,7 @@ window.MENU_CONFIG = {
       ]
     },
     {
-      label: "Cổng cán bộ xử lý",
+      label: "Giao diện Trung gian",
       key: "officer-portal",
       desc: "Tiếp nhận, xác nhận phân loại, phân công và xử lý phản ánh.",
       available: true,
@@ -56,21 +56,38 @@ window.MENU_CONFIG = {
         { label: "Thông báo", key: "thong-bao", available: true },
         { label: "Tiếp nhận phản ánh", key: "tiep-nhan-phan-anh", available: true },
         { label: "Xác nhận phân loại", key: "xac-nhan-phan-loai", available: true },
-        { label: "Xử lý phản ánh", key: "xu-ly-phan-anh", available: true },
         { label: "Tra cứu hồ sơ", key: "tra-cuu-ho-so", available: true }
       ]
     },
     {
-      label: "Quản trị hệ thống",
+      label: "Giao diện Bộ phận xử lý",
+      key: "agency-portal",
+      desc: "Giao diện tác nghiệp 1 màn hình 3 cột dành cho Đơn vị thực thi / Bên thứ 3: nhận ca P0-P2, xử lý hiện trường và nộp ảnh After.",
+      available: true,
+      landing: true,
+      color: "#15803D",
+      icon: '<path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/>',
+      groups: [
+        { label: "Bảng điều khiển", key: "dashboard", available: true },
+        { label: "Tiếp nhận công việc", key: "tiep-nhan", available: true },
+        { label: "Xử lý phản ánh", key: "xu-ly-phan-anh", available: true },
+        { label: "Báo cáo tiến độ", key: "bao-cao-tien-do", available: true },
+        { label: "Đề xuất Kế hoạch vốn", key: "de-xuat-von", available: true },
+        { label: "Lịch sử xử lý", key: "lich-su", available: true }
+      ]
+    },
+    {
+      label: "Giao diện Quản trị & Lên kế hoạch",
       key: "system-admin",
-      desc: "Quản trị dữ liệu nền, định tuyến, mô hình AI, SLA và vận hành hệ thống.",
+      desc: "Quản trị dữ liệu nền, định tuyến, phân quyền, SLA và gom dự án Kế hoạch vốn.",
       available: true,
       color: "#2F6FED",
       icon: '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1-2.8 2.8-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21h-4v-.2a1.7 1.7 0 0 0-1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1-2.8-2.8.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3v-4h.2a1.7 1.7 0 0 0 1.5-1 1.7 1.7 0 0 0-.3-1.8l-.1-.1 2.8-2.8.1.1a1.7 1.7 0 0 0 1.8.3 1.7 1.7 0 0 0 1-1.5V3h4v.2a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1 2.8 2.8-.1.1a1.7 1.7 0 0 0-.3 1.8 1.7 1.7 0 0 0 1.5 1h.2v4h-.2a1.7 1.7 0 0 0-1.4 1z"/>',
       groups: [
         { label: "Dashboard", key: "dashboard", available: true },
+        { label: "Lập kế hoạch đầu tư công", key: "ke-hoach-von", available: true },
         { label: "System Admin Console", key: "console", available: true },
-        { label: "Quản lý phản ánh", key: "quan-ly-phan-anh", available: true },
+        { label: "Giám sát toàn tuyến", key: "quan-ly-phan-anh", available: true },
         { label: "Danh mục phản ánh", key: "quan-ly-danh-muc", available: true },
         { label: "Cơ quan / Đơn vị", key: "quan-ly-don-vi", available: true },
         { label: "Quy tắc định tuyến", key: "routing-rule", available: true },

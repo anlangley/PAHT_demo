@@ -1,1 +1,802 @@
-<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Xử lý phản ánh - Trống Đồng AI</title><link rel="stylesheet" href="../../assets/styles.css"><link rel="stylesheet" href="../../assets/ui-enhance.css"></head><body><div class="admin"><aside class="side"><h2>TRỐNG ĐỒNG AI</h2><a href="../dashboard/index.html">OFFICER PORTAL</a><a href="#">Tổng quan</a><a href="#">Nghiệp vụ / Cấu hình</a><a href="#">Tra cứu</a><a href="#">Audit</a></aside><section class="main"><div class="bar"><b>OFFICER PORTAL</b><span>👤 Cán bộ</span></div><main class="content"><h1 class="title">Xử lý phản ánh</h1><p class="muted">Cán bộ được phân công cập nhật tiến độ, yêu cầu bổ sung hoặc hoàn tất.</p><form id="f" class="card"><div class="grid g2"><div><label>Trạng thái mới</label><select id="st"><option>IN_PROGRESS</option><option>NEED_MORE_INFORMATION</option><option>COMPLETED</option></select></div><div><label>Tệp kết quả</label><input type="file"></div></div><label style="margin-top:12px">Ghi chú nội bộ</label><textarea></textarea><label style="margin-top:12px">Kết quả công khai</label><textarea></textarea><div class="actions"><button class="btn primary">Lưu tiến độ</button></div></form></main></section></div><div id="toast" class="toast"></div><script src="../../assets/common.js"></script><script src="../../assets/platform.js"></script><script src="mock-data.js"></script><script src="script.js"></script></body></html>
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bàn làm việc Cơ quan Nghiệp vụ Thụ lý (Quản lý Danh sách nhiều hồ sơ) - PAHT</title>
+  <link rel="stylesheet" href="../../shared/platform-theme.css">
+  <link rel="stylesheet" href="../../shared/overlay.css">
+  <link rel="stylesheet" href="../officer-workspace.css">
+  <link rel="stylesheet" href="../officer-government.css">
+  <style>
+    .dept-switcher-bar {
+      background: #0F172A;
+      color: #FFFFFF;
+      padding: 10px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 2px solid var(--primary);
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .dept-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .dept-tab {
+      background: #1E293B;
+      color: #94A3B8;
+      border: 1px solid #334155;
+      padding: 6px 14px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s;
+    }
+    .dept-tab:hover {
+      background: #334155;
+      color: #fff;
+    }
+    .dept-tab.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .dept-workspace-container {
+      padding: 20px 24px 40px;
+      max-width: 1560px;
+      margin: 0 auto;
+    }
+    .workspace-section {
+      display: none;
+    }
+    .workspace-section.active {
+      display: block;
+      animation: fadeIn 0.2s ease-in-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .inbox-item {
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border);
+      cursor: pointer;
+      transition: all 0.15s;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .inbox-item:hover {
+      background: #F1F5F9;
+    }
+    .inbox-item.selected {
+      background: #EFF6FF;
+      border-left: 4px solid var(--primary);
+    }
+    .inbox-item:last-child {
+      border-bottom: none;
+    }
+    .masked-box {
+      background: #FEF3C7;
+      border: 1.5px dashed #D97706;
+      border-radius: 8px;
+      padding: 12px 16px;
+      margin-bottom: 16px;
+    }
+  </style>
+</head>
+<body>
+  <!-- Role Switcher: Giả lập 6 Cơ quan nghiệp vụ thụ lý chuyên biệt -->
+  <div class="dept-switcher-bar">
+    <div style="display:flex;align-items:center;gap:10px">
+      <span style="font-size:20px">🏛️</span>
+      <div>
+        <strong style="font-size:14px">BÀN LÀM VIỆC CƠ QUAN NGHIỆP VỤ THỤ LÝ & XỬ LÝ HỒ SƠ</strong>
+        <div style="font-size:11.5px;color:#94A3B8">Chọn cơ quan tiếp nhận tương ứng từ Điều phối viên:</div>
+      </div>
+    </div>
+    <div class="dept-tabs" id="deptTabs">
+      <button class="dept-tab active" data-flow="A">🛣️ Đội Quản lý đô thị (Luồng A) <span class="ow-tag" style="padding:1px 6px">5 hồ sơ</span></button>
+      <button class="dept-tab" data-flow="B">💡 Phòng Tham mưu & Chính sách (Luồng B) <span class="ow-tag" style="padding:1px 6px">3 hồ sơ</span></button>
+      <button class="dept-tab" data-flow="C">⚖️ Ban Thanh tra / Pháp chế (Luồng C) <span class="ow-tag" style="padding:1px 6px">4 hồ sơ</span></button>
+      <button class="dept-tab" data-flow="D">🛡️ Bộ phận Thụ lý Tố cáo (Luồng D) <span class="ow-tag" style="padding:1px 6px">2 hồ sơ</span></button>
+      <button class="dept-tab" data-flow="E">🚓 Cơ quan CSĐT / Công an (Luồng E) <span class="ow-tag" style="padding:1px 6px">3 hồ sơ</span></button>
+      <button class="dept-tab" data-flow="F">🚨 Trực ban Cứu nạn 114/113 (Luồng F) <span class="ow-p0" style="padding:1px 6px">1 SOS</span></button>
+    </div>
+    <a href="../dashboard/index.html" class="ow-btn" style="background:#334155;color:#fff;border:none;height:32px;padding:0 12px;font-size:12px;text-decoration:none;display:inline-flex;align-items:center;gap:4px">← Cổng Điều phối trung gian</a>
+  </div>
+
+  <div class="dept-workspace-container" id="workspaceHost">
+    <!-- Render dynamic per chosen department -->
+  </div>
+
+  <script>
+    // Mock Data: Nhiều hồ sơ cho từng cơ quan nghiệp vụ thụ lý
+    const DEPT_DATA = {
+      A: {
+        deptName: "Đội Quản lý đô thị & Môi trường",
+        flowName: "Luồng A: Hiện trường dân sinh",
+        flowBadge: "ow-flow-a",
+        kpis: [
+          { title: "Tổng hồ sơ đơn vị nhận:", val: "48 hồ sơ", desc: "Từ Điều phối viên" },
+          { title: "Đang xử lý thực địa:", val: "12 hồ sơ", desc: "3 tổ kỹ thuật" },
+          { title: "Sắp đến hạn SLA (&lt; 12h):", val: "2 hồ sơ", desc: "Cần dặm vá gấp", warn: true },
+          { title: "Đã nghiệm thu hôm nay:", val: "16 hồ sơ", desc: "Đã trả kết quả cho dân" }
+        ],
+        items: [
+          {
+            id: "PA260528-00076",
+            title: "Mặt đường Nguyễn Trãi bị ổ gà sâu, nguy hiểm cho xe máy",
+            area: "Trước số 120 Nguyễn Trãi, P. Thượng Đình, Thanh Xuân",
+            status: "Đang xử lý",
+            priority: "P2",
+            sla: "Còn 22 giờ",
+            time: "28/05/2026 09:30",
+            sender: "Nguyễn Văn A (0987654***)",
+            photo: "pothole.png",
+            coord: "20.9984° N, 105.8152° E",
+            note: "Đề nghị cử tổ cơ động 02 vận chuyển nhựa nguội C9.5 xuống lu lèn dặm vá xong trước 17h.",
+            actionType: "field_complete"
+          },
+          {
+            id: "PA260528-00049",
+            title: "Nắp cống thoát nước bị sụt lún nguy hiểm trước ngõ 45 Cầu Giấy",
+            area: "Ngõ 45 Cầu Giấy, P. Quan Hoa, Cầu Giấy",
+            status: "Mới tiếp nhận",
+            priority: "P1",
+            sla: "Còn 14 giờ",
+            time: "28/05/2026 08:15",
+            sender: "Trần Thị Mai (0912345***)",
+            photo: "pothole.png",
+            coord: "21.0345° N, 105.7981° E",
+            note: "Miệng cống hở 40cm, xe máy dễ lọt bánh. Cần căng dây cảnh báo và thay nắp đan bê tông.",
+            actionType: "field_complete"
+          },
+          {
+            id: "PA260527-00031",
+            title: "Rác thải tồn đọng không thu gom tràn ra lòng đường chợ Nghĩa Tân",
+            area: "Cổng chợ Nghĩa Tân, Cầu Giấy",
+            status: "Quá hạn",
+            priority: "P2",
+            sla: "Quá hạn 4 giờ",
+            time: "27/05/2026 14:00",
+            sender: "Hoàng Văn Tuấn",
+            photo: "garbage.png",
+            coord: "21.0421° N, 105.7922° E",
+            note: "Đã điều thêm xe ép rác 5 tấn của chi nhánh môi trường số 3 thu dọn dứt điểm.",
+            actionType: "field_complete"
+          },
+          {
+            id: "PA260527-00022",
+            title: "Cây xanh bị gãy nhánh lớn vắt ngang đường dây điện sau mưa lớn",
+            area: "Đoạn trước số 15 phố Láng, Đống Đa",
+            status: "Đang xử lý",
+            priority: "P1",
+            sla: "Còn 6 giờ",
+            time: "27/05/2026 16:30",
+            sender: "Đỗ Minh Đức",
+            photo: "fallen-tree.png",
+            coord: "21.0182° N, 105.8115° E",
+            note: "Xe cẩu chuyên dụng của Công ty Cây xanh đang phối hợp Điện lực cắt tỉa an toàn.",
+            actionType: "field_complete"
+          },
+          {
+            id: "PA260526-00015",
+            title: "Hàng loạt đèn chiếu sáng công cộng không hoạt động ngõ 36 Hoàng Cầu",
+            area: "Ngõ 36 Hoàng Cầu, Đống Đa",
+            status: "Đã hoàn thành",
+            priority: "P3",
+            sla: "Đúng hạn",
+            time: "26/05/2026 10:00",
+            sender: "Vũ Thị Nga",
+            photo: "streetlight.png",
+            coord: "21.0198° N, 105.8234° E",
+            note: "Đã thay thế 06 bóng đèn LED 150W và kiểm tra tủ điều khiển chiếu sáng.",
+            actionType: "field_complete"
+          }
+        ]
+      },
+      B: {
+        deptName: "Phòng Quản lý Kế hoạch & Giao thông đô thị",
+        flowName: "Luồng B: Kiến nghị & Đóng góp ý kiến",
+        flowBadge: "ow-flow-b",
+        kpis: [
+          { title: "Hồ sơ kiến nghị đang thụ lý:", val: "18 kiến nghị", desc: "Thẩm quyền giải quyết" },
+          { title: "Đang tham vấn các Sở ngành:", val: "6 hồ sơ", desc: "Chờ ý kiến chuyên môn" },
+          { title: "Đã hoàn thiện văn bản tiếp thu:", val: "8 công văn", desc: "Đã ban hành gửi dân" },
+          { title: "Tỷ lệ trả lời đúng hạn:", val: "100%", desc: "SLA 15 ngày" }
+        ],
+        items: [
+          {
+            id: "PA260528-00042",
+            title: "Đề xuất lắp đặt thêm biển báo phân làn từ xa tại nút giao Ngã Tư Sở",
+            area: "Nút giao Ngã Tư Sở, Q. Đống Đa / Thanh Xuân",
+            status: "Đang nghiên cứu",
+            priority: "P3",
+            sla: "Còn 12 ngày",
+            time: "28/05/2026 10:15",
+            sender: "Trần Minh B (Kỹ sư giao thông)",
+            content: "Lượng phương tiện rẽ trái từ Trường Chinh sang Tây Sơn rất lớn, đề xuất lắp biển phân làn sớm 100m để tránh ùn tắc.",
+            actionType: "policy_reply"
+          },
+          {
+            id: "PA260525-00018",
+            title: "Kiến nghị mở rộng tuyến xe buýt số 32 kết nối ga đường sắt đô thị",
+            area: "Tuyến đường Cầu Giấy - Nhổn",
+            status: "Đang tham vấn",
+            priority: "P3",
+            sla: "Còn 8 ngày",
+            time: "25/05/2026 09:00",
+            sender: "Lê Thu Trang",
+            content: "Đề xuất điều chỉnh lộ trình đón trả khách sát cửa ga Metro để người dân thuận tiện di chuyển liên thông.",
+            actionType: "policy_reply"
+          },
+          {
+            id: "PA260520-00009",
+            title: "Góp ý đơn giản hóa thủ tục cấp phép đào đường thi công cáp viễn thông",
+            area: "Toàn địa bàn thành phố",
+            status: "Đã hoàn thành",
+            priority: "P3",
+            sla: "Đúng hạn",
+            time: "20/05/2026 14:20",
+            sender: "Hiệp hội Doanh nghiệp Hạ tầng số",
+            content: "Đã tiếp thu và đưa vào dự thảo Quyết định sửa đổi quy chế cấp phép TTHC toàn trình trên Cổng DVC.",
+            actionType: "policy_reply"
+          }
+        ]
+      },
+      C: {
+        deptName: "Ban Thanh tra & Phòng Pháp chế quận",
+        flowName: "Luồng C: Khiếu nại hành chính (Luật Khiếu nại)",
+        flowBadge: "ow-flow-c",
+        kpis: [
+          { title: "Hồ sơ khiếu nại đang thụ lý:", val: "9 vụ việc", desc: "Quy trình giải quyết lần 1" },
+          { title: "Đã có QĐ Thụ lý:", val: "6 vụ việc", desc: "Tổ xác minh đang làm việc" },
+          { title: "Lịch đối thoại tuần này:", val: "2 cuộc", desc: "Chủ tịch UBND đối thoại" },
+          { title: "Đã ban hành QĐ giải quyết:", val: "3 quyết định", desc: "Gửi công dân đúng luật" }
+        ],
+        items: [
+          {
+            id: "PA260528-00065",
+            title: "Khiếu nại Quyết định thu hồi đất số 142/QĐ-UBND bồi thường GPMB",
+            area: "Phường Dịch Vọng Hậu, Cầu Giấy",
+            status: "Đã thụ lý",
+            priority: "P1",
+            sla: "Còn 24 ngày",
+            time: "28/05/2026 08:30",
+            sender: "Bà Lê Thị C (Chủ hộ 45 Trần Thái Tông)",
+            decisionNum: "QĐ số 142/QĐ-UBND ngày 10/05/2026",
+            actionType: "complaint_resolve"
+          },
+          {
+            id: "PA260522-00034",
+            title: "Khiếu nại Thông báo từ chối cấp Giấy phép xây dựng nhà ở riêng lẻ",
+            area: "Phường Nghĩa Đô, Cầu Giấy",
+            status: "Đang xác minh",
+            priority: "P2",
+            sla: "Còn 16 ngày",
+            time: "22/05/2026 11:00",
+            sender: "Ông Phạm Quang Hưng",
+            decisionNum: "TB số 88/TB-QLĐT ngày 15/05/2026",
+            actionType: "complaint_resolve"
+          },
+          {
+            id: "PA260515-00019",
+            title: "Khiếu nại Biên bản xử phạt vi phạm hành chính trật tự xây dựng",
+            area: "Phường Trung Hòa, Cầu Giấy",
+            status: "Chuẩn bị đối thoại",
+            priority: "P2",
+            sla: "Còn 5 ngày",
+            time: "15/05/2026 15:45",
+            sender: "Công ty Cổ phần Đầu tư XD***",
+            decisionNum: "QĐXP số 512/QĐ-XPHC",
+            actionType: "complaint_resolve"
+          },
+          {
+            id: "PA260505-00008",
+            title: "Khiếu nại việc áp giá tính thuế trước bạ nhà đất chưa chuẩn xác",
+            area: "Phường Yên Hòa, Cầu Giấy",
+            status: "Đã giải quyết",
+            priority: "P2",
+            sla: "Đúng hạn",
+            time: "05/05/2026 09:30",
+            sender: "Ông Nguyễn Văn Trọng",
+            decisionNum: "QĐGQKN số 78/QĐ-UBND",
+            actionType: "complaint_resolve"
+          }
+        ]
+      },
+      D: {
+        deptName: "Bộ phận Tiếp nhận & Thụ lý Tố cáo (Bảo mật cao)",
+        flowName: "Luồng D: Tố cáo sai phạm (Mã hóa danh tính)",
+        flowBadge: "ow-flow-d",
+        kpis: [
+          { title: "Đơn tố cáo đang thụ lý:", val: "4 vụ việc", desc: "Chế độ bảo mật tuyệt đối" },
+          { title: "Đang xác minh nội bộ:", val: "2 vụ việc", desc: "Tổ công tác thanh tra" },
+          { title: "Kiến nghị chuyển CSĐT:", val: "1 vụ việc", desc: "Có dấu hiệu vi phạm hình sự" },
+          { title: "An toàn dữ liệu danh tính:", val: "100%", desc: "Mã hóa SHA-256" }
+        ],
+        items: [
+          {
+            id: "PA260528-00088",
+            title: "Tố cáo hành vi thu tiền giữ xe trái quy định tại bãi xe công cộng",
+            area: "Bãi xe công viên, P. Thịnh Quang, Đống Đa",
+            status: "Đang xác minh",
+            priority: "P2",
+            sla: "Còn 26 ngày",
+            time: "28/05/2026 11:20",
+            sender: "Nguyễn Văn *** (Được bảo vệ theo Luật Tố cáo)",
+            target: "Tổ quản lý trật tự bãi đỗ xe phường",
+            actionType: "denounce_report"
+          },
+          {
+            id: "PA260518-00041",
+            title: "Tố cáo hành vi nhũng nhiễu trong cấp phép giấy phép kinh doanh",
+            area: "Bộ phận Một cửa, Q. Thanh Xuân",
+            status: "Đã có kết luận",
+            priority: "P1",
+            sla: "Đúng hạn",
+            time: "18/05/2026 14:10",
+            sender: "Trần Văn *** (Danh tính bảo mật)",
+            target: "Cán bộ thụ lý hồ sơ kinh doanh",
+            actionType: "denounce_report"
+          }
+        ]
+      },
+      E: {
+        deptName: "Cơ quan Cảnh sát Điều tra - Công an quận",
+        flowName: "Luồng E: Tố giác / Tin báo về tội phạm",
+        flowBadge: "ow-flow-e",
+        kpis: [
+          { title: "Tin báo tội phạm đang thụ lý:", val: "7 tin báo", desc: "Đội CSHS & Đội ĐTTH" },
+          { title: "Đã bắt giữ / Khởi tố:", val: "3 vụ án", desc: "Chuyển Viện Kiểm sát" },
+          { title: "Xác minh nguồn tin khẩn:", val: "2 tin báo", desc: "Mật phục thực địa" },
+          { title: "Tỷ lệ xử lý tin báo:", val: "100%", desc: "Quy chuẩn Bộ Công an" }
+        ],
+        items: [
+          {
+            id: "PA260528-00054",
+            title: "Tin báo đối tượng rải đinh bẫy xe máy trên đường Vành đai 3 trên cao",
+            area: "Đoạn Vành đai 3, Nam Từ Liêm",
+            status: "Đang điều tra",
+            priority: "P1",
+            sla: "Còn 18 giờ",
+            time: "28/05/2026 07:45",
+            sender: "Công dân cung cấp camera hành trình",
+            victim: "Nhiều xe bị nổ lốp, tiềm ẩn tai nạn thảm khốc",
+            actionType: "crime_handover"
+          },
+          {
+            id: "PA260526-00033",
+            title: "Tố giác ổ nhóm lừa đảo giả danh nhân viên điện lực gọi điện tống tiền",
+            area: "Địa bàn quận Nam Từ Liêm",
+            status: "Đã khởi tố vụ án",
+            priority: "P1",
+            sla: "Đúng hạn",
+            time: "26/05/2026 16:20",
+            sender: "Nạn nhân gửi sao kê tài khoản ngân hàng",
+            victim: "Thiệt hại 120.000.000 đồng",
+            actionType: "crime_handover"
+          },
+          {
+            id: "PA260522-00018",
+            title: "Tin báo tụ điểm nghi vấn tàng trữ và mua bán chất ma túy trong ngõ sâu",
+            area: "Ngõ 112 Mễ Trì Hạ, Nam Từ Liêm",
+            status: "Đã bắt quả tang",
+            priority: "P0",
+            sla: "Hoàn tất hồ sơ",
+            time: "22/05/2026 22:30",
+            sender: "Người dân địa bàn báo tin ẩn danh",
+            victim: "Gây mất an ninh trật tự khu dân cư",
+            actionType: "crime_handover"
+          }
+        ]
+      },
+      F: {
+        deptName: "Trung tâm Chỉ huy Tác chiến PCCC & Cứu nạn 114 / 113",
+        flowName: "Luồng F: Sự việc khẩn cấp / Cứu nạn P0",
+        flowBadge: "ow-flow-f",
+        kpis: [
+          { title: "Sự việc khẩn cấp P0 hiện tại:", val: "1 sự cố SOS", desc: "Đang cứu nạn tại chỗ", warn: true },
+          { title: "Thời gian phản ứng trung bình:", val: "6.2 Phút", desc: "Mục tiêu &lt; 15 phút" },
+          { title: "Lực lượng đang xuất kích:", val: "03 xe chữa cháy + 115", desc: "Đội PCCC Cầu Giấy" },
+          { title: "Đã khống chế an toàn trong ngày:", val: "4 vụ việc", desc: "Không có thương vong" }
+        ],
+        items: [
+          {
+            id: "PA260528-00101",
+            title: "Khẩn cấp: Cháy kho xưởng gia dụng tại ngõ 45 Cầu Giấy, có 2 người kẹt",
+            area: "Số 45 ngõ 155 Cầu Giấy, Hà Nội",
+            status: "ĐANG CỨU NẠN",
+            priority: "P0",
+            sla: "Đếm ngược: 05:42",
+            time: "28/05/2026 10:08 (08 phút trước)",
+            sender: "Người dân gửi SOS 1-chạm kèm GPS tức thời",
+            danger: "Khói bao trùm, nguy cơ cháy lan kho bên cạnh",
+            actionType: "emergency_dispatch"
+          }
+        ]
+      }
+    };
+
+    let currentFlow = 'A';
+    let selectedItemIndex = 0;
+
+    function renderWorkspace(flowKey) {
+      currentFlow = flowKey;
+      const dept = DEPT_DATA[flowKey] || DEPT_DATA.A;
+      if (selectedItemIndex >= dept.items.length) selectedItemIndex = 0;
+      const selectedItem = dept.items[selectedItemIndex] || dept.items[0];
+
+      let actionPanelHtml = '';
+
+      if (selectedItem.actionType === 'field_complete') {
+        actionPanelHtml = `
+          <div class="ow-field">
+            <label>1. Báo cáo kết quả kiểm tra & Khắc phục hiện trường *</label>
+            <textarea style="min-height:90px" placeholder="Nhập kết quả xử lý...">Tổ cơ động 02 đã vận chuyển nhựa nguội C9.5, tiến hành lu lèn, vá xong ổ gà và hoàn trả mặt đường phẳng đẹp, an toàn giao thông.</textarea>
+          </div>
+          <div class="ow-field">
+            <label>2. Tải lên Ảnh nghiệm thu thực tế sau khi xử lý xong (Trước vs Sau) *</label>
+            <div style="border:2px dashed var(--primary);border-radius:8px;padding:16px;text-align:center;background:#F8FAFC">
+              <div style="font-size:24px">📸</div>
+              <b>Nhấp để đính kèm ảnh nghiệm thu hoàn tất</b>
+              <div style="font-size:12px;color:var(--muted)">Đã chụp lúc 14:15 ngày 28/05/2026 · Định dạng JPG, PNG</div>
+              <input type="file" style="margin-top:8px">
+            </div>
+          </div>
+          <button class="ow-btn success" style="height:44px;font-size:15px;width:100%" onclick="alert('ĐÃ DUYỆT NGHIỆM THU VÀ GỬI KẾT QUẢ CHO NGƯỜI DÂN THÀNH CÔNG!\nNgười dân sẽ nhận thông báo kèm ảnh Trước vs Sau để chấm điểm hài lòng.')">
+            ✓ Duyệt Hoàn Thành & Gửi Kết Quả Cho Dân
+          </button>
+        `;
+      } else if (selectedItem.actionType === 'policy_reply') {
+        actionPanelHtml = `
+          <div class="ow-field"><label>Số hiệu công văn</label><input value="89/SGTVT-QLĐT ngày 28/05/2026"></div>
+          <div class="ow-field"><label>Hình thức xử lý</label><select><option>Tiếp thu và đưa vào kế hoạch Quý III/2026</option><option>Ghi nhận để hoàn thiện chính sách</option></select></div>
+          <div class="ow-field"><label>Nội dung văn bản trả lời người dân *</label><textarea style="min-height:120px">Sở Giao thông Vận tải trân trọng cảm ơn ý kiến đóng góp của công dân. Phương án lắp biển phân làn đã được phê duyệt và sẽ hoàn thành trước ngày 15/06/2026.</textarea></div>
+          <button class="ow-btn primary" style="height:44px;font-size:15px;width:100%" onclick="alert('ĐÃ BAN HÀNH CÔNG VĂN VÀ GỬI PHẢN HỒI CHO NGƯỜI DÂN THÀNH CÔNG!')">
+            ✉ Ban Hành Công Văn & Gửi Cho Dân
+          </button>
+        `;
+      } else if (selectedItem.actionType === 'complaint_resolve') {
+        actionPanelHtml = `
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px">
+            <button class="ow-btn primary" onclick="alert('Đã ban hành Thông báo Thụ lý Khiếu nại số 45/TB-UBND!')">1. Thông báo Thụ lý</button>
+            <button class="ow-btn" onclick="alert('Đã lên lịch Đối thoại trực tiếp: 08:30 ngày 05/06/2026!')">2. Lên lịch Đối thoại</button>
+          </div>
+          <div class="ow-field"><label>3. Tải lên Quyết định giải quyết khiếu nại (Đã ký số) *</label><input type="file"></div>
+          <div class="ow-field"><label>Tóm tắt kết luận gửi người dân *</label><textarea style="min-height:90px">UBND quận chấp nhận một phần khiếu nại và ban hành phương án điều chỉnh bồi thường theo đúng quy định pháp luật.</textarea></div>
+          <button class="ow-btn success" style="height:44px;font-size:15px;width:100%" onclick="alert('ĐÃ BAN HÀNH QUYẾT ĐỊNH GIẢI QUYẾT KHIẾU NẠI VÀ GỬI CHO DÂN THÀNH CÔNG!')">
+            📄 Ban Hành Quyết Định & Gửi Kết Quả Cho Dân
+          </button>
+        `;
+      } else if (selectedItem.actionType === 'denounce_report') {
+        actionPanelHtml = `
+          <div class="ow-field"><label>Kết luận thanh tra tố cáo *</label><select><option>Tố cáo đúng một phần (Đã xử lý vi phạm)</option><option>Tố cáo đúng toàn bộ</option></select></div>
+          <div class="ow-field"><label>Biện pháp xử lý đã áp dụng</label><textarea style="min-height:70px">Đã thu hồi giấy phép tạm thời của bãi xe và xử phạt hành chính 15.000.000đ.</textarea></div>
+          <div class="ow-field"><label>Nội dung thông báo trả lời người tố cáo (Bảo mật) *</label><textarea style="min-height:80px">Thanh tra quận trân trọng thông báo: Nội dung tố cáo đã được kiểm tra làm rõ và xử lý nghiêm theo quy định pháp luật.</textarea></div>
+          <button class="ow-btn success" style="height:44px;font-size:15px;width:100%" onclick="alert('ĐÃ GỬI BÁO CÁO KẾT QUẢ BẢO MẬT CHO NGƯỜI TỐ CÁO THÀNH CÔNG!')">
+            🛡️ Ban Hành Kết Luận & Báo Tin Bảo Mật Cho Dân
+          </button>
+        `;
+      } else if (selectedItem.actionType === 'crime_handover') {
+        actionPanelHtml = `
+          <div class="ow-field"><label>Quyết định xử lý nguồn tin tội phạm *</label><select><option>Khởi tố vụ án hình sự (Chuyển Viện Kiểm sát)</option><option>Xử lý vi phạm hành chính</option></select></div>
+          <div class="ow-field"><label>Số Quyết định khởi tố / Chuyển giao</label><input value="QĐKT-128/QĐ-CSĐT ngày 28/05/2026"></div>
+          <div class="ow-field"><label>Thông báo gửi người báo tin *</label><textarea style="min-height:90px">Cơ quan CSĐT Công an quận trân trọng thông báo: Đối tượng rải đinh đã bị bắt quả tang và khởi tố theo Điều 261 Bộ luật Hình sự. Khu vực đã an toàn.</textarea></div>
+          <button class="ow-btn primary" style="height:44px;font-size:15px;width:100%" onclick="alert('ĐÃ CẬP NHẬT KẾT QUẢ ĐIỀU TRA VÀ THÔNG BÁO CHO NGƯỜI BÁO TIN THÀNH CÔNG!')">
+            🚓 Hoàn Tất Xử Lý Tin Báo & Gửi Dân
+          </button>
+        `;
+      } else if (selectedItem.actionType === 'emergency_dispatch') {
+        actionPanelHtml = `
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px">
+            <button class="ow-btn danger" style="height:44px;font-weight:bold" onclick="alert('ĐÃ ĐIỀU ĐỘNG THÊM 01 XE CẤP CỨU 115 TỚI HIỆN TRƯỜNG!')">🚑 Điều thêm 115</button>
+            <button class="ow-btn" style="height:44px;font-weight:bold" onclick="alert('Đã phát tin nhắn SMS hướng dẫn thoát hiểm trực tiếp!')">📲 SMS Thoát hiểm</button>
+          </div>
+          <div class="ow-field"><label>Báo cáo kết quả xử lý cứu nạn *</label><textarea style="min-height:90px">Đám cháy đã được khống chế an toàn lúc 10:35. Toàn bộ 02 người kẹt đã được cứu thoát an toàn, không có thiệt hại tính mạng.</textarea></div>
+          <button class="ow-btn success" style="height:44px;font-size:15px;font-weight:bold;width:100%" onclick="alert('ĐÃ BÁO CÁO HOÀN THÀNH ỨNG CỨU VÀ GỬI THÔNG BÁO AN TOÀN CHO NGƯỜI DÂN!')">
+            ✓ Hoàn Tất Ứng Cứu Khẩn Cấp & Thông Báo Cho Dân
+          </button>
+        `;
+      }
+
+      const html = `
+        <div class="ow-kpis" style="margin-bottom:16px">
+          ${dept.kpis.map(k => `
+            <div class="ow-kpi">
+              <div class="ow-kpi-icon" style="${k.warn?'background:#FEE2E2;color:#DC2626':''}">${flowKey==='F'?'🚨':flowKey==='A'?'🛣️':flowKey==='B'?'💡':flowKey==='C'?'⚖️':flowKey==='D'?'🛡️':'🚓'}</div>
+              <div>
+                <span>${k.title}</span>
+                <strong style="${k.warn?'color:#DC2626':''}">${k.val}</strong>
+                <small>${k.desc}</small>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+
+        <div style="display:grid;grid-template-columns:minmax(340px, 1.1fr) minmax(460px, 1.5fr);gap:20px">
+          
+          <!-- CỘT TRÁI: DANH SÁCH HÀNG ĐỢI NHIỀU HỒ SƠ CỦA CƠ QUAN -->
+          <section class="ow-card">
+            <div class="ow-card-head" style="background:#F8FAFC">
+              <div>
+                <h2 style="font-size:15px">Hàng đợi hồ sơ của đơn vị (${dept.items.length})</h2>
+                <div style="font-size:11.5px;color:var(--muted)">Nhấp chọn hồ sơ để xem chi tiết & nộp kết quả</div>
+              </div>
+              <span class="ow-flow-tag ${dept.flowBadge}">${dept.flowName.split(':')[0]}</span>
+            </div>
+            <div style="padding:10px 14px;background:#F1F5F9;border-bottom:1px solid var(--border);display:flex;gap:8px">
+              <input style="flex:1;height:34px;border:1px solid var(--border);border-radius:4px;padding:0 10px;font-size:12px" placeholder="Tìm theo mã, nội dung...">
+              <select style="height:34px;border:1px solid var(--border);border-radius:4px;font-size:12px"><option>Tất cả trạng thái</option><option>Mới tiếp nhận</option><option>Đang xử lý</option><option>Quá hạn</option></select>
+            </div>
+            <div style="max-height:580px;overflow-y:auto">
+              ${dept.items.map((item, idx) => `
+                <div class="inbox-item ${idx === selectedItemIndex ? 'selected' : ''}" onclick="selectItem(${idx})">
+                  <div style="display:flex;align-items:center;justify-content:space-between">
+                    <b style="font-size:13px;color:var(--primary)">${item.id}</b>
+                    <div>
+                      <span class="${item.priority==='P0'?'ow-p0':item.priority==='P1'?'ow-p1':'ow-p2'}">${item.priority}</span>
+                      <span class="ow-tag ${item.status.includes('Quá')?'red':item.status.includes('Đang')||item.status.includes('thụ lý')?'orange':'green'}" style="font-size:11px">${item.status}</span>
+                    </div>
+                  </div>
+                  <strong style="font-size:13px;line-height:1.4;color:#0F172A">${flowKey==='D'?'[BẢO MẬT] ':''}${item.title}</strong>
+                  <div style="font-size:11.5px;color:var(--muted);display:flex;justify-content:space-between">
+                    <span>⌖ ${item.area.slice(0, 32)}...</span>
+                    <span style="color:${item.sla.includes('Quá')?'#DC2626':'#16A34A'};font-weight:600">${item.sla}</span>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </section>
+
+          <!-- CỘT PHẢI: CHI TIẾT HỒ SƠ ĐANG CHỌN & THAO TÁC XỬ LÝ NỘP KẾT QUẢ -->
+          <section class="ow-card">
+            <div class="ow-card-head" style="background:#F8FAFC">
+              <div>
+                <h2 style="font-size:15px">Chi tiết hồ sơ đang thụ lý</h2>
+                <div style="font-size:11.5px;color:var(--muted)">Mã hồ sơ: <b>${selectedItem.id}</b> · Nhận lúc: ${selectedItem.time}</div>
+              </div>
+              <div>
+                <span class="${selectedItem.priority==='P0'?'ow-p0':selectedItem.priority==='P1'?'ow-p1':'ow-p2'}">${selectedItem.priority}</span>
+                <span class="ow-flow-tag ${dept.flowBadge}">${dept.flowName}</span>
+              </div>
+            </div>
+
+            <div class="ow-card-body ow-stack">
+              ${flowKey==='D'?`
+                <div class="masked-box">
+                  <b style="color:#92400E">🔒 CHẾ ĐỘ BẢO VỆ DANH TÍNH NGƯỜI TỐ CÁO</b>
+                  <div style="font-size:12px;color:#78350F;margin-top:2px">Thông tin người gửi: <b>Nguyễn Văn ***</b> · CCCD: <b>001092******</b> (Được bảo mật theo Điều 47 Luật Tố cáo).</div>
+                </div>
+              `:''}
+
+              <h3 style="margin:0;font-size:17px;color:#0F172A">${selectedItem.title}</h3>
+              
+              <div class="ow-meta" style="background:#F8FAFC;padding:12px;border-radius:6px;border:1px solid var(--border)">
+                <span>Địa bàn sự việc:</span><b>${selectedItem.area}</b>
+                <span>Người gửi / Báo tin:</span><b>${selectedItem.sender}</b>
+                <span>Thời hạn SLA:</span><b style="color:${selectedItem.sla.includes('Quá')?'#DC2626':'#16A34A'}">${selectedItem.sla}</b>
+                <span>Trạng thái hiện tại:</span><b>${selectedItem.status}</b>
+              </div>
+
+              ${selectedItem.photo?`
+                <div>
+                  <label style="font-size:12px;font-weight:700;color:var(--secondary);display:block;margin-bottom:6px">Ảnh/minh chứng người dân gửi:</label>
+                  <div style="background:#F1F5F9;border-radius:6px;padding:10px;display:flex;gap:12px;align-items:center">
+                    <div style="width:90px;height:65px;background:#CBD5E1;border-radius:4px;display:grid;place-items:center;font-size:24px">📷</div>
+                    <div>
+                      <b style="font-size:12.5px">${selectedItem.title}</b>
+                      <div style="font-size:11.5px;color:var(--muted)">Tọa độ định vị: ${selectedItem.coord||'Đang cập nhật'}</div>
+                    </div>
+                  </div>
+                </div>
+              `:''}
+
+              ${selectedItem.note?`
+                <div style="background:#EFF6FF;border:1px solid #BFDBFE;padding:10px 14px;border-radius:6px;font-size:12.5px;color:#1E40AF">
+                  <b>Ý kiến điều phối & phân công:</b> ${selectedItem.note}
+                </div>
+              `:''}
+
+              <!-- FORM THAO TÁC NGHIỆP VỤ & NỘP KẾT QUẢ TRẢ DÂN -->
+              <div style="border-top:1px solid var(--border);padding-top:14px;margin-top:8px">
+                <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px">
+                  <h4 style="margin:0;font-size:14px;color:var(--heading)">Thực hiện xử lý & Trả kết quả chính thức cho Người dân:</h4>
+                  <button class="ow-btn" style="background:#FFF;border:1.5px solid #D97706;color:#B45309;font-weight:700;font-size:12px;padding:4px 10px;display:inline-flex;align-items:center;gap:5px" onclick="openRerouteModal('${selectedItem.id}')">
+                    ⇄ Chuyển tiếp luồng khác
+                  </button>
+                </div>
+                ${actionPanelHtml}
+
+                <!-- BANNER CHUYỂN TIẾP NGOẠI LỆ / XỬ LÝ SAI SÓT ĐIỀU PHỐI -->
+                <div style="display:flex;align-items:center;justify-content:space-between;background:#FEF3C7;border:1px solid #FDE68A;padding:10px 14px;border-radius:6px;margin-top:14px;gap:10px">
+                  <div style="font-size:12px;color:#92400E">
+                    <b>⚠️ Phát hiện sai sót điều phối hoặc phát sinh bản chất pháp lý mới?</b>
+                    <div style="color:#78350F;font-size:11.5px">Chuyển tiếp thẳng sang cơ quan chuyên môn thuộc luồng khác (không cần trả về trung gian) hoặc gửi kiến nghị IOC.</div>
+                  </div>
+                  <button class="ow-btn" style="background:#D97706;color:#FFF;border:none;font-weight:bold;padding:6px 12px;font-size:12px;white-space:nowrap" onclick="openRerouteModal('${selectedItem.id}')">
+                    ⇄ Chuyển tiếp luồng khác
+                  </button>
+                </div>
+              </div>
+
+            </div>
+          </section>
+
+        </div>
+      `;
+
+      document.getElementById('workspaceHost').innerHTML = html;
+    }
+
+    function selectItem(idx) {
+      selectedItemIndex = idx;
+      renderWorkspace(currentFlow);
+    }
+
+    // Modal Re-routing Handling
+    const TARGET_DEPTS = {
+      A: ['Đội Quản lý đô thị & Hạ tầng', 'Công ty Cổ phần Môi trường đô thị', 'Công ty Công viên Cây xanh'],
+      B: ['Phòng Tham mưu & Kế hoạch Sở GTVT', 'Phòng Tư pháp UBND Quận', 'Văn phòng HĐND & UBND'],
+      C: ['Ban Thanh tra Quận (Khiếu nại)', 'Ban Tiếp công dân Thành phố', 'Hội đồng Bồi thường & GPMB'],
+      D: ['Bộ phận Thụ lý Tố cáo (Thanh tra - Bảo mật)', 'Cục Phòng chống Tham nhũng'],
+      E: ['Cơ quan Cảnh sát Điều tra Công an Quận', 'Đội Cảnh sát Hình sự / Ma túy', 'Viện Kiểm sát Nhân dân Quận'],
+      F: ['Trung tâm Chỉ huy Cứu nạn PCCC 114', 'Lực lượng Cảnh sát 113', 'Trung tâm Cấp cứu 115']
+    };
+
+    function openRerouteModal(itemId) {
+      const dept = DEPT_DATA[currentFlow] || DEPT_DATA.A;
+      const item = dept.items.find(x => x.id === itemId) || dept.items[selectedItemIndex];
+
+      const modalHtml = `
+        <div id="rerouteModal" style="position:fixed;inset:0;background:rgba(15,23,42,0.65);z-index:9999;display:flex;align-items:center;justify-content:center;padding:16px">
+          <div style="background:#FFF;border-radius:10px;width:100%;max-width:620px;box-shadow:0 20px 25px -5px rgba(0,0,0,0.2);overflow:hidden;animation:fadeIn 0.2s">
+            
+            <div style="background:#0F172A;color:#FFF;padding:14px 20px;display:flex;align-items:center;justify-content:space-between">
+              <div style="display:flex;align-items:center;gap:8px">
+                <span style="font-size:18px">⇄</span>
+                <strong style="font-size:15px">CHUYỂN TIẾP HỒ SƠ SANG LUỒNG / CƠ QUAN KHÁC</strong>
+              </div>
+              <button onclick="closeRerouteModal()" style="background:transparent;border:none;color:#94A3B8;font-size:20px;cursor:pointer">&times;</button>
+            </div>
+
+            <div style="padding:18px 20px;max-height:80vh;overflow-y:auto;display:flex;flex-direction:column;gap:14px">
+              
+              <div style="background:#F8FAFC;border:1px solid var(--border);border-radius:6px;padding:10px 14px;font-size:12.5px">
+                <div>Mã hồ sơ: <b style="color:var(--primary)">${item.id}</b> · Người báo: <b>${item.sender}</b></div>
+                <div style="margin-top:2px">Tiêu đề: <b>${item.title}</b></div>
+                <div style="margin-top:4px;color:#D97706">Hiện tại đang ở: <b>${dept.flowName}</b> (${dept.deptName})</div>
+              </div>
+
+              <div>
+                <label style="font-size:12.5px;font-weight:700;color:var(--heading);display:block;margin-bottom:4px">1. Luồng nghiệp vụ đích cần chuyển sang *</label>
+                <select id="modalTargetFlow" style="width:100%;height:38px;border:1px solid var(--border);border-radius:6px;padding:0 10px;font-size:13px;font-weight:600" onchange="updateTargetDepts()">
+                  <option value="E">🚓 Luồng E: Tố giác / Tin báo tội phạm (Dấu hiệu hình sự)</option>
+                  <option value="C">⚖️ Luồng C: Khiếu nại (Quyết định hành chính)</option>
+                  <option value="D">🛡️ Luồng D: Tố cáo sai phạm (Bảo vệ danh tính)</option>
+                  <option value="F">🚨 Luồng F: Sự việc khẩn cấp P0 (Cứu nạn tức thời)</option>
+                  <option value="A">🛣️ Luồng A: Phản ánh hiện trường dân sinh</option>
+                  <option value="B">💡 Luồng B: Kiến nghị & Góp ý chính sách</option>
+                </select>
+              </div>
+
+              <div>
+                <label style="font-size:12.5px;font-weight:700;color:var(--heading);display:block;margin-bottom:4px">2. Cơ quan / Đơn vị chuyên môn tiếp nhận mới *</label>
+                <select id="modalTargetDept" style="width:100%;height:38px;border:1px solid var(--border);border-radius:6px;padding:0 10px;font-size:13px">
+                </select>
+              </div>
+
+              <div>
+                <label style="font-size:12.5px;font-weight:700;color:var(--heading);display:block;margin-bottom:4px">3. Hình thức chuyển giao *</label>
+                <div style="display:flex;gap:16px;background:#F1F5F9;padding:8px 12px;border-radius:6px;font-size:12.5px">
+                  <label style="display:flex;align-items:center;gap:6px;cursor:pointer">
+                    <input type="radio" name="transferType" value="DIRECT" checked> 
+                    <b>Chuyển tiếp trực tiếp (P2P)</b> <span style="color:var(--muted)">(Tự động gửi bản sao thông báo cho IOC)</span>
+                  </label>
+                  <label style="display:flex;align-items:center;gap:6px;cursor:pointer">
+                    <input type="radio" name="transferType" value="PROPOSAL"> 
+                    <b>Kiến nghị qua IOC duyệt</b>
+                  </label>
+                </div>
+              </div>
+
+              <div>
+                <label style="font-size:12.5px;font-weight:700;color:var(--heading);display:block;margin-bottom:4px">4. Căn cứ pháp lý & Lý do chuyển luồng *</label>
+                <textarea id="modalRerouteReason" style="width:100%;min-height:75px;border:1px solid var(--border);border-radius:6px;padding:8px 10px;font-size:12.5px" placeholder="Ghi rõ căn cứ phát hiện sai khác: ví dụ qua xác minh thực địa phát hiện hành vi cưa trộm cây xanh có tổ chức mang tính chất tội phạm hủy hoại tài sản theo Điều 178 BLHS..."></textarea>
+              </div>
+
+              <div>
+                <label style="font-size:12.5px;font-weight:700;color:var(--heading);display:block;margin-bottom:4px">5. Đính kèm Biên bản kiểm tra / Chứng cứ phát hiện mới</label>
+                <input type="file" style="width:100%;font-size:12px">
+              </div>
+
+              <div style="background:#ECFDF5;border:1px solid #A7F3D0;border-radius:6px;padding:8px 12px;font-size:12px;color:#065F46">
+                ✓ Hệ thống sẽ tự động cập nhật tiến độ chuyển giao cho người dân và lưu đầy đủ Audit Log liên cơ quan.
+              </div>
+
+            </div>
+
+            <div style="background:#F8FAFC;border-top:1px solid var(--border);padding:12px 20px;display:flex;justify-content:flex-end;gap:10px">
+              <button class="ow-btn" onclick="closeRerouteModal()" style="background:#E2E8F0;color:#334155;border:none">Hủy bỏ</button>
+              <button class="ow-btn success" onclick="submitReroute('${item.id}')" style="font-weight:700">⇄ Xác nhận Chuyển tiếp Hồ sơ</button>
+            </div>
+
+          </div>
+        </div>
+      `;
+
+      const div = document.createElement('div');
+      div.id = 'modalContainer';
+      div.innerHTML = modalHtml;
+      document.body.appendChild(div);
+      updateTargetDepts();
+    }
+
+    function closeRerouteModal() {
+      const el = document.getElementById('modalContainer');
+      if (el) el.remove();
+    }
+
+    function updateTargetDepts() {
+      const flow = document.getElementById('modalTargetFlow').value;
+      const deptSelect = document.getElementById('modalTargetDept');
+      const list = TARGET_DEPTS[flow] || ['Cơ quan chuyên môn tiếp nhận'];
+      deptSelect.innerHTML = list.map(d => `<option value="${d}">${d}</option>`).join('');
+    }
+
+    function submitReroute(itemId) {
+      const targetFlow = document.getElementById('modalTargetFlow').value;
+      const targetDept = document.getElementById('modalTargetDept').value;
+      const reason = document.getElementById('modalRerouteReason').value.trim();
+
+      if (!reason) {
+        alert('Vui lòng nhập đầy đủ Lý do và Căn cứ pháp lý chuyển tiếp luồng!');
+        return;
+      }
+
+      const dept = DEPT_DATA[currentFlow] || DEPT_DATA.A;
+      const item = dept.items.find(x => x.id === itemId) || dept.items[selectedItemIndex];
+
+      item.status = 'ĐÃ CHUYỂN TIẾP (Luồng ' + targetFlow + ')';
+      item.note = 'ĐÃ CHUYỂN TIẾP SANG LUỒNG ' + targetFlow + ' (' + targetDept + '). Lý do: ' + reason;
+
+      closeRerouteModal();
+      alert('ĐÃ CHUYỂN TIẾP THÀNH CÔNG HỒ SƠ ' + itemId + '!\n\n• Luồng đích mới: Luồng ' + targetFlow + '\n• Cơ quan tiếp nhận: ' + targetDept + '\n• Cơ chế: Đã đưa vào hàng đợi của cơ quan mới, ghi nhật ký liên thông Audit Log và gửi thông báo cho Điều phối viên (IOC).');
+      renderWorkspace(currentFlow);
+    }
+
+    // Switch tab handler
+    document.querySelectorAll('[data-flow]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('[data-flow]').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        selectedItemIndex = 0;
+        renderWorkspace(btn.dataset.flow);
+      });
+    });
+
+    // Auto open flow if URL has ?flow=X
+    const urlFlow = new URLSearchParams(window.location.search).get('flow');
+    if (urlFlow && ['A','B','C','D','E','F'].includes(urlFlow.toUpperCase())) {
+      const targetBtn = document.querySelector(`[data-flow="${urlFlow.toUpperCase()}"]`);
+      if (targetBtn) {
+        document.querySelectorAll('[data-flow]').forEach(b => b.classList.remove('active'));
+        targetBtn.classList.add('active');
+        renderWorkspace(urlFlow.toUpperCase());
+      } else {
+        renderWorkspace('A');
+      }
+    } else {
+      renderWorkspace('A');
+    }
+  </script>
+</body>
+</html>
